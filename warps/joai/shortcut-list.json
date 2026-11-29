@@ -1,0 +1,87 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: List Shortcuts",
+  "title": {
+    "en": "List shortcuts",
+    "de": "Shortcuts auflisten",
+    "es": "Listar atajos",
+    "fr": "Lister les raccourcis",
+    "it": "Elenca le scorciatoie",
+    "ro": "Listează comenzile rapide"
+  },
+  "description": {
+    "en": "List the shortcuts of an agent, with the shortcut id needed to update or delete one.",
+    "de": "Listet die Shortcuts eines Agenten auf, inklusive der ID, die zum Aktualisieren oder Löschen benötigt wird.",
+    "es": "Lista los atajos de un agente, con el id necesario para actualizarlo o eliminarlo.",
+    "fr": "Liste les raccourcis d’un agent, avec l’identifiant nécessaire pour les modifier ou les supprimer.",
+    "it": "Elenca le scorciatoie di un agente, con l’id necessario per modificarle o eliminarle.",
+    "ro": "Listează comenzile rapide ale unui agent, împreună cu id-ul necesar pentru modificare sau ștergere."
+  },
+  "bot": "Defaults to the current agent. Pass agent to list the shortcuts of another agent in the team.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "List shortcuts",
+        "de": "Shortcuts auflisten",
+        "es": "Listar atajos",
+        "fr": "Lister les raccourcis",
+        "it": "Elenca le scorciatoie",
+        "ro": "Listează comenzile rapide"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/shortcuts?agent={{agent}}&page={{page}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "Accept": "application/json"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Agent",
+          "as": "agent",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "Agent UUID whose shortcuts should be listed",
+            "de": "UUID des Agenten, dessen Shortcuts aufgelistet werden",
+            "es": "UUID del agente cuyos atajos se deben listar",
+            "fr": "UUID de l’agent dont les raccourcis doivent être listés",
+            "it": "UUID dell’agente di cui elencare le scorciatoie",
+            "ro": "UUID-ul agentului ale cărui comenzi rapide trebuie listate"
+          },
+          "bot": "Defaults to the current agent; pass another agent UUID to inspect its shortcuts."
+        },
+        {
+          "name": "Page",
+          "as": "page",
+          "type": "number",
+          "source": "field",
+          "required": false,
+          "default": 1,
+          "description": {
+            "en": "Page number, starting at 1",
+            "de": "Seitenzahl, beginnend bei 1",
+            "es": "Número de página, desde 1",
+            "fr": "Numéro de page, à partir de 1",
+            "it": "Numero di pagina, a partire da 1",
+            "ro": "Numărul paginii, începând cu 1"
+          }
+        }
+      ],
+      "output": {
+        "SHORTCUTS": "out.data",
+        "PAGINATION": "out.meta"
+      }
+    }
+  ],
+  "output": {
+    "SHORTCUTS": "out.data",
+    "PAGINATION": "out.meta"
+  }
+}
