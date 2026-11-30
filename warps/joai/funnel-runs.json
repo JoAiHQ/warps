@@ -1,0 +1,123 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Funnel Runs",
+  "title": {
+    "en": "List funnel runs",
+    "de": "Funnel-Läufe auflisten",
+    "fr": "Lister les parcours du tunnel",
+    "es": "Listar recorridos del embudo",
+    "it": "Elenca le esecuzioni del funnel",
+    "ro": "Listează parcurgerile pâlniei"
+  },
+  "description": {
+    "en": "List the runs of a funnel with their status, current step and contact.",
+    "de": "Listet die Läufe eines Funnels mit Status, aktuellem Schritt und Kontakt.",
+    "fr": "Liste les parcours d’un tunnel avec leur statut, l’étape actuelle et le contact.",
+    "es": "Lista los recorridos de un embudo con su estado, paso actual y contacto.",
+    "it": "Elenca le esecuzioni di un funnel con stato, passo attuale e contatto.",
+    "ro": "Listează parcurgerile unei pâlnii cu starea, pasul curent și contactul."
+  },
+  "bot": "Use the generic Funnels app. A run is one actor moving through the funnel; use it to find contacts stuck on a step. Requires the Funnels native app.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "List runs",
+        "de": "Läufe auflisten",
+        "fr": "Lister les parcours",
+        "es": "Listar recorridos",
+        "it": "Elenca esecuzioni",
+        "ro": "Listează parcurgerile"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/funnels/{{funnel}}/runs?page={{page}}&perPage={{perPage}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Funnel",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:funnel",
+          "description": {
+            "en": "Funnel key, e.g. crm-pipeline.",
+            "de": "Funnel-Schlüssel, z. B. crm-pipeline.",
+            "fr": "Clé du tunnel, par ex. crm-pipeline.",
+            "es": "Clave del embudo, p. ej. crm-pipeline.",
+            "it": "Chiave funnel, es. crm-pipeline.",
+            "ro": "Cheia pâlniei, de ex. crm-pipeline."
+          }
+        },
+        {
+          "name": "Page",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "1",
+          "position": "url:page",
+          "description": {
+            "en": "Page number, starting at 1.",
+            "de": "Seitennummer, beginnt bei 1.",
+            "fr": "Numéro de page, à partir de 1.",
+            "es": "Número de página, empezando en 1.",
+            "it": "Numero di pagina, da 1.",
+            "ro": "Numărul paginii, începând cu 1."
+          }
+        },
+        {
+          "name": "Per page",
+          "as": "perPage",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "50",
+          "position": "url:perPage",
+          "description": {
+            "en": "Runs per page, 1 to 100.",
+            "de": "Läufe pro Seite, 1 bis 100.",
+            "fr": "Parcours par page, de 1 à 100.",
+            "es": "Recorridos por página, de 1 a 100.",
+            "it": "Esecuzioni per pagina, da 1 a 100.",
+            "ro": "Parcurgeri pe pagină, de la 1 la 100."
+          }
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "position": "header:team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "fr": "Slug de l’équipe. Par défaut l’équipe actuelle.",
+            "es": "Slug del equipo. Por defecto el actual.",
+            "it": "Slug del team. Predefinito quello attuale.",
+            "ro": "Slug-ul echipei. Implicit echipa curentă."
+          }
+        }
+      ]
+    }
+  ],
+  "messages": {
+    "success": {
+      "en": "Funnel runs loaded.",
+      "de": "Funnel-Läufe geladen.",
+      "fr": "Parcours du tunnel chargés.",
+      "es": "Recorridos del embudo cargados.",
+      "it": "Esecuzioni del funnel caricate.",
+      "ro": "Parcurgerile pâlniei încărcate."
+    }
+  }
+}
