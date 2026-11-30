@@ -1,0 +1,70 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Loyalty Leaderboard",
+  "title": {
+    "en": "Points leaderboard",
+    "de": "Punkte-Bestenliste",
+    "es": "Clasificación de puntos",
+    "fr": "Classement des points",
+    "it": "Classifica dei punti",
+    "ro": "Clasamentul punctelor"
+  },
+  "description": {
+    "en": "Show the team members with the most loyalty points, highest first.",
+    "de": "Zeigt die Teammitglieder mit den meisten Treuepunkten, absteigend sortiert.",
+    "es": "Muestra los miembros del equipo con más puntos de fidelidad, de mayor a menor.",
+    "fr": "Affiche les membres de l’équipe ayant le plus de points de fidélité, du plus haut au plus bas.",
+    "it": "Mostra i membri del team con più punti fedeltà, dal più alto al più basso.",
+    "ro": "Afișează membrii echipei cu cele mai multe puncte de fidelitate, de la cel mai mare la cel mai mic."
+  },
+  "bot": "Use when someone asks for the leaderboard, ranking or top point holders.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Load leaderboard",
+        "de": "Bestenliste laden",
+        "es": "Cargar clasificación",
+        "fr": "Charger le classement",
+        "it": "Carica la classifica",
+        "ro": "Încarcă clasamentul"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/loyalty/leaderboard?limit={{limit}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "Accept": "application/json"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Limit",
+          "as": "limit",
+          "type": "number",
+          "source": "field",
+          "required": false,
+          "default": 10,
+          "description": {
+            "en": "How many places to return (1–50)",
+            "de": "Wie viele Plätze zurückgegeben werden (1–50)",
+            "es": "Cuántas posiciones devolver (1–50)",
+            "fr": "Nombre de places à renvoyer (1–50)",
+            "it": "Quante posizioni restituire (1–50)",
+            "ro": "Câte poziții să fie returnate (1–50)"
+          },
+          "bot": "Defaults to 10; cap at 50."
+        }
+      ],
+      "output": {
+        "LEADERBOARD": "out.data"
+      }
+    }
+  ],
+  "output": {
+    "LEADERBOARD": "out.data"
+  }
+}
