@@ -4,8 +4,8 @@
   "repo": "JoAiHQ/warps",
   "branch": "main",
   "network": "mainnet",
-  "commitSha": "5f8efac46f3d07ca5d2728d5789da8247aae77ea",
-  "generatedAt": "2026-11-28T00:36:55.070Z",
+  "commitSha": "7c99ba5ed8ef14295c44fa008c81058e4d6bdc52",
+  "generatedAt": "2026-11-30T16:21:19.082Z",
   "warps": [
     {
       "key": "arbitrum:omniset-deposit-arbitrum",
@@ -44059,6 +44059,503 @@
       "extras": null
     },
     {
+      "key": "none:boogas-competition-check",
+      "identifier": "@boogas-competition-check",
+      "alias": "boogas-competition-check",
+      "chain": "none",
+      "hash": "c457e00ab43b443830ffa0d9b40606c38819ad57e143bc441543ce3796a0c340",
+      "checksum": "c457e00ab43b443830ffa0d9b40606c38819ad57e143bc441543ce3796a0c340",
+      "name": "competition-check",
+      "title": {
+        "en": "Check Competition Answer",
+        "de": "Wettbewerbsantwort prüfen",
+        "es": "Comprobar respuesta de la competición",
+        "fr": "Vérifier la réponse du concours",
+        "it": "Controlla la risposta della competizione",
+        "ro": "Verifică răspunsul competiției"
+      },
+      "description": {
+        "en": "Checks a message against the active Booga Town competition answer.",
+        "de": "Prüft eine Nachricht gegen die aktive Booga-Town-Wettbewerbsantwort.",
+        "es": "Comprueba un mensaje contra la respuesta activa de Booga Town.",
+        "fr": "Vérifie un message par rapport à la réponse active du concours Booga Town.",
+        "it": "Controlla un messaggio rispetto alla risposta attiva della competizione Booga Town.",
+        "ro": "Verifică un mesaj față de răspunsul activ al competiției Booga Town."
+      },
+      "preview": null,
+      "creator": "github:JoAiHQ/warps",
+      "privileges": [],
+      "listed": true,
+      "visibility": "public",
+      "primaryAddress": null,
+      "primaryFunc": null,
+      "brand": {
+        "hash": "34b07798145e5ffa86c37e601b39b56fe47b4a5ee805a51a99c260901f3f1796",
+        "slug": "boogas",
+        "active": true,
+        "protocol": "brand:0.2.0",
+        "name": "Boogas",
+        "description": {
+          "en": "Put a bounce in your step! A fun-loving collectible NFT project featuring prehistoric caveman characters.",
+          "de": "Gib deinem Schritt einen Schwung! Ein fröhliches Sammler-NFT-Projekt mit prähistorischen Höhlenmensch-Charakteren."
+        },
+        "logo": {
+          "default": "https://raw.githubusercontent.com/JoAiHQ/assets/refs/heads/main/apps/logos/boogas.png"
+        },
+        "urls": {
+          "web": "https://boogas.io"
+        },
+        "colors": {
+          "primary": "#000000",
+          "secondary": "#ffffff"
+        }
+      },
+      "warp": {
+        "protocol": "warp:3.0.0",
+        "name": "competition-check",
+        "title": {
+          "en": "Check Competition Answer",
+          "de": "Wettbewerbsantwort prüfen",
+          "es": "Comprobar respuesta de la competición",
+          "fr": "Vérifier la réponse du concours",
+          "it": "Controlla la risposta della competizione",
+          "ro": "Verifică răspunsul competiției"
+        },
+        "description": {
+          "en": "Checks a message against the active Booga Town competition answer.",
+          "de": "Prüft eine Nachricht gegen die aktive Booga-Town-Wettbewerbsantwort.",
+          "es": "Comprueba un mensaje contra la respuesta activa de Booga Town.",
+          "fr": "Vérifie un message par rapport à la réponse active du concours Booga Town.",
+          "it": "Controlla un messaggio rispetto alla risposta attiva della competizione Booga Town.",
+          "ro": "Verifică un mesaj față de răspunsul activ al competiției Booga Town."
+        },
+        "trigger": {
+          "type": "message",
+          "pattern": "^.+$"
+        },
+        "actions": [
+          {
+            "type": "state",
+            "label": {
+              "en": "Load competition",
+              "de": "Wettbewerb laden",
+              "es": "Cargar competición",
+              "fr": "Charger le concours",
+              "it": "Carica competizione",
+              "ro": "Încarcă competiția"
+            },
+            "op": "read",
+            "store": "boogas-competitions",
+            "keys": [
+              "competition"
+            ]
+          },
+          {
+            "type": "compute",
+            "label": {
+              "en": "Check answer",
+              "de": "Antwort prüfen",
+              "es": "Comprobar respuesta",
+              "fr": "Vérifier la réponse",
+              "it": "Controlla risposta",
+              "ro": "Verifică răspunsul"
+            },
+            "inputs": [
+              {
+                "name": "correct",
+                "type": "boolean",
+                "source": "hidden",
+                "modifier": "transform:() => { const raw='{{state.competition}}'; if(!raw) return false; const d=JSON.parse(raw); if(!d.active) return false; return '{{JOAI_MESSAGE_TEXT}}'.trim().toLowerCase() === String(d.active.answer).trim().toLowerCase(); }"
+              },
+              {
+                "name": "dataJson",
+                "type": "string",
+                "source": "hidden",
+                "modifier": "transform:() => { const raw='{{state.competition}}'; if(!raw) return ''; const d=JSON.parse(raw); if(!d.active) return raw; const ok='{{JOAI_MESSAGE_TEXT}}'.trim().toLowerCase() === String(d.active.answer).trim().toLowerCase(); if(!ok) return raw; d.active=null; return JSON.stringify(d); }"
+              },
+              {
+                "name": "message",
+                "type": "string",
+                "source": "hidden",
+                "modifier": "transform:() => { const raw='{{state.competition}}'; if(!raw) return ''; const d=JSON.parse(raw); if(!d.active) return ''; const ok='{{JOAI_MESSAGE_TEXT}}'.trim().toLowerCase() === String(d.active.answer).trim().toLowerCase(); return ok ? '🎉 ' + '{{JOAI_SENDER_NAME}}' + ' got it! The answer was ' + d.active.answer + '.' : ''; }"
+              }
+            ]
+          },
+          {
+            "type": "state",
+            "label": {
+              "en": "Close competition",
+              "de": "Wettbewerb schließen",
+              "es": "Cerrar competición",
+              "fr": "Clôturer le concours",
+              "it": "Chiudi competizione",
+              "ro": "Închide competiția"
+            },
+            "op": "write",
+            "store": "boogas-competitions",
+            "data": {
+              "competition": "{{dataJson}}"
+            },
+            "when": "{{correct}} === true"
+          },
+          {
+            "type": "unmount",
+            "label": {
+              "en": "Unmount competition check",
+              "de": "Wettbewerbsprüfung deaktivieren",
+              "es": "Desactivar comprobación",
+              "fr": "Désactiver la vérification",
+              "it": "Disattiva verifica",
+              "ro": "Dezactivează verificarea"
+            },
+            "warp": "@boogas-competition-check",
+            "when": "{{correct}} === true"
+          }
+        ],
+        "messages": {
+          "success": "{{message}}"
+        }
+      },
+      "extras": null
+    },
+    {
+      "key": "none:boogas-competition-import",
+      "identifier": "@boogas-competition-import",
+      "alias": "boogas-competition-import",
+      "chain": "none",
+      "hash": "bbe39f40053b830f69cc08659a7dcf500302beb4ef30bc2a538087f5bc52d19e",
+      "checksum": "bbe39f40053b830f69cc08659a7dcf500302beb4ef30bc2a538087f5bc52d19e",
+      "name": "competition-import",
+      "title": {
+        "en": "Import Competition Bank",
+        "de": "Wettbewerbsbank importieren",
+        "es": "Importar banco de competiciones",
+        "fr": "Importer la banque de concours",
+        "it": "Importa banca competizioni",
+        "ro": "Importă banca de competiții"
+      },
+      "description": {
+        "en": "Import the competition question bank as JSON into JoAi state.",
+        "de": "Importiert die Wettbewerbs-Fragenbank als JSON in den JoAi-State.",
+        "es": "Importa el banco de preguntas de competiciones como JSON al estado de JoAi.",
+        "fr": "Importe la banque de questions des concours en JSON dans l'état JoAi.",
+        "it": "Importa la banca domande delle competizioni come JSON nello stato JoAi.",
+        "ro": "Importă banca de întrebări a competițiilor ca JSON în starea JoAi."
+      },
+      "preview": null,
+      "creator": "github:JoAiHQ/warps",
+      "privileges": [],
+      "listed": true,
+      "visibility": "public",
+      "primaryAddress": null,
+      "primaryFunc": null,
+      "brand": {
+        "hash": "34b07798145e5ffa86c37e601b39b56fe47b4a5ee805a51a99c260901f3f1796",
+        "slug": "boogas",
+        "active": true,
+        "protocol": "brand:0.2.0",
+        "name": "Boogas",
+        "description": {
+          "en": "Put a bounce in your step! A fun-loving collectible NFT project featuring prehistoric caveman characters.",
+          "de": "Gib deinem Schritt einen Schwung! Ein fröhliches Sammler-NFT-Projekt mit prähistorischen Höhlenmensch-Charakteren."
+        },
+        "logo": {
+          "default": "https://raw.githubusercontent.com/JoAiHQ/assets/refs/heads/main/apps/logos/boogas.png"
+        },
+        "urls": {
+          "web": "https://boogas.io"
+        },
+        "colors": {
+          "primary": "#000000",
+          "secondary": "#ffffff"
+        }
+      },
+      "warp": {
+        "protocol": "warp:3.0.0",
+        "name": "competition-import",
+        "title": {
+          "en": "Import Competition Bank",
+          "de": "Wettbewerbsbank importieren",
+          "es": "Importar banco de competiciones",
+          "fr": "Importer la banque de concours",
+          "it": "Importa banca competizioni",
+          "ro": "Importă banca de competiții"
+        },
+        "description": {
+          "en": "Import the competition question bank as JSON into JoAi state.",
+          "de": "Importiert die Wettbewerbs-Fragenbank als JSON in den JoAi-State.",
+          "es": "Importa el banco de preguntas de competiciones como JSON al estado de JoAi.",
+          "fr": "Importe la banque de questions des concours en JSON dans l'état JoAi.",
+          "it": "Importa la banca domande delle competizioni come JSON nello stato JoAi.",
+          "ro": "Importă banca de întrebări a competițiilor ca JSON în starea JoAi."
+        },
+        "bot": "Use when an admin wants to import competition questions as JSON.",
+        "actions": [
+          {
+            "type": "compute",
+            "label": {
+              "en": "Read bank",
+              "de": "Fragenbank lesen",
+              "es": "Leer banco de preguntas",
+              "fr": "Lire la banque de questions",
+              "it": "Leggi banca domande",
+              "ro": "Citește banca de întrebări"
+            },
+            "inputs": [
+              {
+                "name": "Bank",
+                "as": "bank",
+                "type": "string",
+                "source": "field",
+                "required": true,
+                "description": {
+                  "en": "JSON: {\"bank\":[{\"name\":\"test\",\"question\":\"...\",\"answer\":\"...\"}],\"active\":null}",
+                  "de": "JSON: {\"bank\":[{\"name\":\"test\",\"question\":\"...\",\"answer\":\"...\"}],\"active\":null}",
+                  "es": "JSON: {\"bank\":[{\"name\":\"test\",\"question\":\"...\",\"answer\":\"...\"}],\"active\":null}",
+                  "fr": "JSON: {\"bank\":[{\"name\":\"test\",\"question\":\"...\",\"answer\":\"...\"}],\"active\":null}",
+                  "it": "JSON: {\"bank\":[{\"name\":\"test\",\"question\":\"...\",\"answer\":\"...\"}],\"active\":null}",
+                  "ro": "JSON: {\"bank\":[{\"name\":\"test\",\"question\":\"...\",\"answer\":\"...\"}],\"active\":null}"
+                },
+                "bot": "The full competition bank JSON."
+              }
+            ]
+          },
+          {
+            "type": "compute",
+            "label": {
+              "en": "Check admin",
+              "de": "Admin prüfen",
+              "es": "Comprobar admin",
+              "fr": "Vérifier l'admin",
+              "it": "Controlla admin",
+              "ro": "Verifică adminul"
+            },
+            "inputs": [
+              {
+                "name": "isAdmin",
+                "type": "boolean",
+                "source": "hidden",
+                "modifier": "transform:() => ['rokboogas','rok boogas'].includes('{{JOAI_SENDER_NAME}}'.toLowerCase().replace(/^@/,''))"
+              },
+              {
+                "name": "message",
+                "type": "string",
+                "source": "hidden",
+                "modifier": "transform:() => {{isAdmin}} ? 'Competition bank imported.' : 'Only @RokBoogas can import competitions.'"
+              }
+            ]
+          },
+          {
+            "type": "state",
+            "label": {
+              "en": "Save bank",
+              "de": "Fragenbank speichern",
+              "es": "Guardar banco de preguntas",
+              "fr": "Enregistrer la banque",
+              "it": "Salva banca domande",
+              "ro": "Salvează banca"
+            },
+            "op": "write",
+            "store": "boogas-competitions",
+            "data": {
+              "competition": "{{bank}}"
+            },
+            "when": "{{isAdmin}} === true"
+          }
+        ],
+        "messages": {
+          "success": "{{message}}"
+        }
+      },
+      "extras": null
+    },
+    {
+      "key": "none:boogas-competition-start",
+      "identifier": "@boogas-competition-start",
+      "alias": "boogas-competition-start",
+      "chain": "none",
+      "hash": "e7c1cbb2a2281c72662985381b1dbc3d340ff1528d97c9d1b4d6e6cc9dc6d483",
+      "checksum": "e7c1cbb2a2281c72662985381b1dbc3d340ff1528d97c9d1b4d6e6cc9dc6d483",
+      "name": "competition-start",
+      "title": {
+        "en": "Start Competition",
+        "de": "Wettbewerb starten",
+        "es": "Iniciar competición",
+        "fr": "Démarrer le concours",
+        "it": "Avvia competizione",
+        "ro": "Începe competiția"
+      },
+      "description": {
+        "en": "Start the next unused Booga Town competition by name.",
+        "de": "Startet den nächsten unbenutzten Booga-Town-Wettbewerb nach Namen.",
+        "es": "Inicia la siguiente competición no usada de Booga Town por nombre.",
+        "fr": "Démarre le prochain concours Booga Town inutilisé par nom.",
+        "it": "Avvia la prossima competizione Booga Town non usata per nome.",
+        "ro": "Începe următoarea competiție Booga Town nefolosită după nume."
+      },
+      "preview": null,
+      "creator": "github:JoAiHQ/warps",
+      "privileges": [],
+      "listed": true,
+      "visibility": "public",
+      "primaryAddress": null,
+      "primaryFunc": null,
+      "brand": {
+        "hash": "34b07798145e5ffa86c37e601b39b56fe47b4a5ee805a51a99c260901f3f1796",
+        "slug": "boogas",
+        "active": true,
+        "protocol": "brand:0.2.0",
+        "name": "Boogas",
+        "description": {
+          "en": "Put a bounce in your step! A fun-loving collectible NFT project featuring prehistoric caveman characters.",
+          "de": "Gib deinem Schritt einen Schwung! Ein fröhliches Sammler-NFT-Projekt mit prähistorischen Höhlenmensch-Charakteren."
+        },
+        "logo": {
+          "default": "https://raw.githubusercontent.com/JoAiHQ/assets/refs/heads/main/apps/logos/boogas.png"
+        },
+        "urls": {
+          "web": "https://boogas.io"
+        },
+        "colors": {
+          "primary": "#000000",
+          "secondary": "#ffffff"
+        }
+      },
+      "warp": {
+        "protocol": "warp:3.0.0",
+        "name": "competition-start",
+        "title": {
+          "en": "Start Competition",
+          "de": "Wettbewerb starten",
+          "es": "Iniciar competición",
+          "fr": "Démarrer le concours",
+          "it": "Avvia competizione",
+          "ro": "Începe competiția"
+        },
+        "description": {
+          "en": "Start the next unused Booga Town competition by name.",
+          "de": "Startet den nächsten unbenutzten Booga-Town-Wettbewerb nach Namen.",
+          "es": "Inicia la siguiente competición no usada de Booga Town por nombre.",
+          "fr": "Démarre le prochain concours Booga Town inutilisé par nom.",
+          "it": "Avvia la prossima competizione Booga Town non usata per nome.",
+          "ro": "Începe următoarea competiție Booga Town nefolosită după nume."
+        },
+        "bot": "Use when a user starts a competition, e.g. '/compete test'.",
+        "actions": [
+          {
+            "type": "compute",
+            "label": {
+              "en": "Competition name",
+              "de": "Wettbewerbsname",
+              "es": "Nombre de la competición",
+              "fr": "Nom du concours",
+              "it": "Nome della competizione",
+              "ro": "Numele competiției"
+            },
+            "inputs": [
+              {
+                "name": "Name",
+                "as": "name",
+                "type": "string",
+                "source": "field",
+                "required": true,
+                "description": {
+                  "en": "Competition name (e.g. test)",
+                  "de": "Wettbewerbsname (z. B. test)",
+                  "es": "Nombre de la competición (p. ej. test)",
+                  "fr": "Nom du concours (p. ex. test)",
+                  "it": "Nome della competizione (es. test)",
+                  "ro": "Numele competiției (de ex. test)"
+                },
+                "bot": "The competition name the user asked for."
+              }
+            ]
+          },
+          {
+            "type": "state",
+            "label": {
+              "en": "Load competitions",
+              "de": "Wettbewerbe laden",
+              "es": "Cargar competiciones",
+              "fr": "Charger les concours",
+              "it": "Carica competizioni",
+              "ro": "Încarcă competițiile"
+            },
+            "op": "read",
+            "store": "boogas-competitions",
+            "keys": [
+              "competition"
+            ]
+          },
+          {
+            "type": "compute",
+            "label": {
+              "en": "Select competition",
+              "de": "Wettbewerb auswählen",
+              "es": "Seleccionar competición",
+              "fr": "Sélectionner le concours",
+              "it": "Seleziona competizione",
+              "ro": "Selectează competiția"
+            },
+            "inputs": [
+              {
+                "name": "found",
+                "type": "boolean",
+                "source": "hidden",
+                "modifier": "transform:() => { const name='{{name}}'.trim().toLowerCase(); const raw='{{state.competition}}'; const d=raw?JSON.parse(raw):{bank:[],active:null}; return d.bank.some(q=>q.name===name && !q.used); }"
+              },
+              {
+                "name": "dataJson",
+                "type": "string",
+                "source": "hidden",
+                "modifier": "transform:() => { const name='{{name}}'.trim().toLowerCase(); const raw='{{state.competition}}'; const d=raw?JSON.parse(raw):{bank:[],active:null}; const item=d.bank.find(q=>q.name===name && !q.used); if(!item) return JSON.stringify(d); item.used=true; d.active={name:item.name,question:item.question,answer:item.answer}; return JSON.stringify(d); }"
+              },
+              {
+                "name": "message",
+                "type": "string",
+                "source": "hidden",
+                "modifier": "transform:() => { const name='{{name}}'.trim().toLowerCase(); const raw='{{state.competition}}'; const d=raw?JSON.parse(raw):{bank:[],active:null}; const item=d.bank.find(q=>q.name===name && !q.used); return item ? 'Ooga Booga, it\\'s competition time!\\n\\nQuestion: ' + item.question + '\\n\\nThe first exact right answer wins!' : 'No unused question for \"' + name + '\".'; }"
+              }
+            ]
+          },
+          {
+            "type": "state",
+            "label": {
+              "en": "Save competition",
+              "de": "Wettbewerb speichern",
+              "es": "Guardar competición",
+              "fr": "Enregistrer le concours",
+              "it": "Salva competizione",
+              "ro": "Salvează competiția"
+            },
+            "op": "write",
+            "store": "boogas-competitions",
+            "data": {
+              "competition": "{{dataJson}}"
+            },
+            "when": "{{found}} === true"
+          },
+          {
+            "type": "mount",
+            "label": {
+              "en": "Mount competition check",
+              "de": "Wettbewerbsprüfung aktivieren",
+              "es": "Activar comprobación",
+              "fr": "Activer la vérification",
+              "it": "Attiva verifica",
+              "ro": "Activează verificarea"
+            },
+            "warp": "@boogas-competition-check",
+            "when": "{{found}} === true"
+          }
+        ],
+        "messages": {
+          "success": "{{message}}"
+        }
+      },
+      "extras": null
+    },
+    {
       "key": "none:browser-click",
       "identifier": "@browser-click",
       "alias": "browser-click",
@@ -80852,138 +81349,6 @@
       }
     },
     {
-      "key": "none:joai-contact-funnel",
-      "identifier": "@joai-contact-funnel",
-      "alias": "joai-contact-funnel",
-      "chain": "none",
-      "hash": "b803f086c232ae52fedfcbeb1fa7974db15de287a53d0458f86576dac83367a3",
-      "checksum": "b803f086c232ae52fedfcbeb1fa7974db15de287a53d0458f86576dac83367a3",
-      "name": "JoAi: Contact Funnel",
-      "title": {
-        "en": "Contact funnel",
-        "de": "Kontakt-Funnel"
-      },
-      "description": {
-        "en": "Count contacts per contact stage for a window, plus how many entered and exited each stage.",
-        "de": "Zählt Kontakte je Phase in einem Zeitraum sowie Ein- und Austritte pro Phase."
-      },
-      "preview": null,
-      "creator": "github:JoAiHQ/warps",
-      "privileges": [],
-      "listed": true,
-      "visibility": "public",
-      "primaryAddress": null,
-      "primaryFunc": null,
-      "brand": {
-        "hash": "b0aa1c906e84200a1e6fb55cd853c97542c93d735d1afcd999917fdbdb81712b",
-        "slug": "joai",
-        "active": true,
-        "protocol": "brand:0.2.0",
-        "name": "JoAi",
-        "description": {
-          "en": "JoAi is a platform for creating and managing your own AI agents.",
-          "de": "JoAi ist eine Plattform für das Erstellen und Verwalten eigener AI-Agenten.",
-          "fr": "JoAi est une plateforme qui permet de créer et de gérer vos propres agents IA.",
-          "es": "JoAi es una plataforma para crear y gestionar tus propios agentes de IA.",
-          "ro": "JoAi este o platforma pentru crearea si gestionarea propriilor tai agenti AI."
-        },
-        "logo": {
-          "default": "https://raw.githubusercontent.com/JoAiHQ/assets/refs/heads/main/apps/logos/joai.svg"
-        },
-        "urls": {
-          "web": "https://joai.ai"
-        },
-        "colors": {
-          "primary": "#98FF98",
-          "secondary": "#FFFF66"
-        }
-      },
-      "warp": {
-        "protocol": "warp:3.0.0",
-        "name": "JoAi: Contact Funnel",
-        "title": {
-          "en": "Contact funnel",
-          "de": "Kontakt-Funnel"
-        },
-        "description": {
-          "en": "Count contacts per contact stage for a window, plus how many entered and exited each stage.",
-          "de": "Zählt Kontakte je Phase in einem Zeitraum sowie Ein- und Austritte pro Phase."
-        },
-        "bot": "Use for pipeline reporting. Stages come back in pipeline order with their key; the window defaults to the last 30 days.",
-        "vars": {
-          "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
-          "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
-        },
-        "output": {
-          "funnel": "out",
-          "funnelData": "out.data"
-        },
-        "actions": [
-          {
-            "type": "collect",
-            "label": {
-              "en": "Read contact funnel",
-              "de": "Kontakt-Funnel lesen"
-            },
-            "destination": {
-              "url": "https://api.joai.ai/v1/contacts/funnel?from={{from}}&to={{to}}",
-              "method": "GET",
-              "headers": {
-                "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
-                "X-Team": "{{team}}"
-              }
-            },
-            "inputs": [
-              {
-                "name": "Team",
-                "as": "team",
-                "type": "string",
-                "source": "field",
-                "required": false,
-                "default": "{{JOAI_TEAM_SLUG}}",
-                "position": "header:team",
-                "description": {
-                  "en": "Team slug. Defaults to the current team.",
-                  "de": "Team-Slug. Standardmäßig das aktuelle Team."
-                }
-              },
-              {
-                "name": "From",
-                "as": "from",
-                "type": "string",
-                "source": "field",
-                "required": false,
-                "position": "url:from",
-                "description": {
-                  "en": "Window start, ISO date. Defaults to 30 days before to.",
-                  "de": "Start des Zeitraums, ISO-Datum. Standard: 30 Tage vor to."
-                }
-              },
-              {
-                "name": "To",
-                "as": "to",
-                "type": "string",
-                "source": "field",
-                "required": false,
-                "position": "url:to",
-                "description": {
-                  "en": "Window end, ISO date. Defaults to now.",
-                  "de": "Ende des Zeitraums, ISO-Datum. Standard: jetzt."
-                }
-              }
-            ]
-          }
-        ],
-        "messages": {
-          "success": {
-            "en": "Contact funnel loaded.",
-            "de": "Kontakt-Funnel geladen."
-          }
-        }
-      },
-      "extras": null
-    },
-    {
       "key": "none:joai-contact-list",
       "identifier": "@joai-contact-list",
       "alias": "joai-contact-list",
@@ -93161,6 +93526,1337 @@
             "es": "No se pudo actualizar el envío: {{MESSAGE}}",
             "it": "Impossibile aggiornare l'evasione: {{MESSAGE}}",
             "ro": "Actualizarea livrării a eșuat: {{MESSAGE}}"
+          }
+        }
+      },
+      "extras": null
+    },
+    {
+      "key": "none:joai-funnel-create",
+      "identifier": "@joai-funnel-create",
+      "alias": "joai-funnel-create",
+      "chain": "none",
+      "hash": "33565fc4f51600ab28a004c552354d7df3b8594263cf83c0396507269eb052b3",
+      "checksum": "33565fc4f51600ab28a004c552354d7df3b8594263cf83c0396507269eb052b3",
+      "name": "JoAi: Create Funnel",
+      "title": {
+        "en": "Create a funnel",
+        "de": "Funnel erstellen",
+        "fr": "Créer un tunnel",
+        "es": "Crear un embudo",
+        "it": "Crea un funnel",
+        "ro": "Creează o pâlnie"
+      },
+      "description": {
+        "en": "Create a versioned funnel from contact-stage or product-event steps.",
+        "de": "Erstellt einen versionierten Funnel aus Kontaktphasen- oder Produktereignis-Schritten.",
+        "fr": "Crée un tunnel versionné à partir d’étapes de contact ou d’événements produit.",
+        "es": "Crea un embudo versionado con etapas de contacto o eventos de producto.",
+        "it": "Crea un funnel versionato con fasi contatto o eventi prodotto.",
+        "ro": "Creează o pâlnie versionată din etape de contact sau evenimente de produs."
+      },
+      "preview": null,
+      "creator": "github:JoAiHQ/warps",
+      "privileges": [],
+      "listed": true,
+      "visibility": "public",
+      "primaryAddress": null,
+      "primaryFunc": null,
+      "brand": {
+        "hash": "b0aa1c906e84200a1e6fb55cd853c97542c93d735d1afcd999917fdbdb81712b",
+        "slug": "joai",
+        "active": true,
+        "protocol": "brand:0.2.0",
+        "name": "JoAi",
+        "description": {
+          "en": "JoAi is a platform for creating and managing your own AI agents.",
+          "de": "JoAi ist eine Plattform für das Erstellen und Verwalten eigener AI-Agenten.",
+          "fr": "JoAi est une plateforme qui permet de créer et de gérer vos propres agents IA.",
+          "es": "JoAi es una plataforma para crear y gestionar tus propios agentes de IA.",
+          "ro": "JoAi este o platforma pentru crearea si gestionarea propriilor tai agenti AI."
+        },
+        "logo": {
+          "default": "https://raw.githubusercontent.com/JoAiHQ/assets/refs/heads/main/apps/logos/joai.svg"
+        },
+        "urls": {
+          "web": "https://joai.ai"
+        },
+        "colors": {
+          "primary": "#98FF98",
+          "secondary": "#FFFF66"
+        }
+      },
+      "warp": {
+        "protocol": "warp:3.0.0",
+        "name": "JoAi: Create Funnel",
+        "title": {
+          "en": "Create a funnel",
+          "de": "Funnel erstellen",
+          "fr": "Créer un tunnel",
+          "es": "Crear un embudo",
+          "it": "Crea un funnel",
+          "ro": "Creează o pâlnie"
+        },
+        "description": {
+          "en": "Create a versioned funnel from contact-stage or product-event steps.",
+          "de": "Erstellt einen versionierten Funnel aus Kontaktphasen- oder Produktereignis-Schritten.",
+          "fr": "Crée un tunnel versionné à partir d’étapes de contact ou d’événements produit.",
+          "es": "Crea un embudo versionado con etapas de contacto o eventos de producto.",
+          "it": "Crea un funnel versionato con fasi contatto o eventi prodotto.",
+          "ro": "Creează o pâlnie versionată din etape de contact sau evenimente de produs."
+        },
+        "bot": "Use the generic Funnels app. Funnel steps are contact_stage or event. Metrics come from funnel runs, not raw event scans. Requires the Funnels native app.",
+        "vars": {
+          "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+          "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+        },
+        "actions": [
+          {
+            "type": "collect",
+            "label": {
+              "en": "Create funnel",
+              "de": "Create Funnel",
+              "fr": "Create le tunnel",
+              "es": "Create embudo",
+              "it": "Create funnel",
+              "ro": "Create pâlnia"
+            },
+            "destination": {
+              "url": "https://api.joai.ai/v1/funnels",
+              "method": "POST",
+              "headers": {
+                "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+                "X-Team": "{{team}}"
+              }
+            },
+            "inputs": [
+              {
+                "name": "Key",
+                "type": "string",
+                "source": "field",
+                "required": true,
+                "position": "payload:key",
+                "description": {
+                  "en": "Stable key, e.g. crm-pipeline.",
+                  "de": "Stabiler Schlüssel, z. B. crm-pipeline.",
+                  "fr": "Clé stable, par ex. crm-pipeline.",
+                  "es": "Clave estable, p. ej. crm-pipeline.",
+                  "it": "Chiave stabile, es. crm-pipeline.",
+                  "ro": "Cheie stabilă, de ex. crm-pipeline."
+                }
+              },
+              {
+                "name": "Name",
+                "type": "string",
+                "source": "field",
+                "required": false,
+                "position": "payload:name",
+                "description": {
+                  "en": "Funnel name.",
+                  "de": "Funnel-Name.",
+                  "fr": "Nom du tunnel.",
+                  "es": "Nombre del embudo.",
+                  "it": "Nome del funnel.",
+                  "ro": "Numele pâlniei."
+                }
+              },
+              {
+                "name": "Steps",
+                "type": "json",
+                "source": "field",
+                "required": false,
+                "position": "payload:steps",
+                "description": {
+                  "en": "Ordered steps: key, type (contact_stage|event), sourceKey.",
+                  "de": "Geordnete Schritte: key, type (contact_stage|event), sourceKey.",
+                  "fr": "Étapes ordonnées : key, type (contact_stage|event), sourceKey.",
+                  "es": "Pasos ordenados: key, type (contact_stage|event), sourceKey.",
+                  "it": "Passaggi ordinati: key, type (contact_stage|event), sourceKey.",
+                  "ro": "Pași ordonați: key, type (contact_stage|event), sourceKey."
+                }
+              },
+              {
+                "name": "Window days",
+                "type": "number",
+                "source": "field",
+                "required": false,
+                "position": "payload:windowDays",
+                "description": {
+                  "en": "Conversion window in days.",
+                  "de": "Conversion-Fenster in Tagen.",
+                  "fr": "Fenêtre de conversion en jours.",
+                  "es": "Ventana de conversión en días.",
+                  "it": "Finestra di conversione in giorni.",
+                  "ro": "Fereastra de conversie în zile."
+                }
+              },
+              {
+                "name": "Enabled",
+                "type": "boolean",
+                "source": "field",
+                "required": false,
+                "position": "payload:enabled",
+                "default": true,
+                "description": {
+                  "en": "Enable the funnel.",
+                  "de": "Funnel aktivieren.",
+                  "fr": "Activer le tunnel.",
+                  "es": "Activar el embudo.",
+                  "it": "Attiva il funnel.",
+                  "ro": "Activează pâlnia."
+                }
+              },
+              {
+                "name": "Team",
+                "as": "team",
+                "type": "string",
+                "source": "field",
+                "required": false,
+                "default": "{{JOAI_TEAM_SLUG}}",
+                "position": "header:team",
+                "description": {
+                  "en": "Team slug. Defaults to the current team.",
+                  "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+                  "fr": "Slug de l’équipe. Par défaut l’équipe actuelle.",
+                  "es": "Slug del equipo. Por defecto el actual.",
+                  "it": "Slug del team. Predefinito quello attuale.",
+                  "ro": "Slug-ul echipei. Implicit echipa curentă."
+                }
+              }
+            ]
+          }
+        ],
+        "messages": {
+          "success": {
+            "en": "Funnel created.",
+            "de": "Funnel erstellt.",
+            "fr": "Tunnel créé.",
+            "es": "Embudo creado.",
+            "it": "Funnel creato.",
+            "ro": "Pâlnie creată."
+          }
+        }
+      },
+      "extras": null
+    },
+    {
+      "key": "none:joai-funnel-delete",
+      "identifier": "@joai-funnel-delete",
+      "alias": "joai-funnel-delete",
+      "chain": "none",
+      "hash": "0ad664b204ef7f3bba9bb9eb4e250a26f0aa4f71ffa81210b62669520bd966a6",
+      "checksum": "0ad664b204ef7f3bba9bb9eb4e250a26f0aa4f71ffa81210b62669520bd966a6",
+      "name": "JoAi: Delete Funnel",
+      "title": {
+        "en": "Delete a funnel",
+        "de": "Funnel löschen",
+        "fr": "Supprimer un tunnel",
+        "es": "Eliminar un embudo",
+        "it": "Elimina un funnel",
+        "ro": "Șterge o pâlnie"
+      },
+      "description": {
+        "en": "Delete a funnel definition. Existing runs remain in history.",
+        "de": "Löscht eine Funnel-Definition. Bestehende Läufe bleiben in der Historie.",
+        "fr": "Supprime un tunnel. Les parcours existants restent dans l’historique.",
+        "es": "Elimina un embudo. Los recorridos existentes permanecen en el historial.",
+        "it": "Elimina un funnel. I percorsi esistenti restano nella cronologia.",
+        "ro": "Șterge o pâlnie. Parcursurile existente rămân în istoric."
+      },
+      "preview": null,
+      "creator": "github:JoAiHQ/warps",
+      "privileges": [],
+      "listed": true,
+      "visibility": "public",
+      "primaryAddress": null,
+      "primaryFunc": null,
+      "brand": {
+        "hash": "b0aa1c906e84200a1e6fb55cd853c97542c93d735d1afcd999917fdbdb81712b",
+        "slug": "joai",
+        "active": true,
+        "protocol": "brand:0.2.0",
+        "name": "JoAi",
+        "description": {
+          "en": "JoAi is a platform for creating and managing your own AI agents.",
+          "de": "JoAi ist eine Plattform für das Erstellen und Verwalten eigener AI-Agenten.",
+          "fr": "JoAi est une plateforme qui permet de créer et de gérer vos propres agents IA.",
+          "es": "JoAi es una plataforma para crear y gestionar tus propios agentes de IA.",
+          "ro": "JoAi este o platforma pentru crearea si gestionarea propriilor tai agenti AI."
+        },
+        "logo": {
+          "default": "https://raw.githubusercontent.com/JoAiHQ/assets/refs/heads/main/apps/logos/joai.svg"
+        },
+        "urls": {
+          "web": "https://joai.ai"
+        },
+        "colors": {
+          "primary": "#98FF98",
+          "secondary": "#FFFF66"
+        }
+      },
+      "warp": {
+        "protocol": "warp:3.0.0",
+        "name": "JoAi: Delete Funnel",
+        "title": {
+          "en": "Delete a funnel",
+          "de": "Funnel löschen",
+          "fr": "Supprimer un tunnel",
+          "es": "Eliminar un embudo",
+          "it": "Elimina un funnel",
+          "ro": "Șterge o pâlnie"
+        },
+        "description": {
+          "en": "Delete a funnel definition. Existing runs remain in history.",
+          "de": "Löscht eine Funnel-Definition. Bestehende Läufe bleiben in der Historie.",
+          "fr": "Supprime un tunnel. Les parcours existants restent dans l’historique.",
+          "es": "Elimina un embudo. Los recorridos existentes permanecen en el historial.",
+          "it": "Elimina un funnel. I percorsi esistenti restano nella cronologia.",
+          "ro": "Șterge o pâlnie. Parcursurile existente rămân în istoric."
+        },
+        "bot": "Use the generic Funnels app. Funnel steps are contact_stage or event. Metrics come from funnel runs, not raw event scans. Requires the Funnels native app.",
+        "vars": {
+          "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+          "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+        },
+        "actions": [
+          {
+            "type": "collect",
+            "label": {
+              "en": "Delete funnel",
+              "de": "Delete Funnel",
+              "fr": "Delete le tunnel",
+              "es": "Delete embudo",
+              "it": "Delete funnel",
+              "ro": "Delete pâlnia"
+            },
+            "destination": {
+              "url": "https://api.joai.ai/v1/funnels/{{funnel}}",
+              "method": "DELETE",
+              "headers": {
+                "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+                "X-Team": "{{team}}"
+              }
+            },
+            "inputs": [
+              {
+                "name": "Funnel",
+                "type": "string",
+                "source": "field",
+                "required": true,
+                "position": "url:funnel",
+                "description": {
+                  "en": "Funnel key, e.g. crm-pipeline.",
+                  "de": "Funnel-Schlüssel, z. B. crm-pipeline.",
+                  "fr": "Clé du tunnel, par ex. crm-pipeline.",
+                  "es": "Clave del embudo, p. ej. crm-pipeline.",
+                  "it": "Chiave funnel, es. crm-pipeline.",
+                  "ro": "Cheia pâlniei, de ex. crm-pipeline."
+                }
+              },
+              {
+                "name": "Team",
+                "as": "team",
+                "type": "string",
+                "source": "field",
+                "required": false,
+                "default": "{{JOAI_TEAM_SLUG}}",
+                "position": "header:team",
+                "description": {
+                  "en": "Team slug. Defaults to the current team.",
+                  "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+                  "fr": "Slug de l’équipe. Par défaut l’équipe actuelle.",
+                  "es": "Slug del equipo. Por defecto el actual.",
+                  "it": "Slug del team. Predefinito quello attuale.",
+                  "ro": "Slug-ul echipei. Implicit echipa curentă."
+                }
+              }
+            ]
+          }
+        ],
+        "messages": {
+          "success": {
+            "en": "Funnel deleted.",
+            "de": "Funnel gelöscht.",
+            "fr": "Tunnel supprimé.",
+            "es": "Embudo eliminado.",
+            "it": "Funnel eliminato.",
+            "ro": "Pâlnie ștearsă."
+          }
+        }
+      },
+      "extras": null
+    },
+    {
+      "key": "none:joai-funnel-events",
+      "identifier": "@joai-funnel-events",
+      "alias": "joai-funnel-events",
+      "chain": "none",
+      "hash": "81990bf55c1b062f135823fd2ae4f2ca75f08eff848251dee5d885d0398acaac",
+      "checksum": "81990bf55c1b062f135823fd2ae4f2ca75f08eff848251dee5d885d0398acaac",
+      "name": "JoAi: Funnel Events",
+      "title": {
+        "en": "List funnel events",
+        "de": "Funnel-Ereignisse auflisten",
+        "fr": "Lister les événements du tunnel",
+        "es": "Listar eventos del embudo",
+        "it": "Elenca gli eventi del funnel",
+        "ro": "Listează evenimentele pâlniei"
+      },
+      "description": {
+        "en": "List the product event keys and counts a funnel can use as steps.",
+        "de": "Listet die Produktereignis-Schlüssel und ihre Anzahl, die ein Funnel als Schritte nutzen kann.",
+        "fr": "Liste les clés d’événements produit et leurs volumes utilisables comme étapes d’un tunnel.",
+        "es": "Lista las claves de eventos de producto y sus recuentos que un embudo puede usar como pasos.",
+        "it": "Elenca le chiavi degli eventi prodotto e i conteggi utilizzabili come passi di un funnel.",
+        "ro": "Listează cheile evenimentelor de produs și numărul lor, utilizabile ca pași ai pâlniei."
+      },
+      "preview": null,
+      "creator": "github:JoAiHQ/warps",
+      "privileges": [],
+      "listed": true,
+      "visibility": "public",
+      "primaryAddress": null,
+      "primaryFunc": null,
+      "brand": {
+        "hash": "b0aa1c906e84200a1e6fb55cd853c97542c93d735d1afcd999917fdbdb81712b",
+        "slug": "joai",
+        "active": true,
+        "protocol": "brand:0.2.0",
+        "name": "JoAi",
+        "description": {
+          "en": "JoAi is a platform for creating and managing your own AI agents.",
+          "de": "JoAi ist eine Plattform für das Erstellen und Verwalten eigener AI-Agenten.",
+          "fr": "JoAi est une plateforme qui permet de créer et de gérer vos propres agents IA.",
+          "es": "JoAi es una plataforma para crear y gestionar tus propios agentes de IA.",
+          "ro": "JoAi este o platforma pentru crearea si gestionarea propriilor tai agenti AI."
+        },
+        "logo": {
+          "default": "https://raw.githubusercontent.com/JoAiHQ/assets/refs/heads/main/apps/logos/joai.svg"
+        },
+        "urls": {
+          "web": "https://joai.ai"
+        },
+        "colors": {
+          "primary": "#98FF98",
+          "secondary": "#FFFF66"
+        }
+      },
+      "warp": {
+        "protocol": "warp:3.0.0",
+        "name": "JoAi: Funnel Events",
+        "title": {
+          "en": "List funnel events",
+          "de": "Funnel-Ereignisse auflisten",
+          "fr": "Lister les événements du tunnel",
+          "es": "Listar eventos del embudo",
+          "it": "Elenca gli eventi del funnel",
+          "ro": "Listează evenimentele pâlniei"
+        },
+        "description": {
+          "en": "List the product event keys and counts a funnel can use as steps.",
+          "de": "Listet die Produktereignis-Schlüssel und ihre Anzahl, die ein Funnel als Schritte nutzen kann.",
+          "fr": "Liste les clés d’événements produit et leurs volumes utilisables comme étapes d’un tunnel.",
+          "es": "Lista las claves de eventos de producto y sus recuentos que un embudo puede usar como pasos.",
+          "it": "Elenca le chiavi degli eventi prodotto e i conteggi utilizzabili come passi di un funnel.",
+          "ro": "Listează cheile evenimentelor de produs și numărul lor, utilizabile ca pași ai pâlniei."
+        },
+        "bot": "Use the generic Funnels app. Call this before creating or editing an event funnel step so the source key exists. Requires the Funnels native app.",
+        "vars": {
+          "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+          "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+        },
+        "actions": [
+          {
+            "type": "collect",
+            "label": {
+              "en": "List events",
+              "de": "Ereignisse auflisten",
+              "fr": "Lister les événements",
+              "es": "Listar eventos",
+              "it": "Elenca eventi",
+              "ro": "Listează evenimentele"
+            },
+            "destination": {
+              "url": "https://api.joai.ai/v1/funnels/events",
+              "method": "GET",
+              "headers": {
+                "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+                "X-Team": "{{team}}"
+              }
+            },
+            "inputs": [
+              {
+                "name": "Team",
+                "as": "team",
+                "type": "string",
+                "source": "field",
+                "required": false,
+                "default": "{{JOAI_TEAM_SLUG}}",
+                "position": "header:team",
+                "description": {
+                  "en": "Team slug. Defaults to the current team.",
+                  "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+                  "fr": "Slug de l’équipe. Par défaut l’équipe actuelle.",
+                  "es": "Slug del equipo. Por defecto el actual.",
+                  "it": "Slug del team. Predefinito quello attuale.",
+                  "ro": "Slug-ul echipei. Implicit echipa curentă."
+                }
+              }
+            ]
+          }
+        ],
+        "messages": {
+          "success": {
+            "en": "Funnel events loaded.",
+            "de": "Funnel-Ereignisse geladen.",
+            "fr": "Événements du tunnel chargés.",
+            "es": "Eventos del embudo cargados.",
+            "it": "Eventi del funnel caricati.",
+            "ro": "Evenimentele pâlniei încărcate."
+          }
+        }
+      },
+      "extras": null
+    },
+    {
+      "key": "none:joai-funnel-get",
+      "identifier": "@joai-funnel-get",
+      "alias": "joai-funnel-get",
+      "chain": "none",
+      "hash": "67217bb4ec729267ce1d91b1698543d2143f6f2666ace76b71dbd5f5afbd0eab",
+      "checksum": "67217bb4ec729267ce1d91b1698543d2143f6f2666ace76b71dbd5f5afbd0eab",
+      "name": "JoAi: Get Funnel",
+      "title": {
+        "en": "Get a funnel",
+        "de": "Funnel lesen",
+        "fr": "Lire un tunnel",
+        "es": "Obtener un embudo",
+        "it": "Leggi un funnel",
+        "ro": "Citește o pâlnie"
+      },
+      "description": {
+        "en": "Read one funnel definition by key.",
+        "de": "Liest eine Funnel-Definition über den Schlüssel.",
+        "fr": "Lit un tunnel par clé.",
+        "es": "Lee un embudo por clave.",
+        "it": "Legge un funnel per chiave.",
+        "ro": "Citește o pâlnie după cheie."
+      },
+      "preview": null,
+      "creator": "github:JoAiHQ/warps",
+      "privileges": [],
+      "listed": true,
+      "visibility": "public",
+      "primaryAddress": null,
+      "primaryFunc": null,
+      "brand": {
+        "hash": "b0aa1c906e84200a1e6fb55cd853c97542c93d735d1afcd999917fdbdb81712b",
+        "slug": "joai",
+        "active": true,
+        "protocol": "brand:0.2.0",
+        "name": "JoAi",
+        "description": {
+          "en": "JoAi is a platform for creating and managing your own AI agents.",
+          "de": "JoAi ist eine Plattform für das Erstellen und Verwalten eigener AI-Agenten.",
+          "fr": "JoAi est une plateforme qui permet de créer et de gérer vos propres agents IA.",
+          "es": "JoAi es una plataforma para crear y gestionar tus propios agentes de IA.",
+          "ro": "JoAi este o platforma pentru crearea si gestionarea propriilor tai agenti AI."
+        },
+        "logo": {
+          "default": "https://raw.githubusercontent.com/JoAiHQ/assets/refs/heads/main/apps/logos/joai.svg"
+        },
+        "urls": {
+          "web": "https://joai.ai"
+        },
+        "colors": {
+          "primary": "#98FF98",
+          "secondary": "#FFFF66"
+        }
+      },
+      "warp": {
+        "protocol": "warp:3.0.0",
+        "name": "JoAi: Get Funnel",
+        "title": {
+          "en": "Get a funnel",
+          "de": "Funnel lesen",
+          "fr": "Lire un tunnel",
+          "es": "Obtener un embudo",
+          "it": "Leggi un funnel",
+          "ro": "Citește o pâlnie"
+        },
+        "description": {
+          "en": "Read one funnel definition by key.",
+          "de": "Liest eine Funnel-Definition über den Schlüssel.",
+          "fr": "Lit un tunnel par clé.",
+          "es": "Lee un embudo por clave.",
+          "it": "Legge un funnel per chiave.",
+          "ro": "Citește o pâlnie după cheie."
+        },
+        "bot": "Use the generic Funnels app. Funnel steps are contact_stage or event. Metrics come from funnel runs, not raw event scans. Requires the Funnels native app.",
+        "vars": {
+          "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+          "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+        },
+        "actions": [
+          {
+            "type": "collect",
+            "label": {
+              "en": "Read funnel",
+              "de": "Read Funnel",
+              "fr": "Read le tunnel",
+              "es": "Read embudo",
+              "it": "Read funnel",
+              "ro": "Read pâlnia"
+            },
+            "destination": {
+              "url": "https://api.joai.ai/v1/funnels/{{funnel}}",
+              "method": "GET",
+              "headers": {
+                "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+                "X-Team": "{{team}}"
+              }
+            },
+            "inputs": [
+              {
+                "name": "Funnel",
+                "type": "string",
+                "source": "field",
+                "required": true,
+                "position": "url:funnel",
+                "description": {
+                  "en": "Funnel key, e.g. crm-pipeline.",
+                  "de": "Funnel-Schlüssel, z. B. crm-pipeline.",
+                  "fr": "Clé du tunnel, par ex. crm-pipeline.",
+                  "es": "Clave del embudo, p. ej. crm-pipeline.",
+                  "it": "Chiave funnel, es. crm-pipeline.",
+                  "ro": "Cheia pâlniei, de ex. crm-pipeline."
+                }
+              },
+              {
+                "name": "Team",
+                "as": "team",
+                "type": "string",
+                "source": "field",
+                "required": false,
+                "default": "{{JOAI_TEAM_SLUG}}",
+                "position": "header:team",
+                "description": {
+                  "en": "Team slug. Defaults to the current team.",
+                  "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+                  "fr": "Slug de l’équipe. Par défaut l’équipe actuelle.",
+                  "es": "Slug del equipo. Por defecto el actual.",
+                  "it": "Slug del team. Predefinito quello attuale.",
+                  "ro": "Slug-ul echipei. Implicit echipa curentă."
+                }
+              }
+            ]
+          }
+        ],
+        "messages": {
+          "success": {
+            "en": "Funnel loaded.",
+            "de": "Funnel geladen.",
+            "fr": "Tunnel chargé.",
+            "es": "Embudo cargado.",
+            "it": "Funnel caricato.",
+            "ro": "Pâlnie încărcată."
+          }
+        }
+      },
+      "extras": null
+    },
+    {
+      "key": "none:joai-funnel-list",
+      "identifier": "@joai-funnel-list",
+      "alias": "joai-funnel-list",
+      "chain": "none",
+      "hash": "2305a31d3cafa1adfd233c9453eddb5645bd1b0df3643c8b9b50caf2fbb15868",
+      "checksum": "2305a31d3cafa1adfd233c9453eddb5645bd1b0df3643c8b9b50caf2fbb15868",
+      "name": "JoAi: List Funnels",
+      "title": {
+        "en": "List funnels",
+        "de": "Funnels auflisten",
+        "fr": "Lister les tunnels",
+        "es": "Listar embudos",
+        "it": "Elenca funnel",
+        "ro": "Listează pâlniile"
+      },
+      "description": {
+        "en": "List the team funnels with their current version, steps and window.",
+        "de": "Listet die Team-Funnels mit aktueller Version, Schritten und Zeitfenster.",
+        "fr": "Liste les tunnels de l’équipe avec version, étapes et fenêtre.",
+        "es": "Lista los embudos del equipo con versión, pasos y ventana.",
+        "it": "Elenca i funnel del team con versione, passaggi e finestra.",
+        "ro": "Listează pâlniile echipei cu versiunea, pașii și fereastra curentă."
+      },
+      "preview": null,
+      "creator": "github:JoAiHQ/warps",
+      "privileges": [],
+      "listed": true,
+      "visibility": "public",
+      "primaryAddress": null,
+      "primaryFunc": null,
+      "brand": {
+        "hash": "b0aa1c906e84200a1e6fb55cd853c97542c93d735d1afcd999917fdbdb81712b",
+        "slug": "joai",
+        "active": true,
+        "protocol": "brand:0.2.0",
+        "name": "JoAi",
+        "description": {
+          "en": "JoAi is a platform for creating and managing your own AI agents.",
+          "de": "JoAi ist eine Plattform für das Erstellen und Verwalten eigener AI-Agenten.",
+          "fr": "JoAi est une plateforme qui permet de créer et de gérer vos propres agents IA.",
+          "es": "JoAi es una plataforma para crear y gestionar tus propios agentes de IA.",
+          "ro": "JoAi este o platforma pentru crearea si gestionarea propriilor tai agenti AI."
+        },
+        "logo": {
+          "default": "https://raw.githubusercontent.com/JoAiHQ/assets/refs/heads/main/apps/logos/joai.svg"
+        },
+        "urls": {
+          "web": "https://joai.ai"
+        },
+        "colors": {
+          "primary": "#98FF98",
+          "secondary": "#FFFF66"
+        }
+      },
+      "warp": {
+        "protocol": "warp:3.0.0",
+        "name": "JoAi: List Funnels",
+        "title": {
+          "en": "List funnels",
+          "de": "Funnels auflisten",
+          "fr": "Lister les tunnels",
+          "es": "Listar embudos",
+          "it": "Elenca funnel",
+          "ro": "Listează pâlniile"
+        },
+        "description": {
+          "en": "List the team funnels with their current version, steps and window.",
+          "de": "Listet die Team-Funnels mit aktueller Version, Schritten und Zeitfenster.",
+          "fr": "Liste les tunnels de l’équipe avec version, étapes et fenêtre.",
+          "es": "Lista los embudos del equipo con versión, pasos y ventana.",
+          "it": "Elenca i funnel del team con versione, passaggi e finestra.",
+          "ro": "Listează pâlniile echipei cu versiunea, pașii și fereastra curentă."
+        },
+        "bot": "Use the generic Funnels app. Funnel steps are contact_stage or event. Metrics come from funnel runs, not raw event scans. Requires the Funnels native app.",
+        "vars": {
+          "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+          "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+        },
+        "actions": [
+          {
+            "type": "collect",
+            "label": {
+              "en": "Read funnel",
+              "de": "Read Funnel",
+              "fr": "Read le tunnel",
+              "es": "Read embudo",
+              "it": "Read funnel",
+              "ro": "Read pâlnia"
+            },
+            "destination": {
+              "url": "https://api.joai.ai/v1/funnels",
+              "method": "GET",
+              "headers": {
+                "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+                "X-Team": "{{team}}"
+              }
+            },
+            "inputs": [
+              {
+                "name": "Team",
+                "as": "team",
+                "type": "string",
+                "source": "field",
+                "required": false,
+                "default": "{{JOAI_TEAM_SLUG}}",
+                "position": "header:team",
+                "description": {
+                  "en": "Team slug. Defaults to the current team.",
+                  "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+                  "fr": "Slug de l’équipe. Par défaut l’équipe actuelle.",
+                  "es": "Slug del equipo. Por defecto el actual.",
+                  "it": "Slug del team. Predefinito quello attuale.",
+                  "ro": "Slug-ul echipei. Implicit echipa curentă."
+                }
+              }
+            ]
+          }
+        ],
+        "messages": {
+          "success": {
+            "en": "Funnels loaded.",
+            "de": "Funnels geladen.",
+            "fr": "Tunnels chargés.",
+            "es": "Embudos cargados.",
+            "it": "Funnel caricati.",
+            "ro": "Pâlnii încărcate."
+          }
+        }
+      },
+      "extras": null
+    },
+    {
+      "key": "none:joai-funnel-metrics",
+      "identifier": "@joai-funnel-metrics",
+      "alias": "joai-funnel-metrics",
+      "chain": "none",
+      "hash": "89aa421f079b38992c2253bf23d830522fcfa05139fbb1f2fc1c744aea1b2b7f",
+      "checksum": "89aa421f079b38992c2253bf23d830522fcfa05139fbb1f2fc1c744aea1b2b7f",
+      "name": "JoAi: Funnel Metrics",
+      "title": {
+        "en": "Read funnel metrics",
+        "de": "Funnel-Metriken lesen",
+        "fr": "Lire les métriques du tunnel",
+        "es": "Leer métricas del embudo",
+        "it": "Leggi metriche del funnel",
+        "ro": "Citește metricile pâlniei"
+      },
+      "description": {
+        "en": "Read ordered step conversion, drop-off and median time for a funnel and window.",
+        "de": "Liest geordnete Schritt-Conversion, Abbruch und Medianzeit für einen Funnel und Zeitraum.",
+        "fr": "Lit la conversion ordonnée, l’abandon et le temps médian d’un tunnel.",
+        "es": "Lee conversión ordenada, abandono y tiempo medio de un embudo.",
+        "it": "Legge conversione ordinata, abbandono e tempo mediano di un funnel.",
+        "ro": "Citește conversia ordonată, abandonul și timpul median al pâlniei."
+      },
+      "preview": null,
+      "creator": "github:JoAiHQ/warps",
+      "privileges": [],
+      "listed": true,
+      "visibility": "public",
+      "primaryAddress": null,
+      "primaryFunc": null,
+      "brand": {
+        "hash": "b0aa1c906e84200a1e6fb55cd853c97542c93d735d1afcd999917fdbdb81712b",
+        "slug": "joai",
+        "active": true,
+        "protocol": "brand:0.2.0",
+        "name": "JoAi",
+        "description": {
+          "en": "JoAi is a platform for creating and managing your own AI agents.",
+          "de": "JoAi ist eine Plattform für das Erstellen und Verwalten eigener AI-Agenten.",
+          "fr": "JoAi est une plateforme qui permet de créer et de gérer vos propres agents IA.",
+          "es": "JoAi es una plataforma para crear y gestionar tus propios agentes de IA.",
+          "ro": "JoAi este o platforma pentru crearea si gestionarea propriilor tai agenti AI."
+        },
+        "logo": {
+          "default": "https://raw.githubusercontent.com/JoAiHQ/assets/refs/heads/main/apps/logos/joai.svg"
+        },
+        "urls": {
+          "web": "https://joai.ai"
+        },
+        "colors": {
+          "primary": "#98FF98",
+          "secondary": "#FFFF66"
+        }
+      },
+      "warp": {
+        "protocol": "warp:3.0.0",
+        "name": "JoAi: Funnel Metrics",
+        "title": {
+          "en": "Read funnel metrics",
+          "de": "Funnel-Metriken lesen",
+          "fr": "Lire les métriques du tunnel",
+          "es": "Leer métricas del embudo",
+          "it": "Leggi metriche del funnel",
+          "ro": "Citește metricile pâlniei"
+        },
+        "description": {
+          "en": "Read ordered step conversion, drop-off and median time for a funnel and window.",
+          "de": "Liest geordnete Schritt-Conversion, Abbruch und Medianzeit für einen Funnel und Zeitraum.",
+          "fr": "Lit la conversion ordonnée, l’abandon et le temps médian d’un tunnel.",
+          "es": "Lee conversión ordenada, abandono y tiempo medio de un embudo.",
+          "it": "Legge conversione ordinata, abbandono e tempo mediano di un funnel.",
+          "ro": "Citește conversia ordonată, abandonul și timpul median al pâlniei."
+        },
+        "bot": "Use the generic Funnels app. Funnel steps are contact_stage or event. Metrics come from funnel runs, not raw event scans. Requires the Funnels native app.",
+        "vars": {
+          "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+          "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+        },
+        "actions": [
+          {
+            "type": "collect",
+            "label": {
+              "en": "Read funnel",
+              "de": "Read Funnel",
+              "fr": "Read le tunnel",
+              "es": "Read embudo",
+              "it": "Read funnel",
+              "ro": "Read pâlnia"
+            },
+            "destination": {
+              "url": "https://api.joai.ai/v1/funnels/{{funnel}}/metrics?from={{from}}&to={{to}}",
+              "method": "GET",
+              "headers": {
+                "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+                "X-Team": "{{team}}"
+              }
+            },
+            "inputs": [
+              {
+                "name": "Funnel",
+                "type": "string",
+                "source": "field",
+                "required": true,
+                "position": "url:funnel",
+                "description": {
+                  "en": "Funnel key, e.g. crm-pipeline.",
+                  "de": "Funnel-Schlüssel, z. B. crm-pipeline.",
+                  "fr": "Clé du tunnel, par ex. crm-pipeline.",
+                  "es": "Clave del embudo, p. ej. crm-pipeline.",
+                  "it": "Chiave funnel, es. crm-pipeline.",
+                  "ro": "Cheia pâlniei, de ex. crm-pipeline."
+                }
+              },
+              {
+                "name": "From",
+                "type": "string",
+                "source": "field",
+                "required": false,
+                "position": "url:from",
+                "description": {
+                  "en": "Window start, ISO date.",
+                  "de": "Start des Zeitraums, ISO-Datum.",
+                  "fr": "Début de la fenêtre, date ISO.",
+                  "es": "Inicio de la ventana, fecha ISO.",
+                  "it": "Inizio finestra, data ISO.",
+                  "ro": "Începutul ferestrei, dată ISO."
+                }
+              },
+              {
+                "name": "To",
+                "type": "string",
+                "source": "field",
+                "required": false,
+                "position": "url:to",
+                "description": {
+                  "en": "Window end, ISO date.",
+                  "de": "Ende des Zeitraums, ISO-Datum.",
+                  "fr": "Fin de la fenêtre, date ISO.",
+                  "es": "Fin de la ventana, fecha ISO.",
+                  "it": "Fine finestra, data ISO.",
+                  "ro": "Sfârșitul ferestrei, dată ISO."
+                }
+              },
+              {
+                "name": "Team",
+                "as": "team",
+                "type": "string",
+                "source": "field",
+                "required": false,
+                "default": "{{JOAI_TEAM_SLUG}}",
+                "position": "header:team",
+                "description": {
+                  "en": "Team slug. Defaults to the current team.",
+                  "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+                  "fr": "Slug de l’équipe. Par défaut l’équipe actuelle.",
+                  "es": "Slug del equipo. Por defecto el actual.",
+                  "it": "Slug del team. Predefinito quello attuale.",
+                  "ro": "Slug-ul echipei. Implicit echipa curentă."
+                }
+              }
+            ]
+          }
+        ],
+        "messages": {
+          "success": {
+            "en": "Funnel metrics loaded.",
+            "de": "Funnel-Metriken geladen.",
+            "fr": "Métriques du tunnel chargées.",
+            "es": "Métricas del embudo cargadas.",
+            "it": "Metriche del funnel caricate.",
+            "ro": "Metricile pâlniei încărcate."
+          }
+        }
+      },
+      "extras": null
+    },
+    {
+      "key": "none:joai-funnel-runs",
+      "identifier": "@joai-funnel-runs",
+      "alias": "joai-funnel-runs",
+      "chain": "none",
+      "hash": "b1af826b25962b1529d9a92df73a60809594a047d381bd5f276acceb4ccab61d",
+      "checksum": "b1af826b25962b1529d9a92df73a60809594a047d381bd5f276acceb4ccab61d",
+      "name": "JoAi: Funnel Runs",
+      "title": {
+        "en": "List funnel runs",
+        "de": "Funnel-Läufe auflisten",
+        "fr": "Lister les parcours du tunnel",
+        "es": "Listar recorridos del embudo",
+        "it": "Elenca le esecuzioni del funnel",
+        "ro": "Listează parcurgerile pâlniei"
+      },
+      "description": {
+        "en": "List the runs of a funnel with their status, current step and contact.",
+        "de": "Listet die Läufe eines Funnels mit Status, aktuellem Schritt und Kontakt.",
+        "fr": "Liste les parcours d’un tunnel avec leur statut, l’étape actuelle et le contact.",
+        "es": "Lista los recorridos de un embudo con su estado, paso actual y contacto.",
+        "it": "Elenca le esecuzioni di un funnel con stato, passo attuale e contatto.",
+        "ro": "Listează parcurgerile unei pâlnii cu starea, pasul curent și contactul."
+      },
+      "preview": null,
+      "creator": "github:JoAiHQ/warps",
+      "privileges": [],
+      "listed": true,
+      "visibility": "public",
+      "primaryAddress": null,
+      "primaryFunc": null,
+      "brand": {
+        "hash": "b0aa1c906e84200a1e6fb55cd853c97542c93d735d1afcd999917fdbdb81712b",
+        "slug": "joai",
+        "active": true,
+        "protocol": "brand:0.2.0",
+        "name": "JoAi",
+        "description": {
+          "en": "JoAi is a platform for creating and managing your own AI agents.",
+          "de": "JoAi ist eine Plattform für das Erstellen und Verwalten eigener AI-Agenten.",
+          "fr": "JoAi est une plateforme qui permet de créer et de gérer vos propres agents IA.",
+          "es": "JoAi es una plataforma para crear y gestionar tus propios agentes de IA.",
+          "ro": "JoAi este o platforma pentru crearea si gestionarea propriilor tai agenti AI."
+        },
+        "logo": {
+          "default": "https://raw.githubusercontent.com/JoAiHQ/assets/refs/heads/main/apps/logos/joai.svg"
+        },
+        "urls": {
+          "web": "https://joai.ai"
+        },
+        "colors": {
+          "primary": "#98FF98",
+          "secondary": "#FFFF66"
+        }
+      },
+      "warp": {
+        "protocol": "warp:3.0.0",
+        "name": "JoAi: Funnel Runs",
+        "title": {
+          "en": "List funnel runs",
+          "de": "Funnel-Läufe auflisten",
+          "fr": "Lister les parcours du tunnel",
+          "es": "Listar recorridos del embudo",
+          "it": "Elenca le esecuzioni del funnel",
+          "ro": "Listează parcurgerile pâlniei"
+        },
+        "description": {
+          "en": "List the runs of a funnel with their status, current step and contact.",
+          "de": "Listet die Läufe eines Funnels mit Status, aktuellem Schritt und Kontakt.",
+          "fr": "Liste les parcours d’un tunnel avec leur statut, l’étape actuelle et le contact.",
+          "es": "Lista los recorridos de un embudo con su estado, paso actual y contacto.",
+          "it": "Elenca le esecuzioni di un funnel con stato, passo attuale e contatto.",
+          "ro": "Listează parcurgerile unei pâlnii cu starea, pasul curent și contactul."
+        },
+        "bot": "Use the generic Funnels app. A run is one actor moving through the funnel; use it to find contacts stuck on a step. Requires the Funnels native app.",
+        "vars": {
+          "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+          "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+        },
+        "actions": [
+          {
+            "type": "collect",
+            "label": {
+              "en": "List runs",
+              "de": "Läufe auflisten",
+              "fr": "Lister les parcours",
+              "es": "Listar recorridos",
+              "it": "Elenca esecuzioni",
+              "ro": "Listează parcurgerile"
+            },
+            "destination": {
+              "url": "https://api.joai.ai/v1/funnels/{{funnel}}/runs?page={{page}}&perPage={{perPage}}",
+              "method": "GET",
+              "headers": {
+                "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+                "X-Team": "{{team}}"
+              }
+            },
+            "inputs": [
+              {
+                "name": "Funnel",
+                "type": "string",
+                "source": "field",
+                "required": true,
+                "position": "url:funnel",
+                "description": {
+                  "en": "Funnel key, e.g. crm-pipeline.",
+                  "de": "Funnel-Schlüssel, z. B. crm-pipeline.",
+                  "fr": "Clé du tunnel, par ex. crm-pipeline.",
+                  "es": "Clave del embudo, p. ej. crm-pipeline.",
+                  "it": "Chiave funnel, es. crm-pipeline.",
+                  "ro": "Cheia pâlniei, de ex. crm-pipeline."
+                }
+              },
+              {
+                "name": "Page",
+                "type": "string",
+                "source": "field",
+                "required": false,
+                "default": "1",
+                "position": "url:page",
+                "description": {
+                  "en": "Page number, starting at 1.",
+                  "de": "Seitennummer, beginnt bei 1.",
+                  "fr": "Numéro de page, à partir de 1.",
+                  "es": "Número de página, empezando en 1.",
+                  "it": "Numero di pagina, da 1.",
+                  "ro": "Numărul paginii, începând cu 1."
+                }
+              },
+              {
+                "name": "Per page",
+                "as": "perPage",
+                "type": "string",
+                "source": "field",
+                "required": false,
+                "default": "50",
+                "position": "url:perPage",
+                "description": {
+                  "en": "Runs per page, 1 to 100.",
+                  "de": "Läufe pro Seite, 1 bis 100.",
+                  "fr": "Parcours par page, de 1 à 100.",
+                  "es": "Recorridos por página, de 1 a 100.",
+                  "it": "Esecuzioni per pagina, da 1 a 100.",
+                  "ro": "Parcurgeri pe pagină, de la 1 la 100."
+                }
+              },
+              {
+                "name": "Team",
+                "as": "team",
+                "type": "string",
+                "source": "field",
+                "required": false,
+                "default": "{{JOAI_TEAM_SLUG}}",
+                "position": "header:team",
+                "description": {
+                  "en": "Team slug. Defaults to the current team.",
+                  "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+                  "fr": "Slug de l’équipe. Par défaut l’équipe actuelle.",
+                  "es": "Slug del equipo. Por defecto el actual.",
+                  "it": "Slug del team. Predefinito quello attuale.",
+                  "ro": "Slug-ul echipei. Implicit echipa curentă."
+                }
+              }
+            ]
+          }
+        ],
+        "messages": {
+          "success": {
+            "en": "Funnel runs loaded.",
+            "de": "Funnel-Läufe geladen.",
+            "fr": "Parcours du tunnel chargés.",
+            "es": "Recorridos del embudo cargados.",
+            "it": "Esecuzioni del funnel caricate.",
+            "ro": "Parcurgerile pâlniei încărcate."
+          }
+        }
+      },
+      "extras": null
+    },
+    {
+      "key": "none:joai-funnel-update",
+      "identifier": "@joai-funnel-update",
+      "alias": "joai-funnel-update",
+      "chain": "none",
+      "hash": "16cf9a6972f8aa94b1b9e246b0f258b9f0d6ce4a587b5f6c78b667e8bb4d1c2c",
+      "checksum": "16cf9a6972f8aa94b1b9e246b0f258b9f0d6ce4a587b5f6c78b667e8bb4d1c2c",
+      "name": "JoAi: Update Funnel",
+      "title": {
+        "en": "Update a funnel",
+        "de": "Funnel aktualisieren",
+        "fr": "Mettre à jour un tunnel",
+        "es": "Actualizar un embudo",
+        "it": "Aggiorna un funnel",
+        "ro": "Actualizează o pâlnie"
+      },
+      "description": {
+        "en": "Update name, window or steps. Step changes create a new immutable version.",
+        "de": "Aktualisiert Name, Zeitfenster oder Schritte. Schrittänderungen erzeugen eine neue unveränderliche Version.",
+        "fr": "Met à jour le nom, la fenêtre ou les étapes. Une modification crée une nouvelle version immuable.",
+        "es": "Actualiza nombre, ventana o pasos. Los cambios crean una nueva versión inmutable.",
+        "it": "Aggiorna nome, finestra o passaggi. Le modifiche creano una nuova versione immutabile.",
+        "ro": "Actualizează numele, fereastra sau pașii. Modificările creează o versiune imutabilă nouă."
+      },
+      "preview": null,
+      "creator": "github:JoAiHQ/warps",
+      "privileges": [],
+      "listed": true,
+      "visibility": "public",
+      "primaryAddress": null,
+      "primaryFunc": null,
+      "brand": {
+        "hash": "b0aa1c906e84200a1e6fb55cd853c97542c93d735d1afcd999917fdbdb81712b",
+        "slug": "joai",
+        "active": true,
+        "protocol": "brand:0.2.0",
+        "name": "JoAi",
+        "description": {
+          "en": "JoAi is a platform for creating and managing your own AI agents.",
+          "de": "JoAi ist eine Plattform für das Erstellen und Verwalten eigener AI-Agenten.",
+          "fr": "JoAi est une plateforme qui permet de créer et de gérer vos propres agents IA.",
+          "es": "JoAi es una plataforma para crear y gestionar tus propios agentes de IA.",
+          "ro": "JoAi este o platforma pentru crearea si gestionarea propriilor tai agenti AI."
+        },
+        "logo": {
+          "default": "https://raw.githubusercontent.com/JoAiHQ/assets/refs/heads/main/apps/logos/joai.svg"
+        },
+        "urls": {
+          "web": "https://joai.ai"
+        },
+        "colors": {
+          "primary": "#98FF98",
+          "secondary": "#FFFF66"
+        }
+      },
+      "warp": {
+        "protocol": "warp:3.0.0",
+        "name": "JoAi: Update Funnel",
+        "title": {
+          "en": "Update a funnel",
+          "de": "Funnel aktualisieren",
+          "fr": "Mettre à jour un tunnel",
+          "es": "Actualizar un embudo",
+          "it": "Aggiorna un funnel",
+          "ro": "Actualizează o pâlnie"
+        },
+        "description": {
+          "en": "Update name, window or steps. Step changes create a new immutable version.",
+          "de": "Aktualisiert Name, Zeitfenster oder Schritte. Schrittänderungen erzeugen eine neue unveränderliche Version.",
+          "fr": "Met à jour le nom, la fenêtre ou les étapes. Une modification crée une nouvelle version immuable.",
+          "es": "Actualiza nombre, ventana o pasos. Los cambios crean una nueva versión inmutable.",
+          "it": "Aggiorna nome, finestra o passaggi. Le modifiche creano una nuova versione immutabile.",
+          "ro": "Actualizează numele, fereastra sau pașii. Modificările creează o versiune imutabilă nouă."
+        },
+        "bot": "Use the generic Funnels app. Funnel steps are contact_stage or event. Metrics come from funnel runs, not raw event scans. Requires the Funnels native app.",
+        "vars": {
+          "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+          "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+        },
+        "actions": [
+          {
+            "type": "collect",
+            "label": {
+              "en": "Update funnel",
+              "de": "Update Funnel",
+              "fr": "Update le tunnel",
+              "es": "Update embudo",
+              "it": "Update funnel",
+              "ro": "Update pâlnia"
+            },
+            "destination": {
+              "url": "https://api.joai.ai/v1/funnels/{{funnel}}",
+              "method": "PUT",
+              "headers": {
+                "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+                "X-Team": "{{team}}"
+              }
+            },
+            "inputs": [
+              {
+                "name": "Funnel",
+                "type": "string",
+                "source": "field",
+                "required": true,
+                "position": "url:funnel",
+                "description": {
+                  "en": "Funnel key, e.g. crm-pipeline.",
+                  "de": "Funnel-Schlüssel, z. B. crm-pipeline.",
+                  "fr": "Clé du tunnel, par ex. crm-pipeline.",
+                  "es": "Clave del embudo, p. ej. crm-pipeline.",
+                  "it": "Chiave funnel, es. crm-pipeline.",
+                  "ro": "Cheia pâlniei, de ex. crm-pipeline."
+                }
+              },
+              {
+                "name": "Name",
+                "type": "string",
+                "source": "field",
+                "required": false,
+                "position": "payload:name",
+                "description": {
+                  "en": "Funnel name.",
+                  "de": "Funnel-Name.",
+                  "fr": "Nom du tunnel.",
+                  "es": "Nombre del embudo.",
+                  "it": "Nome del funnel.",
+                  "ro": "Numele pâlniei."
+                }
+              },
+              {
+                "name": "Steps",
+                "type": "json",
+                "source": "field",
+                "required": false,
+                "position": "payload:steps",
+                "description": {
+                  "en": "Ordered steps: key, type (contact_stage|event), sourceKey.",
+                  "de": "Geordnete Schritte: key, type (contact_stage|event), sourceKey.",
+                  "fr": "Étapes ordonnées : key, type (contact_stage|event), sourceKey.",
+                  "es": "Pasos ordenados: key, type (contact_stage|event), sourceKey.",
+                  "it": "Passaggi ordinati: key, type (contact_stage|event), sourceKey.",
+                  "ro": "Pași ordonați: key, type (contact_stage|event), sourceKey."
+                }
+              },
+              {
+                "name": "Window days",
+                "type": "number",
+                "source": "field",
+                "required": false,
+                "position": "payload:windowDays",
+                "description": {
+                  "en": "Conversion window in days.",
+                  "de": "Conversion-Fenster in Tagen.",
+                  "fr": "Fenêtre de conversion en jours.",
+                  "es": "Ventana de conversión en días.",
+                  "it": "Finestra di conversione in giorni.",
+                  "ro": "Fereastra de conversie în zile."
+                }
+              },
+              {
+                "name": "Enabled",
+                "type": "boolean",
+                "source": "field",
+                "required": false,
+                "position": "payload:enabled",
+                "default": true,
+                "description": {
+                  "en": "Enable the funnel.",
+                  "de": "Funnel aktivieren.",
+                  "fr": "Activer le tunnel.",
+                  "es": "Activar el embudo.",
+                  "it": "Attiva il funnel.",
+                  "ro": "Activează pâlnia."
+                }
+              },
+              {
+                "name": "Team",
+                "as": "team",
+                "type": "string",
+                "source": "field",
+                "required": false,
+                "default": "{{JOAI_TEAM_SLUG}}",
+                "position": "header:team",
+                "description": {
+                  "en": "Team slug. Defaults to the current team.",
+                  "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+                  "fr": "Slug de l’équipe. Par défaut l’équipe actuelle.",
+                  "es": "Slug del equipo. Por defecto el actual.",
+                  "it": "Slug del team. Predefinito quello attuale.",
+                  "ro": "Slug-ul echipei. Implicit echipa curentă."
+                }
+              }
+            ]
+          }
+        ],
+        "messages": {
+          "success": {
+            "en": "Funnel updated.",
+            "de": "Funnel aktualisiert.",
+            "fr": "Tunnel mis à jour.",
+            "es": "Embudo actualizado.",
+            "it": "Funnel aggiornato.",
+            "ro": "Pâlnie actualizată."
           }
         }
       },
@@ -120752,12 +122448,786 @@
       "extras": null
     },
     {
+      "key": "none:joai-shortcut-create",
+      "identifier": "@joai-shortcut-create",
+      "alias": "joai-shortcut-create",
+      "chain": "none",
+      "hash": "63bfb7178f212d53841342d606d6168b8b23ea3abd148499b241c02454b90674",
+      "checksum": "63bfb7178f212d53841342d606d6168b8b23ea3abd148499b241c02454b90674",
+      "name": "JoAi: Create Shortcut",
+      "title": {
+        "en": "Create shortcut",
+        "de": "Shortcut erstellen",
+        "es": "Crear atajo",
+        "fr": "Créer un raccourci",
+        "it": "Crea scorciatoia",
+        "ro": "Creează comandă rapidă"
+      },
+      "description": {
+        "en": "Add a shortcut to an agent so the warp is one tap away in chat and the apps.",
+        "de": "Fügt einem Agenten einen Shortcut hinzu, damit der Warp im Chat und in den Apps mit einem Tipp erreichbar ist.",
+        "es": "Añade un atajo a un agente para que el warp esté a un toque en el chat y en las apps.",
+        "fr": "Ajoute un raccourci à un agent pour que le warp soit accessible en un geste dans le chat et les apps.",
+        "it": "Aggiunge una scorciatoia a un agente così il warp è a portata di tocco in chat e nelle app.",
+        "ro": "Adaugă o comandă rapidă unui agent, astfel încât warp-ul să fie la un singur tap în chat și în aplicații."
+      },
+      "preview": null,
+      "creator": "github:JoAiHQ/warps",
+      "privileges": [],
+      "listed": true,
+      "visibility": "public",
+      "primaryAddress": null,
+      "primaryFunc": null,
+      "brand": {
+        "hash": "b0aa1c906e84200a1e6fb55cd853c97542c93d735d1afcd999917fdbdb81712b",
+        "slug": "joai",
+        "active": true,
+        "protocol": "brand:0.2.0",
+        "name": "JoAi",
+        "description": {
+          "en": "JoAi is a platform for creating and managing your own AI agents.",
+          "de": "JoAi ist eine Plattform für das Erstellen und Verwalten eigener AI-Agenten.",
+          "fr": "JoAi est une plateforme qui permet de créer et de gérer vos propres agents IA.",
+          "es": "JoAi es una plataforma para crear y gestionar tus propios agentes de IA.",
+          "ro": "JoAi este o platforma pentru crearea si gestionarea propriilor tai agenti AI."
+        },
+        "logo": {
+          "default": "https://raw.githubusercontent.com/JoAiHQ/assets/refs/heads/main/apps/logos/joai.svg"
+        },
+        "urls": {
+          "web": "https://joai.ai"
+        },
+        "colors": {
+          "primary": "#98FF98",
+          "secondary": "#FFFF66"
+        }
+      },
+      "warp": {
+        "protocol": "warp:3.0.0",
+        "name": "JoAi: Create Shortcut",
+        "title": {
+          "en": "Create shortcut",
+          "de": "Shortcut erstellen",
+          "es": "Crear atajo",
+          "fr": "Créer un raccourci",
+          "it": "Crea scorciatoia",
+          "ro": "Creează comandă rapidă"
+        },
+        "description": {
+          "en": "Add a shortcut to an agent so the warp is one tap away in chat and the apps.",
+          "de": "Fügt einem Agenten einen Shortcut hinzu, damit der Warp im Chat und in den Apps mit einem Tipp erreichbar ist.",
+          "es": "Añade un atajo a un agente para que el warp esté a un toque en el chat y en las apps.",
+          "fr": "Ajoute un raccourci à un agent pour que le warp soit accessible en un geste dans le chat et les apps.",
+          "it": "Aggiunge una scorciatoia a un agente così il warp è a portata di tocco in chat e nelle app.",
+          "ro": "Adaugă o comandă rapidă unui agent, astfel încât warp-ul să fie la un singur tap în chat și în aplicații."
+        },
+        "bot": "Requires team manage permission. Use a warp alias from the catalogue, e.g. joai-address-list.",
+        "vars": {
+          "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY"
+        },
+        "actions": [
+          {
+            "type": "collect",
+            "label": {
+              "en": "Create shortcut",
+              "de": "Shortcut erstellen",
+              "es": "Crear atajo",
+              "fr": "Créer un raccourci",
+              "it": "Crea scorciatoia",
+              "ro": "Creează comandă rapidă"
+            },
+            "destination": {
+              "url": "https://api.joai.ai/v1/shortcuts",
+              "method": "POST",
+              "headers": {
+                "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+                "Accept": "application/json"
+              }
+            },
+            "inputs": [
+              {
+                "name": "Agent",
+                "as": "agent",
+                "type": "string",
+                "source": "field",
+                "required": true,
+                "description": {
+                  "en": "Agent UUID that owns the shortcut",
+                  "de": "UUID des Agenten, dem der Shortcut gehört",
+                  "es": "UUID del agente propietario del atajo",
+                  "fr": "UUID de l’agent propriétaire du raccourci",
+                  "it": "UUID dell’agente a cui appartiene la scorciatoia",
+                  "ro": "UUID-ul agentului căruia îi aparține comanda rapidă"
+                },
+                "bot": "Defaults to the current agent; pass another agent UUID in the team to add the shortcut there."
+              },
+              {
+                "name": "Name",
+                "as": "name",
+                "type": "string",
+                "source": "field",
+                "required": true,
+                "min": 2,
+                "description": {
+                  "en": "Short label shown on the shortcut",
+                  "de": "Kurze Bezeichnung, die am Shortcut angezeigt wird",
+                  "es": "Etiqueta corta que se muestra en el atajo",
+                  "fr": "Libellé court affiché sur le raccourci",
+                  "it": "Etichetta breve mostrata sulla scorciatoia",
+                  "ro": "Etichetă scurtă afișată pe comanda rapidă"
+                },
+                "bot": "A short verb phrase, e.g. 'Show addresses' or 'Book appointment'."
+              },
+              {
+                "name": "Warp",
+                "as": "warp",
+                "type": "string",
+                "source": "field",
+                "required": true,
+                "description": {
+                  "en": "Warp identifier to run, e.g. joai-address-list",
+                  "de": "Warp-Identifier, der ausgeführt wird, z. B. joai-address-list",
+                  "es": "Identificador del warp que se ejecuta, p. ej. joai-address-list",
+                  "fr": "Identifiant du warp à exécuter, p. ex. joai-address-list",
+                  "it": "Identificatore del warp da eseguire, ad es. joai-address-list",
+                  "ro": "Identificatorul warp-ului de executat, de ex. joai-address-list"
+                },
+                "bot": "Use the warp alias without the brand prefix."
+              },
+              {
+                "name": "Description",
+                "as": "description",
+                "type": "string",
+                "source": "field",
+                "required": false,
+                "description": {
+                  "en": "Optional one-line description",
+                  "de": "Optionale einzeilige Beschreibung",
+                  "es": "Descripción opcional de una línea",
+                  "fr": "Description facultative sur une ligne",
+                  "it": "Descrizione facoltativa su una riga",
+                  "ro": "Descriere opțională pe o singură linie"
+                }
+              },
+              {
+                "name": "Chat",
+                "as": "chat",
+                "type": "boolean",
+                "source": "field",
+                "required": false,
+                "default": false,
+                "description": {
+                  "en": "Show the shortcut in chat",
+                  "de": "Shortcut im Chat anzeigen",
+                  "es": "Mostrar el atajo en el chat",
+                  "fr": "Afficher le raccourci dans le chat",
+                  "it": "Mostra la scorciatoia in chat",
+                  "ro": "Afișează comanda rapidă în chat"
+                },
+                "bot": "Defaults to false; set true only when the shortcut should appear in the chat composer."
+              },
+              {
+                "name": "Tag",
+                "as": "tag",
+                "type": "boolean",
+                "source": "field",
+                "required": false,
+                "default": false,
+                "description": {
+                  "en": "Allow tagging the shortcut in conversations",
+                  "de": "Shortcut in Unterhaltungen als Tag verwenden",
+                  "es": "Permitir etiquetar el atajo en las conversaciones",
+                  "fr": "Permettre de mentionner le raccourci dans les conversations",
+                  "it": "Consenti di taggare la scorciatoia nelle conversazioni",
+                  "ro": "Permite etichetarea comenzii rapide în conversații"
+                },
+                "bot": "Defaults to false."
+              },
+              {
+                "name": "Inputs",
+                "as": "inputs",
+                "type": "json",
+                "source": "field",
+                "required": false,
+                "description": {
+                  "en": "Optional JSON object with preset warp input values",
+                  "de": "Optionales JSON-Objekt mit voreingestellten Warp-Eingaben",
+                  "es": "Objeto JSON opcional con valores de entrada predefinidos del warp",
+                  "fr": "Objet JSON facultatif avec des valeurs d’entrée prédéfinies du warp",
+                  "it": "Oggetto JSON facoltativo con valori di input predefiniti del warp",
+                  "ro": "Obiect JSON opțional cu valori de intrare prestabilite pentru warp"
+                },
+                "bot": "Only when the warp should open with values already filled in."
+              }
+            ],
+            "output": {
+              "SHORTCUT_ID": "out.data.id",
+              "SHORTCUT_NAME": "out.data.name",
+              "SHORTCUT_INVOKE": "out.data.invoke"
+            }
+          }
+        ],
+        "output": {
+          "SHORTCUT_ID": "out.data.id",
+          "SHORTCUT_NAME": "out.data.name",
+          "SHORTCUT_INVOKE": "out.data.invoke"
+        },
+        "messages": {
+          "success": {
+            "en": "Shortcut created: {{SHORTCUT_NAME}}.",
+            "de": "Shortcut erstellt: {{SHORTCUT_NAME}}.",
+            "es": "Atajo creado: {{SHORTCUT_NAME}}.",
+            "fr": "Raccourci créé : {{SHORTCUT_NAME}}.",
+            "it": "Scorciatoia creata: {{SHORTCUT_NAME}}.",
+            "ro": "Comandă rapidă creată: {{SHORTCUT_NAME}}."
+          },
+          "error": {
+            "en": "Could not create the shortcut: {{MESSAGE}}",
+            "de": "Shortcut konnte nicht erstellt werden: {{MESSAGE}}",
+            "es": "No se pudo crear el atajo: {{MESSAGE}}",
+            "fr": "Impossible de créer le raccourci : {{MESSAGE}}",
+            "it": "Impossibile creare la scorciatoia: {{MESSAGE}}",
+            "ro": "Comanda rapidă nu a putut fi creată: {{MESSAGE}}"
+          }
+        }
+      },
+      "extras": null
+    },
+    {
+      "key": "none:joai-shortcut-delete",
+      "identifier": "@joai-shortcut-delete",
+      "alias": "joai-shortcut-delete",
+      "chain": "none",
+      "hash": "71d7c3ccddfb66da227d8763a9492016f2dec6655a1c33057b8e5397b43b8a5e",
+      "checksum": "71d7c3ccddfb66da227d8763a9492016f2dec6655a1c33057b8e5397b43b8a5e",
+      "name": "JoAi: Delete Shortcut",
+      "title": {
+        "en": "Delete shortcut",
+        "de": "Shortcut löschen",
+        "es": "Eliminar atajo",
+        "fr": "Supprimer le raccourci",
+        "it": "Elimina scorciatoia",
+        "ro": "Șterge comanda rapidă"
+      },
+      "description": {
+        "en": "Remove a shortcut from an agent.",
+        "de": "Entfernt einen Shortcut von einem Agenten.",
+        "es": "Elimina un atajo de un agente.",
+        "fr": "Supprime un raccourci d’un agent.",
+        "it": "Rimuove una scorciatoia da un agente.",
+        "ro": "Elimină o comandă rapidă de la un agent."
+      },
+      "preview": null,
+      "creator": "github:JoAiHQ/warps",
+      "privileges": [],
+      "listed": true,
+      "visibility": "public",
+      "primaryAddress": null,
+      "primaryFunc": null,
+      "brand": {
+        "hash": "b0aa1c906e84200a1e6fb55cd853c97542c93d735d1afcd999917fdbdb81712b",
+        "slug": "joai",
+        "active": true,
+        "protocol": "brand:0.2.0",
+        "name": "JoAi",
+        "description": {
+          "en": "JoAi is a platform for creating and managing your own AI agents.",
+          "de": "JoAi ist eine Plattform für das Erstellen und Verwalten eigener AI-Agenten.",
+          "fr": "JoAi est une plateforme qui permet de créer et de gérer vos propres agents IA.",
+          "es": "JoAi es una plataforma para crear y gestionar tus propios agentes de IA.",
+          "ro": "JoAi este o platforma pentru crearea si gestionarea propriilor tai agenti AI."
+        },
+        "logo": {
+          "default": "https://raw.githubusercontent.com/JoAiHQ/assets/refs/heads/main/apps/logos/joai.svg"
+        },
+        "urls": {
+          "web": "https://joai.ai"
+        },
+        "colors": {
+          "primary": "#98FF98",
+          "secondary": "#FFFF66"
+        }
+      },
+      "warp": {
+        "protocol": "warp:3.0.0",
+        "name": "JoAi: Delete Shortcut",
+        "title": {
+          "en": "Delete shortcut",
+          "de": "Shortcut löschen",
+          "es": "Eliminar atajo",
+          "fr": "Supprimer le raccourci",
+          "it": "Elimina scorciatoia",
+          "ro": "Șterge comanda rapidă"
+        },
+        "description": {
+          "en": "Remove a shortcut from an agent.",
+          "de": "Entfernt einen Shortcut von einem Agenten.",
+          "es": "Elimina un atajo de un agente.",
+          "fr": "Supprime un raccourci d’un agent.",
+          "it": "Rimuove una scorciatoia da un agente.",
+          "ro": "Elimină o comandă rapidă de la un agent."
+        },
+        "bot": "Requires team manage permission. Use list_shortcuts first to get the shortcut id.",
+        "vars": {
+          "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY"
+        },
+        "actions": [
+          {
+            "type": "collect",
+            "label": {
+              "en": "Delete shortcut",
+              "de": "Shortcut löschen",
+              "es": "Eliminar atajo",
+              "fr": "Supprimer le raccourci",
+              "it": "Elimina scorciatoia",
+              "ro": "Șterge comanda rapidă"
+            },
+            "destination": {
+              "url": "https://api.joai.ai/v1/shortcuts/{{shortcutId}}",
+              "method": "DELETE",
+              "headers": {
+                "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+                "Accept": "application/json"
+              }
+            },
+            "inputs": [
+              {
+                "name": "Shortcut ID",
+                "as": "shortcutId",
+                "type": "string",
+                "position": "url:shortcutId",
+                "source": "field",
+                "required": true,
+                "description": {
+                  "en": "Shortcut id from list_shortcuts",
+                  "de": "Shortcut-ID aus list_shortcuts",
+                  "es": "Id del atajo obtenido con list_shortcuts",
+                  "fr": "Identifiant du raccourci renvoyé par list_shortcuts",
+                  "it": "Id della scorciatoia restituito da list_shortcuts",
+                  "ro": "Id-ul comenzii rapide din list_shortcuts"
+                }
+              }
+            ]
+          }
+        ],
+        "messages": {
+          "success": {
+            "en": "Shortcut deleted.",
+            "de": "Shortcut gelöscht.",
+            "es": "Atajo eliminado.",
+            "fr": "Raccourci supprimé.",
+            "it": "Scorciatoia eliminata.",
+            "ro": "Comandă rapidă ștearsă."
+          },
+          "error": {
+            "en": "Could not delete the shortcut: {{MESSAGE}}",
+            "de": "Shortcut konnte nicht gelöscht werden: {{MESSAGE}}",
+            "es": "No se pudo eliminar el atajo: {{MESSAGE}}",
+            "fr": "Impossible de supprimer le raccourci : {{MESSAGE}}",
+            "it": "Impossibile eliminare la scorciatoia: {{MESSAGE}}",
+            "ro": "Comanda rapidă nu a putut fi ștearsă: {{MESSAGE}}"
+          }
+        }
+      },
+      "extras": null
+    },
+    {
+      "key": "none:joai-shortcut-list",
+      "identifier": "@joai-shortcut-list",
+      "alias": "joai-shortcut-list",
+      "chain": "none",
+      "hash": "54e507a52edbd1be5e5e2c01b5c8fcb4d5498e0ca1fea37461252fe15e1dd546",
+      "checksum": "54e507a52edbd1be5e5e2c01b5c8fcb4d5498e0ca1fea37461252fe15e1dd546",
+      "name": "JoAi: List Shortcuts",
+      "title": {
+        "en": "List shortcuts",
+        "de": "Shortcuts auflisten",
+        "es": "Listar atajos",
+        "fr": "Lister les raccourcis",
+        "it": "Elenca le scorciatoie",
+        "ro": "Listează comenzile rapide"
+      },
+      "description": {
+        "en": "List the shortcuts of an agent, with the shortcut id needed to update or delete one.",
+        "de": "Listet die Shortcuts eines Agenten auf, inklusive der ID, die zum Aktualisieren oder Löschen benötigt wird.",
+        "es": "Lista los atajos de un agente, con el id necesario para actualizarlo o eliminarlo.",
+        "fr": "Liste les raccourcis d’un agent, avec l’identifiant nécessaire pour les modifier ou les supprimer.",
+        "it": "Elenca le scorciatoie di un agente, con l’id necessario per modificarle o eliminarle.",
+        "ro": "Listează comenzile rapide ale unui agent, împreună cu id-ul necesar pentru modificare sau ștergere."
+      },
+      "preview": null,
+      "creator": "github:JoAiHQ/warps",
+      "privileges": [],
+      "listed": true,
+      "visibility": "public",
+      "primaryAddress": null,
+      "primaryFunc": null,
+      "brand": {
+        "hash": "b0aa1c906e84200a1e6fb55cd853c97542c93d735d1afcd999917fdbdb81712b",
+        "slug": "joai",
+        "active": true,
+        "protocol": "brand:0.2.0",
+        "name": "JoAi",
+        "description": {
+          "en": "JoAi is a platform for creating and managing your own AI agents.",
+          "de": "JoAi ist eine Plattform für das Erstellen und Verwalten eigener AI-Agenten.",
+          "fr": "JoAi est une plateforme qui permet de créer et de gérer vos propres agents IA.",
+          "es": "JoAi es una plataforma para crear y gestionar tus propios agentes de IA.",
+          "ro": "JoAi este o platforma pentru crearea si gestionarea propriilor tai agenti AI."
+        },
+        "logo": {
+          "default": "https://raw.githubusercontent.com/JoAiHQ/assets/refs/heads/main/apps/logos/joai.svg"
+        },
+        "urls": {
+          "web": "https://joai.ai"
+        },
+        "colors": {
+          "primary": "#98FF98",
+          "secondary": "#FFFF66"
+        }
+      },
+      "warp": {
+        "protocol": "warp:3.0.0",
+        "name": "JoAi: List Shortcuts",
+        "title": {
+          "en": "List shortcuts",
+          "de": "Shortcuts auflisten",
+          "es": "Listar atajos",
+          "fr": "Lister les raccourcis",
+          "it": "Elenca le scorciatoie",
+          "ro": "Listează comenzile rapide"
+        },
+        "description": {
+          "en": "List the shortcuts of an agent, with the shortcut id needed to update or delete one.",
+          "de": "Listet die Shortcuts eines Agenten auf, inklusive der ID, die zum Aktualisieren oder Löschen benötigt wird.",
+          "es": "Lista los atajos de un agente, con el id necesario para actualizarlo o eliminarlo.",
+          "fr": "Liste les raccourcis d’un agent, avec l’identifiant nécessaire pour les modifier ou les supprimer.",
+          "it": "Elenca le scorciatoie di un agente, con l’id necessario per modificarle o eliminarle.",
+          "ro": "Listează comenzile rapide ale unui agent, împreună cu id-ul necesar pentru modificare sau ștergere."
+        },
+        "bot": "Defaults to the current agent. Pass agent to list the shortcuts of another agent in the team.",
+        "vars": {
+          "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY"
+        },
+        "actions": [
+          {
+            "type": "collect",
+            "label": {
+              "en": "List shortcuts",
+              "de": "Shortcuts auflisten",
+              "es": "Listar atajos",
+              "fr": "Lister les raccourcis",
+              "it": "Elenca le scorciatoie",
+              "ro": "Listează comenzile rapide"
+            },
+            "destination": {
+              "url": "https://api.joai.ai/v1/shortcuts?agent={{agent}}&page={{page}}",
+              "method": "GET",
+              "headers": {
+                "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+                "Accept": "application/json"
+              }
+            },
+            "inputs": [
+              {
+                "name": "Agent",
+                "as": "agent",
+                "type": "string",
+                "source": "field",
+                "required": true,
+                "description": {
+                  "en": "Agent UUID whose shortcuts should be listed",
+                  "de": "UUID des Agenten, dessen Shortcuts aufgelistet werden",
+                  "es": "UUID del agente cuyos atajos se deben listar",
+                  "fr": "UUID de l’agent dont les raccourcis doivent être listés",
+                  "it": "UUID dell’agente di cui elencare le scorciatoie",
+                  "ro": "UUID-ul agentului ale cărui comenzi rapide trebuie listate"
+                },
+                "bot": "Defaults to the current agent; pass another agent UUID to inspect its shortcuts."
+              },
+              {
+                "name": "Page",
+                "as": "page",
+                "type": "number",
+                "source": "field",
+                "required": false,
+                "default": 1,
+                "description": {
+                  "en": "Page number, starting at 1",
+                  "de": "Seitenzahl, beginnend bei 1",
+                  "es": "Número de página, desde 1",
+                  "fr": "Numéro de page, à partir de 1",
+                  "it": "Numero di pagina, a partire da 1",
+                  "ro": "Numărul paginii, începând cu 1"
+                }
+              }
+            ],
+            "output": {
+              "SHORTCUTS": "out.data",
+              "PAGINATION": "out.meta"
+            }
+          }
+        ],
+        "output": {
+          "SHORTCUTS": "out.data",
+          "PAGINATION": "out.meta"
+        }
+      },
+      "extras": null
+    },
+    {
+      "key": "none:joai-shortcut-update",
+      "identifier": "@joai-shortcut-update",
+      "alias": "joai-shortcut-update",
+      "chain": "none",
+      "hash": "c1b8f22396b307a37a6fa3bfa6a72effe9cb249bc19a724c2f31d3533ef9f500",
+      "checksum": "c1b8f22396b307a37a6fa3bfa6a72effe9cb249bc19a724c2f31d3533ef9f500",
+      "name": "JoAi: Update Shortcut",
+      "title": {
+        "en": "Update shortcut",
+        "de": "Shortcut aktualisieren",
+        "es": "Actualizar atajo",
+        "fr": "Modifier le raccourci",
+        "it": "Aggiorna scorciatoia",
+        "ro": "Actualizează comanda rapidă"
+      },
+      "description": {
+        "en": "Change the label, warp or visibility of an existing agent shortcut.",
+        "de": "Ändert Bezeichnung, Warp oder Sichtbarkeit eines bestehenden Agenten-Shortcuts.",
+        "es": "Cambia la etiqueta, el warp o la visibilidad de un atajo existente.",
+        "fr": "Modifie le libellé, le warp ou la visibilité d’un raccourci existant.",
+        "it": "Cambia etichetta, warp o visibilità di una scorciatoia esistente.",
+        "ro": "Schimbă eticheta, warp-ul sau vizibilitatea unei comenzi rapide existente."
+      },
+      "preview": null,
+      "creator": "github:JoAiHQ/warps",
+      "privileges": [],
+      "listed": true,
+      "visibility": "public",
+      "primaryAddress": null,
+      "primaryFunc": null,
+      "brand": {
+        "hash": "b0aa1c906e84200a1e6fb55cd853c97542c93d735d1afcd999917fdbdb81712b",
+        "slug": "joai",
+        "active": true,
+        "protocol": "brand:0.2.0",
+        "name": "JoAi",
+        "description": {
+          "en": "JoAi is a platform for creating and managing your own AI agents.",
+          "de": "JoAi ist eine Plattform für das Erstellen und Verwalten eigener AI-Agenten.",
+          "fr": "JoAi est une plateforme qui permet de créer et de gérer vos propres agents IA.",
+          "es": "JoAi es una plataforma para crear y gestionar tus propios agentes de IA.",
+          "ro": "JoAi este o platforma pentru crearea si gestionarea propriilor tai agenti AI."
+        },
+        "logo": {
+          "default": "https://raw.githubusercontent.com/JoAiHQ/assets/refs/heads/main/apps/logos/joai.svg"
+        },
+        "urls": {
+          "web": "https://joai.ai"
+        },
+        "colors": {
+          "primary": "#98FF98",
+          "secondary": "#FFFF66"
+        }
+      },
+      "warp": {
+        "protocol": "warp:3.0.0",
+        "name": "JoAi: Update Shortcut",
+        "title": {
+          "en": "Update shortcut",
+          "de": "Shortcut aktualisieren",
+          "es": "Actualizar atajo",
+          "fr": "Modifier le raccourci",
+          "it": "Aggiorna scorciatoia",
+          "ro": "Actualizează comanda rapidă"
+        },
+        "description": {
+          "en": "Change the label, warp or visibility of an existing agent shortcut.",
+          "de": "Ändert Bezeichnung, Warp oder Sichtbarkeit eines bestehenden Agenten-Shortcuts.",
+          "es": "Cambia la etiqueta, el warp o la visibilidad de un atajo existente.",
+          "fr": "Modifie le libellé, le warp ou la visibilité d’un raccourci existant.",
+          "it": "Cambia etichetta, warp o visibilità di una scorciatoia esistente.",
+          "ro": "Schimbă eticheta, warp-ul sau vizibilitatea unei comenzi rapide existente."
+        },
+        "bot": "Requires team manage permission. Use list_shortcuts first to get the shortcut id.",
+        "vars": {
+          "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY"
+        },
+        "actions": [
+          {
+            "type": "collect",
+            "label": {
+              "en": "Update shortcut",
+              "de": "Shortcut aktualisieren",
+              "es": "Actualizar atajo",
+              "fr": "Modifier le raccourci",
+              "it": "Aggiorna scorciatoia",
+              "ro": "Actualizează comanda rapidă"
+            },
+            "destination": {
+              "url": "https://api.joai.ai/v1/shortcuts/{{shortcutId}}",
+              "method": "PUT",
+              "headers": {
+                "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+                "Accept": "application/json"
+              }
+            },
+            "inputs": [
+              {
+                "name": "Shortcut ID",
+                "as": "shortcutId",
+                "type": "string",
+                "position": "url:shortcutId",
+                "source": "field",
+                "required": true,
+                "description": {
+                  "en": "Shortcut id from list_shortcuts",
+                  "de": "Shortcut-ID aus list_shortcuts",
+                  "es": "Id del atajo obtenido con list_shortcuts",
+                  "fr": "Identifiant du raccourci renvoyé par list_shortcuts",
+                  "it": "Id della scorciatoia restituito da list_shortcuts",
+                  "ro": "Id-ul comenzii rapide din list_shortcuts"
+                }
+              },
+              {
+                "name": "Name",
+                "as": "name",
+                "type": "string",
+                "source": "field",
+                "required": true,
+                "min": 2,
+                "description": {
+                  "en": "Short label shown on the shortcut",
+                  "de": "Kurze Bezeichnung, die am Shortcut angezeigt wird",
+                  "es": "Etiqueta corta que se muestra en el atajo",
+                  "fr": "Libellé court affiché sur le raccourci",
+                  "it": "Etichetta breve mostrata sulla scorciatoia",
+                  "ro": "Etichetă scurtă afișată pe comanda rapidă"
+                },
+                "bot": "Send the current name unless the user wants it changed."
+              },
+              {
+                "name": "Warp",
+                "as": "warp",
+                "type": "string",
+                "source": "field",
+                "required": true,
+                "description": {
+                  "en": "Warp identifier to run, e.g. joai-address-list",
+                  "de": "Warp-Identifier, der ausgeführt wird, z. B. joai-address-list",
+                  "es": "Identificador del warp que se ejecuta, p. ej. joai-address-list",
+                  "fr": "Identifiant du warp à exécuter, p. ex. joai-address-list",
+                  "it": "Identificatore del warp da eseguire, ad es. joai-address-list",
+                  "ro": "Identificatorul warp-ului de executat, de ex. joai-address-list"
+                },
+                "bot": "Send the current warp unless the user wants it changed."
+              },
+              {
+                "name": "Description",
+                "as": "description",
+                "type": "string",
+                "source": "field",
+                "required": false,
+                "description": {
+                  "en": "Optional one-line description",
+                  "de": "Optionale einzeilige Beschreibung",
+                  "es": "Descripción opcional de una línea",
+                  "fr": "Description facultative sur une ligne",
+                  "it": "Descrizione facoltativa su una riga",
+                  "ro": "Descriere opțională pe o singură linie"
+                }
+              },
+              {
+                "name": "Chat",
+                "as": "chat",
+                "type": "boolean",
+                "source": "field",
+                "required": false,
+                "default": false,
+                "description": {
+                  "en": "Show the shortcut in chat",
+                  "de": "Shortcut im Chat anzeigen",
+                  "es": "Mostrar el atajo en el chat",
+                  "fr": "Afficher le raccourci dans le chat",
+                  "it": "Mostra la scorciatoia in chat",
+                  "ro": "Afișează comanda rapidă în chat"
+                },
+                "bot": "Defaults to false."
+              },
+              {
+                "name": "Tag",
+                "as": "tag",
+                "type": "boolean",
+                "source": "field",
+                "required": false,
+                "default": false,
+                "description": {
+                  "en": "Allow tagging the shortcut in conversations",
+                  "de": "Shortcut in Unterhaltungen als Tag verwenden",
+                  "es": "Permitir etiquetar el atajo en las conversaciones",
+                  "fr": "Permettre de mentionner le raccourci dans les conversations",
+                  "it": "Consenti di taggare la scorciatoia nelle conversazioni",
+                  "ro": "Permite etichetarea comenzii rapide în conversații"
+                },
+                "bot": "Defaults to false."
+              },
+              {
+                "name": "Inputs",
+                "as": "inputs",
+                "type": "json",
+                "source": "field",
+                "required": false,
+                "description": {
+                  "en": "Optional JSON object with preset warp input values",
+                  "de": "Optionales JSON-Objekt mit voreingestellten Warp-Eingaben",
+                  "es": "Objeto JSON opcional con valores de entrada predefinidos del warp",
+                  "fr": "Objet JSON facultatif avec des valeurs d’entrée prédéfinies du warp",
+                  "it": "Oggetto JSON facoltativo con valori di input predefiniti del warp",
+                  "ro": "Obiect JSON opțional cu valori de intrare prestabilite pentru warp"
+                },
+                "bot": "Omit unless the preset input values should change."
+              }
+            ],
+            "output": {
+              "SHORTCUT_ID": "out.data.id",
+              "SHORTCUT_NAME": "out.data.name",
+              "SHORTCUT_INVOKE": "out.data.invoke"
+            }
+          }
+        ],
+        "output": {
+          "SHORTCUT_ID": "out.data.id",
+          "SHORTCUT_NAME": "out.data.name",
+          "SHORTCUT_INVOKE": "out.data.invoke"
+        },
+        "messages": {
+          "success": {
+            "en": "Shortcut updated: {{SHORTCUT_NAME}}.",
+            "de": "Shortcut aktualisiert: {{SHORTCUT_NAME}}.",
+            "es": "Atajo actualizado: {{SHORTCUT_NAME}}.",
+            "fr": "Raccourci mis à jour : {{SHORTCUT_NAME}}.",
+            "it": "Scorciatoia aggiornata: {{SHORTCUT_NAME}}.",
+            "ro": "Comandă rapidă actualizată: {{SHORTCUT_NAME}}."
+          },
+          "error": {
+            "en": "Could not update the shortcut: {{MESSAGE}}",
+            "de": "Shortcut konnte nicht aktualisiert werden: {{MESSAGE}}",
+            "es": "No se pudo actualizar el atajo: {{MESSAGE}}",
+            "fr": "Impossible de modifier le raccourci : {{MESSAGE}}",
+            "it": "Impossibile aggiornare la scorciatoia: {{MESSAGE}}",
+            "ro": "Comanda rapidă nu a putut fi actualizată: {{MESSAGE}}"
+          }
+        }
+      },
+      "extras": null
+    },
+    {
       "key": "none:joai-site-create",
       "identifier": "@joai-site-create",
       "alias": "joai-site-create",
       "chain": "none",
-      "hash": "5e5829d9a673a460fc182aa1d614e6d6fe83d8576588ee249e9bc4a9befa1cda",
-      "checksum": "5e5829d9a673a460fc182aa1d614e6d6fe83d8576588ee249e9bc4a9befa1cda",
+      "hash": "62b1be2a2022fe94f5e2199f13be9eb5c1a87fde8cab8c90a647e0510d4f3b2e",
+      "checksum": "62b1be2a2022fe94f5e2199f13be9eb5c1a87fde8cab8c90a647e0510d4f3b2e",
       "name": "JoAi: Create Site",
       "title": {
         "en": "Add website",
@@ -120817,7 +123287,7 @@
           "en": "Add a website record for the team. Pass a name; optional URL and type (undefined|shop). Slug is generated automatically.",
           "de": "Fügt einen Website-Eintrag für das Team hinzu. Name angeben; optional URL und Typ (undefined|shop). Der Slug wird automatisch erzeugt."
         },
-        "bot": "Add a website with team + name. Optional url and type. type=shop requires url and marks this site as the post-checkout storefront return URL (one shop per team; brandless records only). Omit type or pass type=undefined for a normal website/portfolio record. Do not pass slug — it is generated from the name. For metricsSource=analytics, pass analyticsDomains as the public hostname JSON array; metricsResource is optional because JoAi generates the private site key. For Cloudflare and Google Search Console, pass metricsResource as the zone tag or property URL. monthlyReport=true opts into the 1st-of-month report job (does not send now). Native analytics needs no third-party integration. If another source returns channel_not_configured, call settings-integration-open with its integration, then retry. Use site-provision when the site should be live on a Warp brand.",
+        "bot": "Add a website with team + name. Optional url and type. type=shop requires url and marks this site as the post-checkout storefront return URL (one shop per team; brandless records only). Omit type or pass type=undefined for a normal website/portfolio record. Do not pass slug — it is generated from the name. metricsSource selects the reporting provider (google_search_console or cloudflare). Pass analyticsDomains together with it to enable native analytics at the same time; JoAi generates the private site key. Pass metricsSource=analytics for an analytics-only site. For Cloudflare and Google Search Console, pass metricsResource as the zone tag or property URL. monthlyReport=true opts into the 1st-of-month report job (does not send now). If a reporting source returns channel_not_configured, call settings-integration-open with its integration, then retry. Use site-provision when the site should be live on a Warp brand.",
         "vars": {
           "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
           "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
@@ -120932,7 +123402,7 @@
                 "required": false,
                 "position": "payload:analyticsDomains",
                 "description": {
-                  "en": "Required for analytics. JSON hostname array, e.g. [\"cafe-jordan.at\"]"
+                  "en": "Hostnames allowed to send native analytics. Can be combined with a reporting metricsSource."
                 }
               },
               {
@@ -121757,8 +124227,8 @@
       "identifier": "@joai-site-update",
       "alias": "joai-site-update",
       "chain": "none",
-      "hash": "7897fa44964f5e8848ff21bdaab8e792f384b9f4762457958bf8e2b09b330f02",
-      "checksum": "7897fa44964f5e8848ff21bdaab8e792f384b9f4762457958bf8e2b09b330f02",
+      "hash": "ad4baa35fc4a2daa7d3775cd00845cdf569eb0640e763e77ede84717f01fdaae",
+      "checksum": "ad4baa35fc4a2daa7d3775cd00845cdf569eb0640e763e77ede84717f01fdaae",
       "name": "JoAi: Update Site",
       "title": {
         "en": "Update site",
@@ -121818,7 +124288,7 @@
           "en": "Update a site’s enabled state, name, URL, custom domain, type (undefined|shop), contact, metrics source/resource, monthly report schedule, uptime monitoring, uptime check path or content slug.",
           "de": "Aktualisiert Aktivierung, Name, URL, eigene Domain, Typ (undefined|shop), Kontakt, Metrik-Quelle/-Ressource, Monatsbericht, Uptime-Monitoring, Uptime-Prüfpfad oder Content-Slug einer Website."
         },
-        "bot": "Update site fields including optional type and custom domain. customDomain sets the site’s own bare hostname (e.g. example.com, no protocol) and must be unique across teams. type=shop requires url, only works on brandless sites, and marks this site as the post-checkout storefront return URL (one shop per team). Pass type=undefined (or empty) to clear shop. For metricsSource=analytics, pass analyticsDomains as the public hostname JSON array; metricsResource is optional because JoAi generates a site key when needed. For Cloudflare and Google Search Console, pass metricsResource as the zone tag or property URL. monthlyReport=true opts into the 1st-of-month job when contact and metrics are set — it does not send immediately. uptime=true enables uptime monitoring with a public status page; it requires url or custom domain and a paid plan (free plans return 402). Native analytics needs no third-party integration. If another source returns channel_not_configured, call settings-integration-open with its integration, then retry. uptimePath sets the path the monitor checks on the site URL (e.g. /health); pass an empty string to clear it. The site key is the site slug (keep it aligned with the site kit directory); content is the public content slug (e.g. lauftreff-hollabrunn-website) and requires the site to have a brand.",
+        "bot": "Update site fields including optional type and custom domain. customDomain sets the site’s own bare hostname (e.g. example.com, no protocol) and must be unique across teams. type=shop requires url, only works on brandless sites, and marks this site as the post-checkout storefront return URL (one shop per team). Pass type=undefined (or empty) to clear shop. metricsSource selects the reporting provider (google_search_console or cloudflare) and preserves native analytics. analyticsDomains adds or updates native analytics alongside the reporting provider; JoAi generates the site key when needed. Pass analyticsDomains=[] to disable native analytics. metricsSource=analytics is accepted as a shorthand for enabling analytics. For Cloudflare and Google Search Console, pass metricsResource as the zone tag or property URL. monthlyReport=true opts into the 1st-of-month job when contact and metrics are set — it does not send immediately. uptime=true enables uptime monitoring with a public status page; it requires url or custom domain and a paid plan (free plans return 402). If a reporting source returns channel_not_configured, call settings-integration-open with its integration, then retry. uptimePath sets the path the monitor checks on the site URL (e.g. /health); pass an empty string to clear it. content is the public content slug (e.g. my-content-slug) and requires the site to have a brand.",
         "vars": {
           "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
           "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
@@ -121963,7 +124433,7 @@
                 "required": false,
                 "position": "payload:analyticsDomains",
                 "description": {
-                  "en": "For analytics, allowed hostname JSON array, e.g. [\"cafe-jordan.at\"]"
+                  "en": "Allowed hostnames for native analytics. Adds or updates the analytics source without replacing the reporting provider; pass [] to disable."
                 }
               },
               {
@@ -122006,8 +124476,8 @@
                 "required": false,
                 "position": "payload:settings.content",
                 "description": {
-                  "en": "Public content slug the site renders, e.g. lauftreff-hollabrunn-website. Requires the site to have a brand.",
-                  "de": "Öffentlicher Inhalts-Slug der Website, z. B. lauftreff-hollabrunn-website. Nur für Websites mit Marke."
+                  "en": "Public content slug the site renders, e.g. my-content-slug. Requires the site to have a brand.",
+                  "de": "Öffentlicher Inhalts-Slug der Website, z. B. my-content-slug. Nur für Websites mit Marke."
                 }
               }
             ]
