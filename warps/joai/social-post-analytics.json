@@ -1,0 +1,61 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Social Analytics",
+  "title": {
+    "en": "Read social analytics",
+    "de": "Social-Analyse lesen"
+  },
+  "description": {
+    "en": "Read engagement analytics for the team's published social posts.",
+    "de": "Lies die Engagement-Analyse der veröffentlichten Social-Posts des Teams."
+  },
+  "bot": "Use this to see what performs: totals, engagement by network/account/format, the best weekday and hour slots, a daily series, and the top posts by engagement. Call sync_social_post_insights first when the numbers look stale. Then repeat the formats, topics and slots that score best.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Read analytics",
+        "de": "Analyse lesen"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/social-posts/analytics?days={{days}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Days",
+          "as": "days",
+          "description": {
+            "en": "How many days back to analyse",
+            "de": "Wie viele Tage zurück analysiert werden"
+          },
+          "type": "number",
+          "position": "url:days",
+          "source": "field",
+          "required": false,
+          "default": 30
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug",
+            "de": "Team-Slug"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        }
+      ]
+    }
+  ]
+}
