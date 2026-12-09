@@ -9,7 +9,7 @@
     "en": "Create an Instagram, X, Facebook, or LinkedIn draft. Leave the time empty for a draft, or set a time to schedule it into JoAi's queue (the publish job posts later).",
     "de": "Erstelle einen Instagram-, X-, Facebook- oder LinkedIn-Entwurf. Ohne Zeit bleibt es ein Entwurf; mit Zeit wird er in JoAis Warteschlange geplant (der Publish-Job postet später)."
   },
-  "bot": "Use this to draft or schedule an Instagram, X, Facebook, or LinkedIn post. Prefer exportId (Studio export UUID) or elementVariationId when posting Studio/element stills — JoAi copies those images onto the post and leaves the originals alone. Otherwise upload with media_upload and pass IDs in media. Do not combine media with exportId or elementVariationId. For Instagram, set format to feed (default), short (one MP4 → Reel), or story (one JPEG or MP4). Use list_social_accounts first when the team has more than one connected profile and pass the chosen account id as accountId — on Facebook that selects the Page. Set scheduledAt in the team timezone when the user names a time - that only queues the post; JoAi's publish job posts to the network later. Omit scheduledAt to keep a draft. Platforms: instagram, x, facebook, linkedin. The response includes shareUrl — a public preview link (caption, media, network, time) you can give the user for review before publish.",
+  "bot": "Use this to draft or schedule an Instagram, X, Facebook, or LinkedIn post. Prefer exportId (Studio export UUID) or elementVariationId when posting Studio/element stills — JoAi copies those images onto the post and leaves the originals alone. Otherwise upload with media_upload and pass IDs in media. Do not combine media with exportId or elementVariationId. For Instagram, set format to feed (default), short (one MP4 → Reel), or story (one JPEG or MP4). Call list_social_accounts before creating the post: when more than one profile or Page is connected, accountId is required — pass the chosen account id (on Facebook that selects the Page). Set scheduledAt in the team timezone when the user names a time - that only queues the post; JoAi's publish job posts to the network later. Omit scheduledAt to keep a draft. Platforms: instagram, x, facebook, linkedin. The response includes shareUrl — a public preview link (caption, media, network, time) you can give the user for review before publish.",
   "vars": {
     "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
     "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
@@ -53,10 +53,10 @@
           "name": "Account",
           "as": "accountId",
           "description": {
-            "en": "Optional profile or Page ID from list_social_accounts. On Facebook this chooses the Page; omit to use the default Page.",
-            "de": "Optionale Profil- oder Seiten-ID aus list_social_accounts. Bei Facebook wird damit die Seite gewählt; weglassen für die Standardseite."
+            "en": "Profile or Page ID from list_social_accounts. Required when more than one profile or Page is connected; on Facebook it selects the Page. Omit only when exactly one is connected.",
+            "de": "Profil- oder Seiten-ID aus list_social_accounts. Erforderlich, wenn mehr als ein Profil bzw. eine Seite verbunden ist; bei Facebook wird damit die Seite gewählt. Nur weglassen, wenn genau eines verbunden ist."
           },
-          "bot": "Account id from list_social_accounts. Required to target a specific Facebook Page when more than one is connected. Omit for the default profile.",
+          "bot": "Account id from list_social_accounts. Required when more than one account is connected; on Facebook it selects the Page. Omit only when exactly one is connected.",
           "type": "string",
           "source": "field",
           "required": false
@@ -68,6 +68,18 @@
             "en": "Post caption or tweet text",
             "de": "Bildunterschrift oder Tweet-Text"
           },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Collaborators",
+          "as": "collaborators",
+          "description": {
+            "en": "Collaborator usernames (without @). Supported where the network allows it — Instagram feed and Reels today.",
+            "de": "Benutzernamen als Mitwirkende (ohne @). Unterstützt, wo das Netzwerk es erlaubt – derzeit Instagram Feed und Reels."
+          },
+          "bot": "JSON array of usernames without @. Supported where the network allows it — Instagram feed and Reels today.",
           "type": "string",
           "source": "field",
           "required": false
