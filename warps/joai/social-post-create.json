@@ -9,7 +9,7 @@
     "en": "Create an Instagram, X, Facebook, or LinkedIn draft. Leave the time empty for a draft, or set a time to schedule it into JoAi's queue (the publish job posts later).",
     "de": "Erstelle einen Instagram-, X-, Facebook- oder LinkedIn-Entwurf. Ohne Zeit bleibt es ein Entwurf; mit Zeit wird er in JoAis Warteschlange geplant (der Publish-Job postet später)."
   },
-  "bot": "Use this to draft or schedule an Instagram, X, Facebook, or LinkedIn post. Prefer exportId (Studio export UUID) or elementVariationId when posting Studio/element stills — JoAi copies those images onto the post and leaves the originals alone. Otherwise upload with media_upload and pass IDs in media. Do not combine media with exportId or elementVariationId. For Instagram, set format to feed (default), short (one MP4 → Reel), or story (one JPEG or MP4). Call list_social_accounts before creating the post: when more than one profile or Page is connected, accountId is required — pass the chosen account id (on Facebook that selects the Page). Set scheduledAt in the team timezone when the user names a time - that only queues the post; JoAi's publish job posts to the network later. Omit scheduledAt to keep a draft. Platforms: instagram, x, facebook, linkedin. The response includes shareUrl — a public preview link (caption, media, network, time) you can give the user for review before publish.",
+  "bot": "Use this to draft or schedule an Instagram, X, Facebook, or LinkedIn post. Prefer exportIds (ordered Studio export UUIDs, one per slide; a single slide is a one-item array) or elementVariationId when posting Studio/element stills — JoAi copies those images onto the post and leaves the originals alone. Otherwise upload with media_upload and pass IDs in media. Do not combine media with exportIds or elementVariationId. For Instagram, set format to feed (default), short (one MP4 → Reel), or story (one JPEG or MP4). Call list_social_accounts before creating the post: when more than one profile or Page is connected, accountId is required — pass the chosen account id (on Facebook that selects the Page). Set scheduledAt in the team timezone when the user names a time - that only queues the post; JoAi's publish job posts to the network later. Omit scheduledAt to keep a draft. Platforms: instagram, x, facebook, linkedin. The response includes shareUrl — a public preview link (caption, media, network, time) you can give the user for review before publish.",
   "vars": {
     "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
     "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
@@ -105,32 +105,32 @@
           "name": "Media",
           "as": "media",
           "description": {
-            "en": "Ordered team media IDs, e.g. [\"abc\",\"def\"]. Instagram feed: JPEG 1–10 or one MP4; short: one MP4; story: one JPEG or MP4. X: JPEG/PNG/WEBP/GIF 0–4. Facebook: JPEG/PNG/WEBP/GIF 0–10. LinkedIn: JPEG/PNG/GIF 0–9. Upload with media_upload first. Do not combine with exportId or elementVariationId.",
-            "de": "Team-Medien-IDs in Reihenfolge, z.B. [\"abc\",\"def\"]. Instagram Feed: JPEG 1–10 oder ein MP4; Short: ein MP4; Story: ein JPEG oder MP4. X: JPEG/PNG/WEBP/GIF 0–4. Facebook: JPEG/PNG/WEBP/GIF 0–10. LinkedIn: JPEG/PNG/GIF 0–9. Zuerst mit media_upload hochladen. Nicht zusammen mit exportId oder elementVariationId."
+            "en": "Ordered team media IDs, e.g. [\"abc\",\"def\"]. Instagram feed: JPEG 1–10 or one MP4; short: one MP4; story: one JPEG or MP4. X: JPEG/PNG/WEBP/GIF 0–4. Facebook: JPEG/PNG/WEBP/GIF 0–10. LinkedIn: JPEG/PNG/GIF 0–9. Upload with media_upload first. Do not combine with exportIds or elementVariationId.",
+            "de": "Team-Medien-IDs in Reihenfolge, z.B. [\"abc\",\"def\"]. Instagram Feed: JPEG 1–10 oder ein MP4; Short: ein MP4; Story: ein JPEG oder MP4. X: JPEG/PNG/WEBP/GIF 0–4. Facebook: JPEG/PNG/WEBP/GIF 0–10. LinkedIn: JPEG/PNG/GIF 0–9. Zuerst mit media_upload hochladen. Nicht zusammen mit exportIds oder elementVariationId."
           },
-          "bot": "JSON array of media IDs from media_upload, in order. Optional for X, Facebook, and LinkedIn text-only posts. Mutually exclusive with exportId and elementVariationId. JoAi copies media onto the post.",
+          "bot": "JSON array of media IDs from media_upload, in order. Optional for X, Facebook, and LinkedIn text-only posts. Mutually exclusive with exportIds and elementVariationId. JoAi copies media onto the post.",
           "type": "string",
           "source": "field",
           "required": false
         },
         {
-          "name": "Studio export",
-          "as": "exportId",
-          "description": {
-            "en": "Studio export UUID. Copies still images from that export onto the post. Mutually exclusive with media and elementVariationId.",
-            "de": "Studio-Export-UUID. Kopiert Standbilder aus dem Export auf den Post. Nicht zusammen mit media oder elementVariationId."
-          },
-          "bot": "UUID from studio_export / project export. Use instead of media when posting Studio stills.",
+          "name": "Studio exports",
+          "as": "exportIds",
           "type": "string",
           "source": "field",
-          "required": false
+          "required": false,
+          "description": {
+            "en": "Ordered Studio export UUIDs as a JSON array, one per slide. A single slide is a one-item array. Mutually exclusive with media and elementVariationId.",
+            "de": "Geordnete Studio-Export-UUIDs als JSON-Array, eine pro Slide. Eine einzelne Slide ist ein Array mit einem Element. Nicht zusammen mit media oder elementVariationId."
+          },
+          "bot": "JSON array of export UUIDs in slide order, e.g. [\"uuid-a\",\"uuid-b\"]. A single slide is [\"uuid\"]. Each export contributes its stills in order."
         },
         {
           "name": "Element variation",
           "as": "elementVariationId",
           "description": {
-            "en": "Element variation ID. Copies the variation images (primary first) onto the post. Mutually exclusive with media and exportId.",
-            "de": "Element-Variation-ID. Kopiert die Variationsbilder (Primär zuerst) auf den Post. Nicht zusammen mit media oder exportId."
+            "en": "Element variation ID. Copies the variation images (primary first) onto the post. Mutually exclusive with media and exportIds.",
+            "de": "Element-Variation-ID. Kopiert die Variationsbilder (Primär zuerst) auf den Post. Nicht zusammen mit media oder exportIds."
           },
           "bot": "Hashid from list_element_variations / generate_element_variation. Use instead of media when posting element stills.",
           "type": "string",
