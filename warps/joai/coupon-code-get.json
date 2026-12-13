@@ -1,0 +1,116 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Get Coupon Code",
+  "title": {
+    "en": "Look up a voucher code",
+    "de": "Gutschein-Code prüfen",
+    "fr": "Consulter un code de bon",
+    "es": "Consultar un código de vale",
+    "it": "Controlla un codice del buono",
+    "ro": "Verifică un cod de voucher"
+  },
+  "description": {
+    "en": "Look up a voucher code and return its balance, status, expiry and coupon name.",
+    "de": "Einen Gutschein-Code prüfen und Guthaben, Status, Ablaufdatum und Gutscheinnamen zurückgeben.",
+    "fr": "Consulte un code de bon et renvoie son solde, son statut, son expiration et le nom du coupon.",
+    "es": "Consulta un código de vale y devuelve su saldo, estado, caducidad y nombre del cupón.",
+    "it": "Controlla un codice del buono e restituisce saldo, stato, scadenza e nome del coupon.",
+    "ro": "Verifică un cod de voucher și returnează soldul, starea, expirarea și numele cuponului."
+  },
+  "bot": "Use when the user wants to check a voucher code before redeeming or voiding it.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Look up code",
+        "de": "Code prüfen",
+        "fr": "Consulter le code",
+        "es": "Consultar código",
+        "it": "Controlla codice",
+        "ro": "Verifică codul"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/coupon-codes/{{code}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Code",
+          "as": "code",
+          "description": {
+            "en": "Voucher code, for example VCH-ABCD-EFGH.",
+            "de": "Gutschein-Code, zum Beispiel VCH-ABCD-EFGH.",
+            "fr": "Code du bon, par exemple VCH-ABCD-EFGH.",
+            "es": "Código del vale, por ejemplo VCH-ABCD-EFGH.",
+            "it": "Codice del buono, ad esempio VCH-ABCD-EFGH.",
+            "ro": "Codul voucherului, de exemplu VCH-ABCD-EFGH."
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:code"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug for this action. Defaults to the current team.",
+            "de": "Team-Slug für diese Aktion. Standardmäßig das aktuelle Team.",
+            "fr": "Slug d'équipe pour cette action. Par défaut l'équipe actuelle.",
+            "es": "Slug del equipo para esta acción. Por defecto el equipo actual.",
+            "it": "Slug del team per questa azione. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei pentru această acțiune. Implicit echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "bot": "The slug of the team to operate on. Omit to use the current team."
+        }
+      ],
+      "output": {
+        "CODE": "out.data.code",
+        "BALANCE": "out.data.balance",
+        "STATUS": "out.data.status",
+        "EXPIRES_AT": "out.data.expiresAt",
+        "USES_LEFT": "out.data.usesLeft",
+        "COUPON_NAME": "out.data.couponName"
+      }
+    }
+  ],
+  "output": {
+    "CODE": "out.data.code",
+    "BALANCE": "out.data.balance",
+    "STATUS": "out.data.status",
+    "EXPIRES_AT": "out.data.expiresAt",
+    "USES_LEFT": "out.data.usesLeft",
+    "COUPON_NAME": "out.data.couponName"
+  },
+  "messages": {
+    "success": {
+      "en": "Voucher {{CODE}}: balance {{BALANCE}}, status {{STATUS}}.",
+      "de": "Gutschein {{CODE}}: Guthaben {{BALANCE}}, Status {{STATUS}}.",
+      "fr": "Bon {{CODE}} : solde {{BALANCE}}, statut {{STATUS}}.",
+      "es": "Vale {{CODE}}: saldo {{BALANCE}}, estado {{STATUS}}.",
+      "it": "Buono {{CODE}}: saldo {{BALANCE}}, stato {{STATUS}}.",
+      "ro": "Voucher {{CODE}}: sold {{BALANCE}}, stare {{STATUS}}."
+    },
+    "error": {
+      "en": "Voucher code not found or could not be loaded: {{MESSAGE}}",
+      "de": "Gutschein-Code nicht gefunden oder konnte nicht geladen werden: {{MESSAGE}}",
+      "fr": "Code de bon introuvable ou impossible à charger : {{MESSAGE}}",
+      "es": "Código de vale no encontrado o no se pudo cargar: {{MESSAGE}}",
+      "it": "Codice del buono non trovato o non caricabile: {{MESSAGE}}",
+      "ro": "Codul voucherului nu a fost găsit sau nu a putut fi încărcat: {{MESSAGE}}"
+    }
+  }
+}

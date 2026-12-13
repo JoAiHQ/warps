@@ -2094,6 +2094,101 @@ export const meta: Record<string, WarpExtras> = {
       ],
     },
   },
+  'coupon-code-issue': {
+    keywords: {
+      en: ['issue voucher', 'issue voucher code', 'gift card code', 'create voucher code', 'gift voucher'],
+      de: ['Gutschein ausgeben', 'Gutschein-Code ausgeben', 'Geschenkkarte Code', 'Gutschein-Code erstellen', 'Geschenkgutschein'],
+    },
+    useCases: {
+      en: ['Issue a gift-voucher code after a customer pays on site', 'Create several voucher codes for a promotion', 'Email a voucher code to a recipient'],
+      de: ['Einen Gutschein-Code ausgeben, nachdem der Kunde vor Ort bezahlt hat', 'Mehrere Gutschein-Codes für eine Aktion erstellen', 'Einen Gutschein-Code per E-Mail an einen Empfänger senden'],
+    },
+    category: 'commerce',
+    faq: {
+      en: [
+        { question: 'Are codes generated automatically?', answer: 'Yes. The server generates unique VCH-XXXX-XXXX codes.' },
+      ],
+      de: [
+        { question: 'Werden die Codes automatisch erzeugt?', answer: 'Ja. Der Server erzeugt eindeutige VCH-XXXX-XXXX Codes.' },
+      ],
+    },
+  },
+  'coupon-code-list': {
+    keywords: {
+      en: ['list voucher codes', 'issued vouchers', 'voucher balances', 'gift card codes'],
+      de: ['Gutschein-Codes auflisten', 'ausgegebene Gutscheine', 'Gutschein-Guthaben', 'Geschenkkarten-Codes'],
+    },
+    useCases: {
+      en: ['See which voucher codes were issued', 'Check remaining voucher balances', 'Find an issued voucher by code'],
+      de: ['Sehen, welche Gutschein-Codes ausgegeben wurden', 'Verbleibende Gutschein-Guthaben prüfen', 'Einen ausgegebenen Gutschein anhand des Codes finden'],
+    },
+    category: 'commerce',
+    faq: {
+      en: [
+        { question: 'Can I filter by status?', answer: 'The list is paginated; use the code lookup to inspect one voucher.' },
+      ],
+      de: [
+        { question: 'Kann ich nach Status filtern?', answer: 'Die Liste ist paginiert; nutze die Code-Prüfung, um einen Gutschein anzusehen.' },
+      ],
+    },
+  },
+  'coupon-code-get': {
+    keywords: {
+      en: ['check voucher', 'voucher balance', 'voucher status', 'lookup voucher code'],
+      de: ['Gutschein prüfen', 'Gutschein-Guthaben', 'Gutschein-Status', 'Gutschein-Code prüfen'],
+    },
+    useCases: {
+      en: ['Check a voucher balance before redeeming', 'Verify whether a voucher is still valid', 'Look up the coupon behind a voucher code'],
+      de: ['Das Guthaben eines Gutscheins vor dem Einlösen prüfen', 'Prüfen, ob ein Gutschein noch gültig ist', 'Den Gutschein hinter einem Code nachschlagen'],
+    },
+    category: 'commerce',
+    faq: {
+      en: [
+        { question: 'Does this redeem the voucher?', answer: 'No. It only reads the voucher.' },
+      ],
+      de: [
+        { question: 'Wird der Gutschein dabei eingelöst?', answer: 'Nein. Er wird nur gelesen.' },
+      ],
+    },
+  },
+  'coupon-code-redeem': {
+    keywords: {
+      en: ['redeem voucher', 'use voucher code', 'redeem gift card', 'partial voucher redemption'],
+      de: ['Gutschein einlösen', 'Gutschein-Code verwenden', 'Geschenkkarte einlösen', 'Gutschein teilweise einlösen'],
+    },
+    useCases: {
+      en: ['Redeem the full value of a voucher', 'Use part of a voucher balance', 'Link a voucher redemption to an order or appointment'],
+      de: ['Den vollen Wert eines Gutscheins einlösen', 'Einen Teil des Gutschein-Guthabens verwenden', 'Eine Gutschein-Einlösung mit einer Bestellung oder einem Termin verknüpfen'],
+    },
+    category: 'commerce',
+    faq: {
+      en: [
+        { question: 'Can I redeem part of a voucher?', answer: 'Yes. Provide amount in cents and the remaining balance stays on the code.' },
+      ],
+      de: [
+        { question: 'Kann ich einen Gutschein teilweise einlösen?', answer: 'Ja. Gib den Betrag in Cent an; das restliche Guthaben bleibt am Code.' },
+      ],
+    },
+  },
+  'coupon-code-void': {
+    keywords: {
+      en: ['void voucher', 'cancel voucher code', 'invalidate voucher', 'block voucher'],
+      de: ['Gutschein stornieren', 'Gutschein-Code abbrechen', 'Gutschein ungültig machen', 'Gutschein sperren'],
+    },
+    useCases: {
+      en: ['Void a lost or misused voucher code', 'Cancel a voucher after a refund', 'Make a voucher unusable'],
+      de: ['Einen verlorenen oder missbrauchten Gutschein-Code stornieren', 'Einen Gutschein nach einer Rückerstattung abbrechen', 'Einen Gutschein unbrauchbar machen'],
+    },
+    category: 'commerce',
+    faq: {
+      en: [
+        { question: 'Can a voided voucher be restored?', answer: 'No. Issue a new code instead.' },
+      ],
+      de: [
+        { question: 'Kann ein stornierter Gutschein wiederhergestellt werden?', answer: 'Nein. Gib stattdessen einen neuen Code aus.' },
+      ],
+    },
+  },
   'private-warp-create': {
     keywords: {
       en: ['create private automation', 'custom action', 'create form', 'submit form', 'build automation'],

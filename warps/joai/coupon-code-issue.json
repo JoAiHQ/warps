@@ -1,0 +1,186 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Issue Coupon Codes",
+  "title": {
+    "en": "Issue voucher codes",
+    "de": "Gutschein-Codes ausgeben",
+    "fr": "Émettre des codes de bon",
+    "es": "Emitir códigos de vale",
+    "it": "Emetti codici del buono",
+    "ro": "Emite coduri de voucher"
+  },
+  "description": {
+    "en": "Issue one or more voucher codes for a gift-voucher coupon. Codes are generated server-side and can be emailed to the recipient.",
+    "de": "Einen oder mehrere Gutschein-Codes für einen Gutschein ausgeben. Die Codes werden serverseitig erzeugt und können per E-Mail an den Empfänger gesendet werden.",
+    "fr": "Émet un ou plusieurs codes pour un coupon cadeau. Les codes sont générés côté serveur et peuvent être envoyés par e-mail au destinataire.",
+    "es": "Emite uno o varios códigos para un cupón de vale regalo. Los códigos se generan en el servidor y pueden enviarse por correo al destinatario.",
+    "it": "Emetti uno o più codici per un coupon buono regalo. I codici sono generati sul server e possono essere inviati via e-mail al destinatario.",
+    "ro": "Emite unul sau mai multe coduri pentru un cupon voucher cadou. Codurile sunt generate pe server și pot fi trimise prin e-mail destinatarului."
+  },
+  "bot": "Use when the user wants to issue voucher codes for a gift-voucher coupon. Requires the coupon ID and the number of codes. Optionally email the codes to a recipient.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Issue codes",
+        "de": "Codes ausgeben",
+        "fr": "Émettre les codes",
+        "es": "Emitir códigos",
+        "it": "Emetti codici",
+        "ro": "Emite coduri"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/coupons/{{coupon_id}}/codes",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Coupon ID",
+          "as": "coupon_id",
+          "description": {
+            "en": "Coupon hash ID.",
+            "de": "Gutschein-Hash-ID.",
+            "fr": "ID hash du coupon.",
+            "es": "ID hash del cupón.",
+            "it": "ID hash del coupon.",
+            "ro": "ID hash al cuponului."
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:coupon_id"
+        },
+        {
+          "name": "Quantity",
+          "as": "quantity",
+          "description": {
+            "en": "Number of codes to issue (1-100).",
+            "de": "Anzahl der auszugebenden Codes (1-100).",
+            "fr": "Nombre de codes à émettre (1-100).",
+            "es": "Número de códigos a emitir (1-100).",
+            "it": "Numero di codici da emettere (1-100).",
+            "ro": "Numărul de coduri de emis (1-100)."
+          },
+          "type": "uint16",
+          "source": "field",
+          "required": false,
+          "default": 1
+        },
+        {
+          "name": "Contact ID",
+          "as": "contactId",
+          "description": {
+            "en": "Optional contact hash ID to personalise the codes.",
+            "de": "Optionale Kontakt-Hash-ID zur Personalisierung.",
+            "fr": "ID hash du contact facultative pour personnaliser les codes.",
+            "es": "ID hash de contacto opcional para personalizar los códigos.",
+            "it": "ID hash del contatto facoltativo per personalizzare i codici.",
+            "ro": "ID hash de contact opțional pentru personalizarea codurilor."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Order ID",
+          "as": "orderId",
+          "description": {
+            "en": "Optional order hash ID to link the codes to an order.",
+            "de": "Optionale Bestell-Hash-ID, um die Codes mit einer Bestellung zu verknüpfen.",
+            "fr": "ID hash de commande facultative pour lier les codes à une commande.",
+            "es": "ID hash de pedido opcional para vincular los códigos a un pedido.",
+            "it": "ID hash dell’ordine facoltativo per collegare i codici a un ordine.",
+            "ro": "ID hash de comandă opțional pentru a lega codurile de o comandă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Email",
+          "as": "email",
+          "description": {
+            "en": "Optional email address to send the codes to.",
+            "de": "Optionale E-Mail-Adresse, an die die Codes gesendet werden.",
+            "fr": "Adresse e-mail facultative pour envoyer les codes.",
+            "es": "Dirección de correo opcional para enviar los códigos.",
+            "it": "Indirizzo e-mail facoltativo per inviare i codici.",
+            "ro": "Adresă de e-mail opțională pentru trimiterea codurilor."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Recipient name",
+          "as": "name",
+          "description": {
+            "en": "Optional recipient name for the email.",
+            "de": "Optionaler Empfängername für die E-Mail.",
+            "fr": "Nom du destinataire facultatif pour l’e-mail.",
+            "es": "Nombre del destinatario opcional para el correo.",
+            "it": "Nome del destinatario facoltativo per l’e-mail.",
+            "ro": "Numele destinatarului opțional pentru e-mail."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug for this action. Defaults to the current team.",
+            "de": "Team-Slug für diese Aktion. Standardmäßig das aktuelle Team.",
+            "fr": "Slug d'équipe pour cette action. Par défaut l'équipe actuelle.",
+            "es": "Slug del equipo para esta acción. Por defecto el equipo actual.",
+            "it": "Slug del team per questa azione. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei pentru această acțiune. Implicit echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "bot": "The slug of the team to operate on. Omit to use the current team."
+        }
+      ],
+      "output": {
+        "COUPON_CODE_COUNT": "out.data.length",
+        "COUPON_CODE": "out.data.0.code",
+        "COUPON_CODE_ID": "out.data.0.id"
+      }
+    }
+  ],
+  "output": {
+    "COUPON_CODE_COUNT": "out.data.length",
+    "COUPON_CODE": "out.data.0.code",
+    "COUPON_CODE_ID": "out.data.0.id"
+  },
+  "messages": {
+    "success": {
+      "en": "Issued {{COUPON_CODE_COUNT}} voucher code(s).",
+      "de": "{{COUPON_CODE_COUNT}} Gutschein-Code(s) ausgegeben.",
+      "fr": "{{COUPON_CODE_COUNT}} code(s) de bon émis.",
+      "es": "{{COUPON_CODE_COUNT}} código(s) de vale emitidos.",
+      "it": "{{COUPON_CODE_COUNT}} codice/i del buono emessi.",
+      "ro": "{{COUPON_CODE_COUNT}} cod(uri) de voucher emise."
+    },
+    "error": {
+      "en": "Failed to issue voucher codes: {{MESSAGE}}",
+      "de": "Gutschein-Codes konnten nicht ausgegeben werden: {{MESSAGE}}",
+      "fr": "Échec de l’émission des codes : {{MESSAGE}}",
+      "es": "Error al emitir los códigos: {{MESSAGE}}",
+      "it": "Impossibile emettere i codici: {{MESSAGE}}",
+      "ro": "Nu s-au putut emite codurile: {{MESSAGE}}"
+    }
+  }
+}

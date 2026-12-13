@@ -1,0 +1,108 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Void Coupon Code",
+  "title": {
+    "en": "Void a voucher code",
+    "de": "Gutschein-Code stornieren",
+    "fr": "Annuler un code de bon",
+    "es": "Anular un código de vale",
+    "it": "Annulla un codice del buono",
+    "ro": "Anulează un cod de voucher"
+  },
+  "description": {
+    "en": "Void a voucher code so it can no longer be redeemed.",
+    "de": "Einen Gutschein-Code stornieren, sodass er nicht mehr eingelöst werden kann.",
+    "fr": "Annule un code de bon pour qu’il ne puisse plus être utilisé.",
+    "es": "Anula un código de vale para que ya no se pueda canjear.",
+    "it": "Annulla un codice del buono in modo che non possa più essere utilizzato.",
+    "ro": "Anulează un cod de voucher astfel încât să nu mai poată fi folosit."
+  },
+  "bot": "Use when the user wants to invalidate a voucher code.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Void code",
+        "de": "Code stornieren",
+        "fr": "Annuler le code",
+        "es": "Anular código",
+        "it": "Annulla codice",
+        "ro": "Anulează codul"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/coupon-codes/{{code}}",
+        "method": "DELETE",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Code",
+          "as": "code",
+          "description": {
+            "en": "Voucher code, for example VCH-ABCD-EFGH.",
+            "de": "Gutschein-Code, zum Beispiel VCH-ABCD-EFGH.",
+            "fr": "Code du bon, par exemple VCH-ABCD-EFGH.",
+            "es": "Código del vale, por ejemplo VCH-ABCD-EFGH.",
+            "it": "Codice del buono, ad esempio VCH-ABCD-EFGH.",
+            "ro": "Codul voucherului, de exemplu VCH-ABCD-EFGH."
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:code"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug for this action. Defaults to the current team.",
+            "de": "Team-Slug für diese Aktion. Standardmäßig das aktuelle Team.",
+            "fr": "Slug d'équipe pour cette action. Par défaut l'équipe actuelle.",
+            "es": "Slug del equipo para esta acción. Por defecto el equipo actual.",
+            "it": "Slug del team per questa azione. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei pentru această acțiune. Implicit echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "bot": "The slug of the team to operate on. Omit to use the current team."
+        }
+      ],
+      "output": {
+        "CODE": "out.data.code",
+        "STATUS": "out.data.status"
+      }
+    }
+  ],
+  "output": {
+    "CODE": "out.data.code",
+    "STATUS": "out.data.status"
+  },
+  "messages": {
+    "success": {
+      "en": "Voucher {{CODE}} is now {{STATUS}}.",
+      "de": "Gutschein {{CODE}} ist jetzt {{STATUS}}.",
+      "fr": "Le bon {{CODE}} est maintenant {{STATUS}}.",
+      "es": "El vale {{CODE}} ahora está {{STATUS}}.",
+      "it": "Il buono {{CODE}} ora è {{STATUS}}.",
+      "ro": "Voucherul {{CODE}} este acum {{STATUS}}."
+    },
+    "error": {
+      "en": "Failed to void voucher code: {{MESSAGE}}",
+      "de": "Gutschein-Code konnte nicht storniert werden: {{MESSAGE}}",
+      "fr": "Échec de l’annulation du code : {{MESSAGE}}",
+      "es": "Error al anular el código: {{MESSAGE}}",
+      "it": "Impossibile annullare il codice: {{MESSAGE}}",
+      "ro": "Nu s-a putut anula codul: {{MESSAGE}}"
+    }
+  }
+}

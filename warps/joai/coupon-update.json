@@ -17,7 +17,7 @@
     "it": "Aggiorna un coupon esistente — codice, percentuale o importo, ordine minimo, limite di utilizzi o scadenza. Vengono modificati solo i campi forniti.",
     "ro": "Actualizează un cupon existent — cod, procent sau sumă, valoare minimă, limită de utilizări sau expirare. Se schimbă doar câmpurile furnizate."
   },
-  "bot": "Use when the user wants to change an existing coupon. If the user refers to a coupon by code, list coupons first to find the matching ID, and set optional restrictedItems to limit the discount to specific items.",
+  "bot": "Use when the user wants to change an existing coupon. If the user refers to a coupon by code, list coupons first to find the matching ID, and set optional restrictedItems to limit the discount to specific items. For gift vouchers set type=voucher and provide amount as the voucher value; price is the sale price and voucherValidityDays defaults to 3 years.",
   "vars": {
     "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
     "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
@@ -95,14 +95,96 @@
           "name": "Amount",
           "as": "amount",
           "description": {
-            "en": "Fixed discount in cents",
-            "de": "Festbetrag-Rabatt in Cent",
-            "fr": "Montant fixe en centimes",
-            "es": "Importe fijo en céntimos",
-            "it": "Importo fisso in centesimi",
-            "ro": "Reducere fixă în cenți"
+            "en": "Fixed discount in cents, or the voucher value for gift vouchers. For discounts provide percent or amount, not both.",
+            "de": "Festbetrag-Rabatt in Cent oder der Gutscheinwert für Geschenkgutscheine. Bei Rabatten entweder Prozent oder Betrag angeben.",
+            "fr": "Montant fixe en centimes, ou la valeur du bon pour les bons cadeaux. Pour les remises, fournissez un pourcentage ou un montant, pas les deux.",
+            "es": "Importe fijo en céntimos, o el valor del vale para vales regalo. Para descuentos, proporciona porcentaje o importe, no ambos.",
+            "it": "Importo fisso in centesimi, o il valore del buono per i buoni regalo. Per gli sconti, fornisci percentuale o importo, non entrambi.",
+            "ro": "Sumă fixă în cenți sau valoarea voucherului pentru vouchere cadou. Pentru reduceri, furnizează procent sau sumă, nu ambele."
           },
           "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Type",
+          "as": "type",
+          "description": {
+            "en": "Coupon type: discount or voucher. Vouchers are gift cards that issue codes.",
+            "de": "Gutscheinart: Rabatt oder Gutschein. Gutscheine sind Geschenkkarten, für die Codes ausgegeben werden.",
+            "fr": "Type de coupon : remise ou bon. Les bons sont des cartes cadeaux qui émettent des codes.",
+            "es": "Tipo de cupón: descuento o vale. Los vales son tarjetas regalo que emiten códigos.",
+            "it": "Tipo di coupon: sconto o buono. I buoni sono carte regalo che emettono codici.",
+            "ro": "Tip de cupon: reducere sau voucher. Voucherele sunt carduri cadou pentru care se emit coduri."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "options": {
+            "discount": "Discount",
+            "voucher": "Gift voucher"
+          },
+          "bot": "Use voucher for a gift card that issues redeemable codes."
+        },
+        {
+          "name": "Voucher validity days",
+          "as": "voucherValidityDays",
+          "description": {
+            "en": "Voucher validity in days after issue. Defaults to 1095 (3 years).",
+            "de": "Gültigkeit des Gutscheins in Tagen nach Ausgabe. Standard 1095 (3 Jahre).",
+            "fr": "Validité du bon en jours après émission. Par défaut 1095 (3 ans).",
+            "es": "Validez del vale en días tras la emisión. Por defecto 1095 (3 años).",
+            "it": "Validità del buono in giorni dopo l’emissione. Predefinito 1095 (3 anni).",
+            "ro": "Valabilitatea voucherului în zile după emitere. Implicit 1095 (3 ani)."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "Only for vouchers. Defaults to 3 years server-side."
+        },
+        {
+          "name": "Price",
+          "as": "price",
+          "description": {
+            "en": "Sale price in cents. Required if the voucher should be sold on the store.",
+            "de": "Verkaufspreis in Cent. Erforderlich, wenn der Gutschein im Shop verkauft werden soll.",
+            "fr": "Prix de vente en centimes. Requis si le bon doit être vendu en boutique.",
+            "es": "Precio de venta en céntimos. Obligatorio si el vale se vende en la tienda.",
+            "it": "Prezzo di vendita in centesimi. Necessario se il buono deve essere venduto nel negozio.",
+            "ro": "Preț de vânzare în cenți. Necesar dacă voucherul se vinde în magazin."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Digital",
+          "as": "digital",
+          "description": {
+            "en": "Whether the voucher is delivered digitally (email/code) or is a printed card.",
+            "de": "Ob der Gutschein digital (E-Mail/Code) oder als gedruckte Karte geliefert wird.",
+            "fr": "Si le bon est livré numériquement (e-mail/code) ou sous forme de carte imprimée.",
+            "es": "Si el vale se entrega digitalmente (correo/código) o como tarjeta impresa.",
+            "it": "Se il buono viene consegnato digitalmente (e-mail/codice) o come card stampata.",
+            "ro": "Dacă voucherul este livrat digital (e-mail/cod) sau ca un card tipărit."
+          },
+          "type": "boolean",
+          "source": "field",
+          "required": false,
+          "bot": "Set false for printed cards that need shipping or pickup."
+        },
+        {
+          "name": "Name",
+          "as": "name",
+          "description": {
+            "en": "Translatable coupon name map, for example {\"en\":\"Gift voucher 50\",\"de\":\"Gutschein 50\"}.",
+            "de": "Übersetzbare Gutscheinbezeichnung, zum Beispiel {\"en\":\"Gift voucher 50\",\"de\":\"Gutschein 50\"}.",
+            "fr": "Nom traduisible du coupon, par exemple {\"en\":\"Gift voucher 50\",\"fr\":\"Bon 50\"}.",
+            "es": "Nombre traducible del cupón, por ejemplo {\"en\":\"Gift voucher 50\",\"es\":\"Vale 50\"}.",
+            "it": "Nome traducibile del coupon, per esempio {\"en\":\"Gift voucher 50\",\"it\":\"Buono 50\"}.",
+            "ro": "Numele traductibil al cuponului, de exemplu {\"en\":\"Gift voucher 50\",\"ro\":\"Voucher 50\"}."
+          },
+          "type": "json",
           "source": "field",
           "required": false
         },
@@ -208,13 +290,19 @@
       ],
       "output": {
         "id": "out.data.id",
-        "code": "out.data.code"
+        "code": "out.data.code",
+        "type": "out.data.type",
+        "voucherValidityDays": "out.data.voucherValidityDays",
+        "digital": "out.data.digital"
       }
     }
   ],
   "output": {
     "COUPON_ID": "out.data.id",
-    "COUPON_CODE": "out.data.code"
+    "COUPON_CODE": "out.data.code",
+    "COUPON_TYPE": "out.data.type",
+    "VOUCHER_VALIDITY_DAYS": "out.data.voucherValidityDays",
+    "DIGITAL": "out.data.digital"
   },
   "messages": {
     "success": {
