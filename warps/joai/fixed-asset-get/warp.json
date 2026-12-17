@@ -1,0 +1,107 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Get Fixed Asset",
+  "title": {
+    "en": "Show fixed asset",
+    "de": "Anlagegut anzeigen",
+    "fr": "Afficher l’immobilisation",
+    "es": "Ver activo fijo",
+    "it": "Mostra cespite",
+    "ro": "Afișează activul"
+  },
+  "description": {
+    "en": "Show one fixed asset with its depreciation schedule, book value and acquisition link.",
+    "de": "Ein Anlagegut mit Abschreibungsverlauf, Buchwert und Anschaffungsverknüpfung anzeigen.",
+    "fr": "Affiche une immobilisation avec son plan d’amortissement, sa valeur comptable et son lien d’acquisition.",
+    "es": "Muestra un activo fijo con su plan de amortización, valor contable y vínculo de adquisición.",
+    "it": "Mostra un cespite con piano di ammortamento, valore contabile e collegamento all’acquisizione.",
+    "ro": "Afișează un activ cu planul de amortizare, valoarea contabilă și legătura de achiziție."
+  },
+  "bot": "Use when the user asks for one asset, its schedule, or its current book value.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Show fixed asset",
+        "de": "Anlagegut anzeigen",
+        "fr": "Afficher l’immobilisation",
+        "es": "Ver activo fijo",
+        "it": "Mostra cespite",
+        "ro": "Afișează activul"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/fixed-assets/{{assetId}}?fiscalYear={{fiscalYear}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Asset ID",
+          "as": "assetId",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "Fixed asset hash ID",
+            "de": "Hash-ID des Anlageguts",
+            "fr": "Hash ID de l’immobilisation",
+            "es": "Hash ID del activo fijo",
+            "it": "Hash ID del cespite",
+            "ro": "Hash ID-ul activului"
+          },
+          "bot": "The fixed asset hash ID from list_fixed_assets.",
+          "position": "url:assetId"
+        },
+        {
+          "name": "Fiscal year",
+          "as": "fiscalYear",
+          "type": "number",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Fiscal year (YYYY)",
+            "de": "Geschäftsjahr (JJJJ)",
+            "fr": "Exercice (AAAA)",
+            "es": "Ejercicio (AAAA)",
+            "it": "Esercizio (AAAA)",
+            "ro": "Exercițiu (AAAA)"
+          },
+          "bot": "Fiscal year between 2000 and 2100; defaults to the current year.",
+          "position": "query"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "type": "string",
+          "position": "url:team",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "description": {
+            "en": "Team slug for this action. Defaults to the current team.",
+            "de": "Team-Slug für diese Aktion. Standardmäßig das aktuelle Team.",
+            "fr": "Slug de l’équipe pour cette action. Par défaut, l’équipe actuelle.",
+            "es": "Slug del equipo para esta acción. Por defecto, el equipo actual.",
+            "it": "Slug del team per questa azione. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei pentru această acțiune. Implicit echipa curentă."
+          },
+          "bot": "The slug of the team to operate on. Omit to use the current team."
+        }
+      ],
+      "output": {
+        "asset": "out.data"
+      }
+    }
+  ],
+  "output": {
+    "FIXED_ASSET": "out.data"
+  },
+  "ui": "https://raw.githubusercontent.com/JoAiHQ/warps/dev/warps/joai/fixed-asset-get/chatapp.17b524f3.dist.html"
+}

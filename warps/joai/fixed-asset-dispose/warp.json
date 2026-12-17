@@ -1,0 +1,173 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Dispose Fixed Asset",
+  "title": {
+    "en": "Dispose fixed asset",
+    "de": "Anlagegut abgehen",
+    "fr": "Sortir une immobilisation",
+    "es": "Dar de baja activo",
+    "it": "Dismetti cespite",
+    "ro": "Scoate activul din uz"
+  },
+  "description": {
+    "en": "Book the final depreciation and write-off of an asset, including proceeds and VAT when supplied. Preview first; disposal cannot be undone.",
+    "de": "Die letzte AfA und den Abgang eines Anlageguts buchen, inklusive Erlös und USt wenn angegeben. Zuerst anzeigen; der Abgang kann nicht rückgängig gemacht werden.",
+    "fr": "Enregistre l’amortissement final et la sortie d’une immobilisation, avec le produit et la TVA si fournis. Prévisualisez d’abord ; la sortie est irréversible.",
+    "es": "Registra la amortización final y la baja de un activo, con importe y IVA si se indican. Previsualiza primero; la baja no se puede deshacer.",
+    "it": "Registra l’ammortamento finale e la dismissione di un cespite, con ricavo e IVA se indicati. Visualizza prima; la dismissione non è reversibile.",
+    "ro": "Înregistrează amortizarea finală și scoaterea din uz a unui activ, cu suma și TVA dacă sunt date. Previzualizează mai întâi; scoaterea nu poate fi anulată."
+  },
+  "bot": "Approval-backed write. Preview first. Needs a deposit account when proceeds are set.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Dispose fixed asset",
+        "de": "Anlagegut abgehen",
+        "fr": "Sortir une immobilisation",
+        "es": "Dar de baja activo",
+        "it": "Dismetti cespite",
+        "ro": "Scoate activul din uz"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/fixed-assets/{{assetId}}/dispose",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Asset ID",
+          "as": "assetId",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "Fixed asset hash ID",
+            "de": "Hash-ID des Anlageguts",
+            "fr": "Hash ID de l’immobilisation",
+            "es": "Hash ID del activo fijo",
+            "it": "Hash ID del cespite",
+            "ro": "Hash ID-ul activului"
+          },
+          "bot": "The fixed asset hash ID from list_fixed_assets.",
+          "position": "url:assetId"
+        },
+        {
+          "name": "Disposed on",
+          "as": "disposedOn",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "Disposal date (YYYY-MM-DD)",
+            "de": "Abgangsdatum (JJJJ-MM-TT)",
+            "fr": "Date de sortie (AAAA-MM-JJ)",
+            "es": "Fecha de baja (AAAA-MM-DD)",
+            "it": "Data di dismissione (AAAA-MM-GG)",
+            "ro": "Data scoaterii din uz (AAAA-LL-ZZ)"
+          },
+          "bot": "Disposal date; must not be before the acquisition date."
+        },
+        {
+          "name": "Proceeds",
+          "as": "proceeds",
+          "type": "number",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Sale proceeds in cents; omit or 0 for a scrap disposal",
+            "de": "Verkaufserlös in Cent; auslassen oder 0 für Verschrottung",
+            "fr": "Produit de cession en centimes ; omettre ou 0 pour une mise au rebut",
+            "es": "Importe de venta en céntimos; omitir o 0 para achatarramiento",
+            "it": "Ricavo in centesimi; omettere o 0 per rottamazione",
+            "ro": "Sumă obținută în cenți; omite sau 0 pentru casare"
+          },
+          "bot": "Optional sale proceeds in cents."
+        },
+        {
+          "name": "Tax code ID",
+          "as": "taxCodeId",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Optional tax code hash ID for VAT on the sale",
+            "de": "Optionale Steuercode-Hash-ID für USt auf den Verkauf",
+            "fr": "Hash ID facultatif du code de taxe pour la TVA sur la vente",
+            "es": "Hash ID opcional del código fiscal para el IVA de la venta",
+            "it": "Hash ID facoltativo del codice fiscale per l’IVA sulla vendita",
+            "ro": "Hash ID opțional al codului fiscal pentru TVA la vânzare"
+          },
+          "bot": "Optional standard or exempt tax code hash ID for VAT."
+        },
+        {
+          "name": "Deposit account ID",
+          "as": "depositAccountId",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Bank or cash account hash ID for the proceeds",
+            "de": "Hash-ID des Bank- oder Kassenkontos für den Erlös",
+            "fr": "Hash ID du compte bancaire ou de caisse pour le produit",
+            "es": "Hash ID de la cuenta bancaria o de caja para el importe",
+            "it": "Hash ID del conto bancario o di cassa per il ricavo",
+            "ro": "Hash ID al contului bancar sau de casă pentru sumă"
+          },
+          "bot": "Bank or cash account hash ID; required when proceeds are set."
+        },
+        {
+          "name": "Approval reference",
+          "as": "approvalReference",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Optional approval reference stored on the entry",
+            "de": "Optionale Freigabereferenz auf der Buchung",
+            "fr": "Référence d’approbation facultative enregistrée sur l’écriture",
+            "es": "Referencia de aprobación opcional guardada en el asiento",
+            "it": "Riferimento di approvazione facoltativo salvato sulla registrazione",
+            "ro": "Referință de aprobare opțională salvată pe înregistrare"
+          },
+          "bot": "Optional approval reference, e.g. from the warp execution."
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "type": "string",
+          "position": "url:team",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "description": {
+            "en": "Team slug for this action. Defaults to the current team.",
+            "de": "Team-Slug für diese Aktion. Standardmäßig das aktuelle Team.",
+            "fr": "Slug de l’équipe pour cette action. Par défaut, l’équipe actuelle.",
+            "es": "Slug del equipo para esta acción. Por defecto, el equipo actual.",
+            "it": "Slug del team per questa azione. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei pentru această acțiune. Implicit echipa curentă."
+          },
+          "bot": "The slug of the team to operate on. Omit to use the current team."
+        }
+      ],
+      "output": {
+        "asset": "out.data.asset",
+        "entry": "out.data.entry"
+      }
+    }
+  ],
+  "output": {
+    "FIXED_ASSET": "out.data.asset",
+    "DISPOSAL_ENTRY": "out.data.entry",
+    "FIXED_ASSET_ID": "out.data.asset.id"
+  },
+  "ui": "https://raw.githubusercontent.com/JoAiHQ/warps/dev/warps/joai/fixed-asset-dispose/chatapp.17b524f3.dist.html"
+}

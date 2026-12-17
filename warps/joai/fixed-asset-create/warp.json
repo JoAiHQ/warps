@@ -1,0 +1,359 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Create Fixed Asset",
+  "title": {
+    "en": "Create fixed asset",
+    "de": "Anlagegut anlegen",
+    "fr": "Créer une immobilisation",
+    "es": "Crear activo fijo",
+    "it": "Crea cespite",
+    "ro": "Creează activ"
+  },
+  "description": {
+    "en": "Add an asset to the register. Cost and residual value are in cents; useful life in months; accounts default from the category.",
+    "de": "Ein Anlagegut ins Verzeichnis aufnehmen. Kosten und Restwert in Cent, Nutzungsdauer in Monaten; Konten kommen aus der Kategorie.",
+    "fr": "Ajoute une immobilisation au registre. Coût et valeur résiduelle en centimes ; durée de vie en mois ; comptes par défaut selon la catégorie.",
+    "es": "Añade un activo al registro. Coste y valor residual en céntimos; vida útil en meses; cuentas por defecto según la categoría.",
+    "it": "Aggiunge un cespite al registro. Costo e valore residuo in centesimi; vita utile in mesi; conti predefiniti dalla categoria.",
+    "ro": "Adaugă un activ în registru. Costul și valoarea reziduală în cenți; durata de viață în luni; conturile implicite din categorie."
+  },
+  "bot": "Use when the user bought an asset. Review the draft before approving; pass cost in cents. Depreciation is only booked later via book_depreciation_run.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Create fixed asset",
+        "de": "Anlagegut anlegen",
+        "fr": "Créer une immobilisation",
+        "es": "Crear activo fijo",
+        "it": "Crea cespite",
+        "ro": "Creează activ"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/fixed-assets",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Name",
+          "as": "name",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "Asset name",
+            "de": "Bezeichnung des Anlageguts",
+            "fr": "Nom de l’immobilisation",
+            "es": "Nombre del activo",
+            "it": "Nome del cespite",
+            "ro": "Numele activului"
+          },
+          "bot": "Human-readable asset name."
+        },
+        {
+          "name": "Category",
+          "as": "category",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "Asset category: hardware, furniture, machinery, vehicles, software or gwg",
+            "de": "Anlagekategorie: hardware, furniture, machinery, vehicles, software oder gwg",
+            "fr": "Catégorie : hardware, furniture, machinery, vehicles, software ou gwg",
+            "es": "Categoría: hardware, furniture, machinery, vehicles, software o gwg",
+            "it": "Categoria: hardware, furniture, machinery, vehicles, software o gwg",
+            "ro": "Categorie: hardware, furniture, machinery, vehicles, software sau gwg"
+          },
+          "bot": "Category key. Determines useful life and default accounts.",
+          "options": [
+            "hardware",
+            "furniture",
+            "machinery",
+            "vehicles",
+            "software",
+            "gwg"
+          ]
+        },
+        {
+          "name": "Acquired on",
+          "as": "acquiredOn",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "Acquisition date (YYYY-MM-DD)",
+            "de": "Anschaffungsdatum (JJJJ-MM-TT)",
+            "fr": "Date d’acquisition (AAAA-MM-JJ)",
+            "es": "Fecha de adquisición (AAAA-MM-DD)",
+            "it": "Data di acquisizione (AAAA-MM-GG)",
+            "ro": "Data achiziției (AAAA-LL-ZZ)"
+          },
+          "bot": "Acquisition date."
+        },
+        {
+          "name": "Cost",
+          "as": "cost",
+          "type": "number",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "Acquisition cost in cents (e.g. 240000 for €2,400.00)",
+            "de": "Anschaffungskosten in Cent (z. B. 240000 für 2.400,00 €)",
+            "fr": "Coût d’acquisition en centimes (ex. 240000 pour 2 400,00 €)",
+            "es": "Coste de adquisición en céntimos (p. ej. 240000 para 2.400,00 €)",
+            "it": "Costo di acquisizione in centesimi (es. 240000 per 2.400,00 €)",
+            "ro": "Cost de achiziție în cenți (ex. 240000 pentru 2.400,00 €)"
+          },
+          "bot": "Acquisition cost in cents (integer)."
+        },
+        {
+          "name": "Number",
+          "as": "number",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Asset number, e.g. ANL-0001; generated when omitted",
+            "de": "Anlagennummer, z. B. ANL-0001; wird sonst vergeben",
+            "fr": "Numéro d’immobilisation, ex. ANL-0001 ; généré si omis",
+            "es": "Número de activo, p. ej. ANL-0001; se genera si se omite",
+            "it": "Numero cespite, es. ANL-0001; generato se omesso",
+            "ro": "Număr activ, ex. ANL-0001; generat dacă lipsește"
+          },
+          "bot": "Optional asset number; generated when omitted."
+        },
+        {
+          "name": "Residual value",
+          "as": "residualValue",
+          "type": "number",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Residual value in cents; defaults to 0",
+            "de": "Restwert in Cent; Standard 0",
+            "fr": "Valeur résiduelle en centimes ; par défaut 0",
+            "es": "Valor residual en céntimos; por defecto 0",
+            "it": "Valore residuo in centesimi; predefinito 0",
+            "ro": "Valoare reziduală în cenți; implicit 0"
+          },
+          "bot": "Optional residual value in cents."
+        },
+        {
+          "name": "Useful life months",
+          "as": "usefulLifeMonths",
+          "type": "number",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Useful life in months; defaults from the category",
+            "de": "Nutzungsdauer in Monaten; Standard aus der Kategorie",
+            "fr": "Durée de vie en mois ; par défaut selon la catégorie",
+            "es": "Vida útil en meses; por defecto según la categoría",
+            "it": "Vita utile in mesi; predefinita dalla categoria",
+            "ro": "Durată de viață în luni; implicit din categorie"
+          },
+          "bot": "Optional useful life in months; defaults from the category."
+        },
+        {
+          "name": "Depreciation method",
+          "as": "depreciationMethod",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Depreciation method: linear or none (low-value assets)",
+            "de": "Abschreibungsmethode: linear oder none (geringwertige Wirtschaftsgüter)",
+            "fr": "Méthode d’amortissement : linear ou none (actifs de faible valeur)",
+            "es": "Método: linear o none (activos de escaso valor)",
+            "it": "Metodo: linear o none (beni di modesto valore)",
+            "ro": "Metodă: linear sau none (active de valoare mică)"
+          },
+          "bot": "Optional depreciation method; defaults from the category.",
+          "options": [
+            "linear",
+            "none"
+          ]
+        },
+        {
+          "name": "Vendor name",
+          "as": "vendorName",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Vendor or supplier name",
+            "de": "Lieferant oder Händler",
+            "fr": "Nom du fournisseur",
+            "es": "Nombre del proveedor",
+            "it": "Nome del fornitore",
+            "ro": "Numele furnizorului"
+          },
+          "bot": "Optional vendor name."
+        },
+        {
+          "name": "Opening book value",
+          "as": "openingBookValue",
+          "type": "number",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Opening book value in cents for imported assets",
+            "de": "Buchwert zu Beginn in Cent für importierte Anlagegüter",
+            "fr": "Valeur comptable initiale en centimes pour les actifs repris",
+            "es": "Valor contable inicial en céntimos para activos importados",
+            "it": "Valore contabile iniziale in centesimi per cespiti importati",
+            "ro": "Valoare contabilă inițială în cenți pentru active importate"
+          },
+          "bot": "Optional opening book value in cents for imported assets."
+        },
+        {
+          "name": "Depreciation starts on",
+          "as": "depreciationStartsOn",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "First depreciation date (YYYY-MM-DD); defaults to the acquisition date",
+            "de": "Erster Abschreibungstag (JJJJ-MM-TT); Standard Anschaffungsdatum",
+            "fr": "Première date d’amortissement (AAAA-MM-JJ) ; par défaut la date d’acquisition",
+            "es": "Primera fecha de amortización (AAAA-MM-DD); por defecto la de adquisición",
+            "it": "Prima data di ammortamento (AAAA-MM-GG); predefinita data di acquisizione",
+            "ro": "Prima dată de amortizare (AAAA-LL-ZZ); implicit data achiziției"
+          },
+          "bot": "Optional first depreciation date."
+        },
+        {
+          "name": "Remaining life months",
+          "as": "remainingLifeMonths",
+          "type": "number",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Remaining useful life in months for imported assets",
+            "de": "Restnutzungsdauer in Monaten für importierte Anlagegüter",
+            "fr": "Durée de vie restante en mois pour les actifs repris",
+            "es": "Vida útil restante en meses para activos importados",
+            "it": "Vita utile residua in mesi per cespiti importati",
+            "ro": "Durată de viață rămasă în luni pentru active importate"
+          },
+          "bot": "Optional remaining useful life in months."
+        },
+        {
+          "name": "Document media ID",
+          "as": "documentMediaId",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Team media hash ID of the invoice or document",
+            "de": "Team-Medien-Hash-ID des Belegs",
+            "fr": "Hash ID média d’équipe du justificatif",
+            "es": "Hash ID de medio del equipo del justificante",
+            "it": "Hash ID media del team del giustificativo",
+            "ro": "Hash ID media al echipei pentru document"
+          },
+          "bot": "Optional invoice document media hash ID."
+        },
+        {
+          "name": "Acquisition ledger entry ID",
+          "as": "acquisitionLedgerEntryId",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Optional hash ID of the acquisition journal entry",
+            "de": "Optionale Hash-ID der Anschaffungsbuchung",
+            "fr": "Hash ID facultatif de l’écriture d’acquisition",
+            "es": "Hash ID opcional del asiento de adquisición",
+            "it": "Hash ID facoltativo della registrazione di acquisizione",
+            "ro": "Hash ID opțional al înregistrării de achiziție"
+          },
+          "bot": "Optional acquisition journal entry hash ID."
+        },
+        {
+          "name": "Asset account ID",
+          "as": "assetAccountId",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Optional ledger account hash ID for the asset account",
+            "de": "Optionale Hash-ID des Anlagekontos",
+            "fr": "Hash ID facultatif du compte d’immobilisation",
+            "es": "Hash ID opcional de la cuenta de activo",
+            "it": "Hash ID facoltativo del conto cespite",
+            "ro": "Hash ID opțional al contului de activ"
+          },
+          "bot": "Optional override for the asset ledger account."
+        },
+        {
+          "name": "Depreciation account ID",
+          "as": "depreciationAccountId",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Optional ledger account hash ID for the depreciation expense account",
+            "de": "Optionale Hash-ID des Abschreibungsaufwandskontos",
+            "fr": "Hash ID facultatif du compte de charge d’amortissement",
+            "es": "Hash ID opcional de la cuenta de gasto de amortización",
+            "it": "Hash ID facoltativo del conto di costo ammortamento",
+            "ro": "Hash ID opțional al contului de cheltuială amortizare"
+          },
+          "bot": "Optional override for the depreciation expense account."
+        },
+        {
+          "name": "Notes",
+          "as": "notes",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Optional notes",
+            "de": "Optionale Notizen",
+            "fr": "Notes facultatives",
+            "es": "Notas opcionales",
+            "it": "Note facoltative",
+            "ro": "Note opționale"
+          },
+          "bot": "Optional notes."
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "type": "string",
+          "position": "url:team",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "description": {
+            "en": "Team slug for this action. Defaults to the current team.",
+            "de": "Team-Slug für diese Aktion. Standardmäßig das aktuelle Team.",
+            "fr": "Slug de l’équipe pour cette action. Par défaut, l’équipe actuelle.",
+            "es": "Slug del equipo para esta acción. Por defecto, el equipo actual.",
+            "it": "Slug del team per questa azione. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei pentru această acțiune. Implicit echipa curentă."
+          },
+          "bot": "The slug of the team to operate on. Omit to use the current team."
+        }
+      ],
+      "output": {
+        "asset": "out.data",
+        "assetId": "out.data.id"
+      }
+    }
+  ],
+  "output": {
+    "FIXED_ASSET": "out.data",
+    "FIXED_ASSET_ID": "out.data.id"
+  },
+  "ui": "https://raw.githubusercontent.com/JoAiHQ/warps/dev/warps/joai/fixed-asset-create/chatapp.17b524f3.dist.html"
+}

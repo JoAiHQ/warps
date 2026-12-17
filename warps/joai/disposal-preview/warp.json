@@ -1,0 +1,154 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Disposal Preview",
+  "title": {
+    "en": "Preview asset disposal",
+    "de": "Anlagenabgang-Vorschau",
+    "fr": "Aperçu de sortie d’immobilisation",
+    "es": "Vista previa de baja",
+    "it": "Anteprima dismissione",
+    "ro": "Previzualizare scoatere din uz"
+  },
+  "description": {
+    "en": "Preview the disposal entry of an asset: final pro-rata depreciation, book value, VAT, gain or loss, and proposed lines. Nothing is booked.",
+    "de": "Die Abgangsbuchung eines Anlageguts vorab anzeigen: AfA bis Abgang, Buchwert, USt, Gewinn oder Verlust und vorgeschlagene Zeilen. Es wird nichts gebucht.",
+    "fr": "Aperçu de l’écriture de sortie : amortissement final, valeur comptable, TVA, gain ou perte et lignes proposées. Rien n’est enregistré.",
+    "es": "Vista previa del asiento de baja: amortización final, valor contable, IVA, ganancia o pérdida y líneas propuestas. No se registra nada.",
+    "it": "Anteprima della registrazione di dismissione: ammortamento finale, valore contabile, IVA, utile o perdita e righe proposte. Nulla viene registrato.",
+    "ro": "Previzualizarea înregistrării de scoatere din uz: amortizare finală, valoare contabilă, TVA, câștig sau pierdere și linii propuse. Nu se înregistrează nimic."
+  },
+  "bot": "Use before disposing an asset. Show proposed lines, gain/loss and blockers; confirm before executing.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Preview disposal",
+        "de": "Abgang anzeigen",
+        "fr": "Aperçu de la sortie",
+        "es": "Vista previa de la baja",
+        "it": "Anteprima dismissione",
+        "ro": "Previzualizare scoatere"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/fixed-assets/{{assetId}}/disposal-preview",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Asset ID",
+          "as": "assetId",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "Fixed asset hash ID",
+            "de": "Hash-ID des Anlageguts",
+            "fr": "Hash ID de l’immobilisation",
+            "es": "Hash ID del activo fijo",
+            "it": "Hash ID del cespite",
+            "ro": "Hash ID-ul activului"
+          },
+          "bot": "The fixed asset hash ID from list_fixed_assets.",
+          "position": "url:assetId"
+        },
+        {
+          "name": "Disposed on",
+          "as": "disposedOn",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "Disposal date (YYYY-MM-DD)",
+            "de": "Abgangsdatum (JJJJ-MM-TT)",
+            "fr": "Date de sortie (AAAA-MM-JJ)",
+            "es": "Fecha de baja (AAAA-MM-DD)",
+            "it": "Data di dismissione (AAAA-MM-GG)",
+            "ro": "Data scoaterii din uz (AAAA-LL-ZZ)"
+          },
+          "bot": "Disposal date; must not be before the acquisition date."
+        },
+        {
+          "name": "Proceeds",
+          "as": "proceeds",
+          "type": "number",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Sale proceeds in cents; omit or 0 for a scrap disposal",
+            "de": "Verkaufserlös in Cent; auslassen oder 0 für Verschrottung",
+            "fr": "Produit de cession en centimes ; omettre ou 0 pour une mise au rebut",
+            "es": "Importe de venta en céntimos; omitir o 0 para achatarramiento",
+            "it": "Ricavo in centesimi; omettere o 0 per rottamazione",
+            "ro": "Sumă obținută în cenți; omite sau 0 pentru casare"
+          },
+          "bot": "Optional sale proceeds in cents."
+        },
+        {
+          "name": "Tax code ID",
+          "as": "taxCodeId",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Optional tax code hash ID for VAT on the sale",
+            "de": "Optionale Steuercode-Hash-ID für USt auf den Verkauf",
+            "fr": "Hash ID facultatif du code de taxe pour la TVA sur la vente",
+            "es": "Hash ID opcional del código fiscal para el IVA de la venta",
+            "it": "Hash ID facoltativo del codice fiscale per l’IVA sulla vendita",
+            "ro": "Hash ID opțional al codului fiscal pentru TVA la vânzare"
+          },
+          "bot": "Optional standard or exempt tax code hash ID for VAT."
+        },
+        {
+          "name": "Deposit account ID",
+          "as": "depositAccountId",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Bank or cash account hash ID for the proceeds",
+            "de": "Hash-ID des Bank- oder Kassenkontos für den Erlös",
+            "fr": "Hash ID du compte bancaire ou de caisse pour le produit",
+            "es": "Hash ID de la cuenta bancaria o de caja para el importe",
+            "it": "Hash ID del conto bancario o di cassa per il ricavo",
+            "ro": "Hash ID al contului bancar sau de casă pentru sumă"
+          },
+          "bot": "Bank or cash account hash ID; required when proceeds are set."
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "type": "string",
+          "position": "url:team",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "description": {
+            "en": "Team slug for this action. Defaults to the current team.",
+            "de": "Team-Slug für diese Aktion. Standardmäßig das aktuelle Team.",
+            "fr": "Slug de l’équipe pour cette action. Par défaut, l’équipe actuelle.",
+            "es": "Slug del equipo para esta acción. Por defecto, el equipo actual.",
+            "it": "Slug del team per questa azione. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei pentru această acțiune. Implicit echipa curentă."
+          },
+          "bot": "The slug of the team to operate on. Omit to use the current team."
+        }
+      ],
+      "output": {
+        "preview": "out.data"
+      }
+    }
+  ],
+  "output": {
+    "DISPOSAL_PREVIEW": "out.data"
+  },
+  "ui": "https://raw.githubusercontent.com/JoAiHQ/warps/dev/warps/joai/disposal-preview/chatapp.c4d14d36.dist.html"
+}

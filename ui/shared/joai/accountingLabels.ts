@@ -37,6 +37,13 @@ const VALUE_LABELS: Record<string, LocalizedText> = {
   matched: { en: 'Matched', de: 'Zugeordnet' },
   booked: { en: 'Booked', de: 'Verbucht' },
   ignored: { en: 'Ignored', de: 'Ignoriert' },
+  planned: { en: 'Planned', de: 'Geplant' },
+  active: { en: 'Active', de: 'Aktiv' },
+  disposed: { en: 'Disposed', de: 'Abgegangen' },
+  reversed: { en: 'Reversed', de: 'Storniert' },
+  linear: { en: 'Linear', de: 'Linear' },
+  depreciation: { en: 'Depreciation', de: 'Abschreibung' },
+  disposal: { en: 'Disposal', de: 'Anlagenabgang' },
 }
 
 /**

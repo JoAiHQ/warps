@@ -1,0 +1,107 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Book Depreciation",
+  "title": {
+    "en": "Book depreciation",
+    "de": "AfA buchen",
+    "fr": "Enregistrer l’amortissement",
+    "es": "Registrar amortización",
+    "it": "Registra ammortamento",
+    "ro": "Înregistrează amortizarea"
+  },
+  "description": {
+    "en": "Book the annual depreciation run as one balanced journal entry (debit AfA, credit asset accounts). Re-running a booked year is a no-op. Preview first.",
+    "de": "Die jährliche AfA als eine ausgeglichene Buchung buchen (Soll AfA, Haben Anlagekonten). Ein erneuter Lauf für ein gebuchtes Jahr ist wirkungslos. Zuerst anzeigen.",
+    "fr": "Enregistre l’amortissement annuel en une écriture équilibrée (débit AfA, crédit comptes d’immobilisation). Relancer un exercice enregistré est sans effet. Prévisualisez d’abord.",
+    "es": "Registra la amortización anual como un asiento equilibrado (debe AfA, haber cuentas de activo). Repetir un ejercicio registrado no hace nada. Previsualiza primero.",
+    "it": "Registra l’ammortamento annuale come un’unica registrazione bilanciata (dare AfA, avere conti cespiti). Rieseguire un anno già registrato non cambia nulla. Visualizza prima.",
+    "ro": "Înregistrează amortizarea anuală ca o singură înregistrare echilibrată (debit AfA, credit conturi active). Rerularea unui an înregistrat nu schimbă nimic. Previzualizează mai întâi."
+  },
+  "bot": "Approval-backed write. Call preview_depreciation_run first, show blockers, only book when there are none.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Book depreciation",
+        "de": "AfA buchen",
+        "fr": "Enregistrer l’amortissement",
+        "es": "Registrar amortización",
+        "it": "Registra ammortamento",
+        "ro": "Înregistrează amortizarea"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/depreciation-runs",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Fiscal year",
+          "as": "fiscalYear",
+          "type": "number",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "Fiscal year (YYYY)",
+            "de": "Geschäftsjahr (JJJJ)",
+            "fr": "Exercice (AAAA)",
+            "es": "Ejercicio (AAAA)",
+            "it": "Esercizio (AAAA)",
+            "ro": "Exercițiu (AAAA)"
+          },
+          "bot": "Fiscal year between 2000 and 2100."
+        },
+        {
+          "name": "Approval reference",
+          "as": "approvalReference",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Optional approval reference stored on the entry",
+            "de": "Optionale Freigabereferenz auf der Buchung",
+            "fr": "Référence d’approbation facultative enregistrée sur l’écriture",
+            "es": "Referencia de aprobación opcional guardada en el asiento",
+            "it": "Riferimento di approvazione facoltativo salvato sulla registrazione",
+            "ro": "Referință de aprobare opțională salvată pe înregistrare"
+          },
+          "bot": "Optional approval reference, e.g. from the warp execution."
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "type": "string",
+          "position": "url:team",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "description": {
+            "en": "Team slug for this action. Defaults to the current team.",
+            "de": "Team-Slug für diese Aktion. Standardmäßig das aktuelle Team.",
+            "fr": "Slug de l’équipe pour cette action. Par défaut, l’équipe actuelle.",
+            "es": "Slug del equipo para esta acción. Por defecto, el equipo actual.",
+            "it": "Slug del team per questa azione. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei pentru această acțiune. Implicit echipa curentă."
+          },
+          "bot": "The slug of the team to operate on. Omit to use the current team."
+        }
+      ],
+      "output": {
+        "run": "out.data",
+        "entryId": "out.data.ledgerEntryId"
+      }
+    }
+  ],
+  "output": {
+    "DEPRECIATION_RUN": "out.data",
+    "DEPRECIATION_RUN_ID": "out.data.id"
+  },
+  "ui": "https://raw.githubusercontent.com/JoAiHQ/warps/dev/warps/joai/depreciation-book/chatapp.b08e5521.dist.html"
+}
