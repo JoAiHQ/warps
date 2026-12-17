@@ -1,0 +1,230 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Create Campaign Template",
+  "title": {
+    "en": "Save a campaign template",
+    "de": "Kampagnenvorlage speichern",
+    "fr": "Enregistrer un modèle de campagne",
+    "es": "Guardar una plantilla de campaña",
+    "it": "Salva un template di campagna",
+    "ro": "Salvează un șablon de campanie"
+  },
+  "description": {
+    "en": "Save reusable campaign content (channel, subject, content, placeholders) as a template for future campaigns.",
+    "de": "Speichere wiederverwendbare Kampagneninhalte (Kanal, Betreff, Inhalt, Platzhalter) als Vorlage für zukünftige Kampagnen.",
+    "fr": "Enregistre un contenu de campagne réutilisable (canal, objet, contenu, placeholders) comme modèle pour tes futures campagnes.",
+    "es": "Guarda contenido de campaña reutilizable (canal, asunto, contenido, marcadores) como plantilla para futuras campañas.",
+    "it": "Salva contenuti di campagna riutilizzabili (canale, oggetto, contenuto, segnaposto) come template per campagne future.",
+    "ro": "Salvează conținut de campanie reutilizabil (canal, subiect, conținut, placeholder-uri) ca șablon pentru campanii viitoare."
+  },
+  "bot": "Use when the user wants to save campaign content as a reusable template. Every {{placeholder}} in content/subject must be mapped in templateParams or aiParams. Fallback syntax like {{name|friend}} is supported for non-WhatsApp channels.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Save template",
+        "de": "Vorlage speichern",
+        "fr": "Enregistrer le modèle",
+        "es": "Guardar plantilla",
+        "it": "Salva template",
+        "ro": "Salvează șablonul"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/campaign-templates",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Name",
+          "as": "name",
+          "description": {
+            "en": "Template name",
+            "de": "Vorlagenname",
+            "fr": "Nom du modèle",
+            "es": "Nombre de la plantilla",
+            "it": "Nome template",
+            "ro": "Nume șablon"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "payload:name"
+        },
+        {
+          "name": "Channel",
+          "as": "channel",
+          "description": {
+            "en": "Delivery channel",
+            "de": "Versandkanal",
+            "fr": "Canal de livraison",
+            "es": "Canal de envío",
+            "it": "Canale di invio",
+            "ro": "Canal de trimitere"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "payload:channel",
+          "options": {
+            "email": "Email",
+            "whatsapp": "WhatsApp",
+            "sms": "SMS",
+            "push": "Push"
+          }
+        },
+        {
+          "name": "Subject",
+          "as": "subject",
+          "description": {
+            "en": "Email subject or push title",
+            "de": "E-Mail-Betreff oder Push-Titel",
+            "fr": "Objet d'email ou titre push",
+            "es": "Asunto de email o título push",
+            "it": "Oggetto email o titolo push",
+            "ro": "Subiect email sau titlu push"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:subject"
+        },
+        {
+          "name": "Content",
+          "as": "content",
+          "description": {
+            "en": "Message content with {{placeholders}}",
+            "de": "Nachrichteninhalt mit {{Platzhaltern}}",
+            "fr": "Contenu du message avec {{placeholders}}",
+            "es": "Contenido del mensaje con {{marcadores}}",
+            "it": "Contenuto del messaggio con {{segnaposto}}",
+            "ro": "Conținutul mesajului cu {{placeholder-uri}}"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "payload:content"
+        },
+        {
+          "name": "Language",
+          "as": "language",
+          "description": {
+            "en": "WhatsApp template language code",
+            "de": "WhatsApp-Vorlagensprache",
+            "fr": "Code de langue du modèle WhatsApp",
+            "es": "Código de idioma de la plantilla WhatsApp",
+            "it": "Codice lingua template WhatsApp",
+            "ro": "Cod limbă șablon WhatsApp"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:language"
+        },
+        {
+          "name": "Category",
+          "as": "category",
+          "description": {
+            "en": "WhatsApp template category",
+            "de": "WhatsApp-Vorlagenkategorie",
+            "fr": "Catégorie du modèle WhatsApp",
+            "es": "Categoría de plantilla WhatsApp",
+            "it": "Categoria template WhatsApp",
+            "ro": "Categorie șablon WhatsApp"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:category",
+          "options": {
+            "MARKETING": "MARKETING",
+            "UTILITY": "UTILITY",
+            "AUTHENTICATION": "AUTHENTICATION"
+          }
+        },
+        {
+          "name": "Template params",
+          "as": "templateParams",
+          "description": {
+            "en": "Static placeholder map as JSON object",
+            "de": "Statische Platzhalterzuordnung als JSON-Objekt",
+            "fr": "Mappage statique des placeholders en objet JSON",
+            "es": "Mapa estático de marcadores como objeto JSON",
+            "it": "Mappa statica dei segnaposto come oggetto JSON",
+            "ro": "Hartă statică de placeholder-uri ca obiect JSON"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false,
+          "position": "payload:templateParams"
+        },
+        {
+          "name": "AI params",
+          "as": "aiParams",
+          "description": {
+            "en": "AI placeholder prompts as JSON object",
+            "de": "KI-Platzhalter-Prompts als JSON-Objekt",
+            "fr": "Prompts IA des placeholders en objet JSON",
+            "es": "Prompts de IA para marcadores como objeto JSON",
+            "it": "Prompt IA per segnaposto come oggetto JSON",
+            "ro": "Prompturi AI pentru placeholder-uri ca obiect JSON"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false,
+          "position": "payload:aiParams"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "fr": "Slug de l'équipe. Par défaut l'équipe actuelle.",
+            "es": "Slug del equipo. Por defecto el equipo actual.",
+            "it": "Slug del team. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei. Implicit echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ],
+      "output": {
+        "id": "out.data.id",
+        "name": "out.data.name"
+      }
+    }
+  ],
+  "output": {
+    "TEMPLATE_ID": "out.data.id",
+    "TEMPLATE_NAME": "out.data.name"
+  },
+  "messages": {
+    "success": {
+      "en": "Template '{{TEMPLATE_NAME}}' saved.",
+      "de": "Vorlage '{{TEMPLATE_NAME}}' gespeichert.",
+      "fr": "Modèle « {{TEMPLATE_NAME}} » enregistré.",
+      "es": "Plantilla «{{TEMPLATE_NAME}}» guardada.",
+      "it": "Template «{{TEMPLATE_NAME}}» salvato.",
+      "ro": "Șablonul „{{TEMPLATE_NAME}}” a fost salvat."
+    },
+    "error": {
+      "en": "Failed to save template: {{MESSAGE}}",
+      "de": "Vorlage konnte nicht gespeichert werden: {{MESSAGE}}",
+      "fr": "Échec de l'enregistrement : {{MESSAGE}}",
+      "es": "No se pudo guardar la plantilla: {{MESSAGE}}",
+      "it": "Salvataggio del template non riuscito: {{MESSAGE}}",
+      "ro": "Salvarea șablonului a eșuat: {{MESSAGE}}"
+    }
+  }
+}
