@@ -2096,20 +2096,22 @@ export const meta: Record<string, WarpExtras> = {
   },
   'coupon-code-issue': {
     keywords: {
-      en: ['issue voucher', 'issue voucher code', 'gift card code', 'create voucher code', 'gift voucher'],
-      de: ['Gutschein ausgeben', 'Gutschein-Code ausgeben', 'Geschenkkarte Code', 'Gutschein-Code erstellen', 'Geschenkgutschein'],
+      en: ['issue voucher', 'issue voucher code', 'gift card code', 'create voucher code', 'gift voucher', 'issue discount code', 'birthday coupon code'],
+      de: ['Gutschein ausgeben', 'Gutschein-Code ausgeben', 'Geschenkkarte Code', 'Gutschein-Code erstellen', 'Geschenkgutschein', 'Rabattcode ausgeben', 'Geburtstagsgutschein'],
     },
     useCases: {
-      en: ['Issue a gift-voucher code after a customer pays on site', 'Create several voucher codes for a promotion', 'Email a voucher code to a recipient'],
-      de: ['Einen Gutschein-Code ausgeben, nachdem der Kunde vor Ort bezahlt hat', 'Mehrere Gutschein-Codes für eine Aktion erstellen', 'Einen Gutschein-Code per E-Mail an einen Empfänger senden'],
+      en: ['Issue a gift-voucher code after a customer pays on site', 'Create several voucher codes for a promotion', 'Email a voucher code to a recipient', 'Give each birthday contact a unique discount code that expires after a set time'],
+      de: ['Einen Gutschein-Code ausgeben, nachdem der Kunde vor Ort bezahlt hat', 'Mehrere Gutschein-Codes für eine Aktion erstellen', 'Einen Gutschein-Code per E-Mail an einen Empfänger senden', 'Jedem Geburtstagskontakt einen eindeutigen Rabattcode mit zeitlicher Gültigkeit ausgeben'],
     },
     category: 'commerce',
     faq: {
       en: [
-        { question: 'Are codes generated automatically?', answer: 'Yes. The server generates unique VCH-XXXX-XXXX codes.' },
+        { question: 'Are codes generated automatically?', answer: 'Yes. The server generates unique VCH-XXXX-XXXX voucher codes and coupon-specific discount codes.' },
+        { question: 'Can I set when issued codes expire?', answer: 'Yes. Pass expiresAt for an exact ISO timestamp with timezone or validForMinutes for a duration from issue; do not combine them, and the parent coupon expiry still caps the result.' },
       ],
       de: [
-        { question: 'Werden die Codes automatisch erzeugt?', answer: 'Ja. Der Server erzeugt eindeutige VCH-XXXX-XXXX Codes.' },
+        { question: 'Werden die Codes automatisch erzeugt?', answer: 'Ja. Der Server erzeugt eindeutige VCH-XXXX-XXXX Gutschein-Codes und coupon-spezifische Rabattcodes.' },
+        { question: 'Kann ich das Ablaufdatum ausgegebener Codes festlegen?', answer: 'Ja. Gib expiresAt als exakten ISO-Zeitstempel mit Zeitzone oder validForMinutes als Dauer ab Ausgabe an; nicht kombinieren – das Ablaufdatum des übergeordneten Coupons begrenzt das Ergebnis weiterhin.' },
       ],
     },
   },
