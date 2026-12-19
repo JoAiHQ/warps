@@ -1,0 +1,138 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Retry Campaign Recipients",
+  "title": {
+    "en": "Retry campaign recipients",
+    "de": "Kampagnen-Empfänger erneut senden",
+    "fr": "Relancer les destinataires d’une campagne",
+    "es": "Reintentar destinatarios de una campaña",
+    "it": "Riprova i destinatari di una campagna",
+    "ro": "Reîncearcă destinatarii campaniei"
+  },
+  "description": {
+    "en": "Retry failed or skipped recipients of a completed or failed campaign, or retry specific contacts/installs.",
+    "de": "Sende fehlgeschlagene oder übersprungene Empfänger einer abgeschlossenen oder fehlgeschlagenen Kampagne erneut bzw. bestimmte Kontakte/Installationen.",
+    "fr": "Relance les destinataires échoués ou ignorés d’une campagne terminée ou échouée, ou certains contacts/installations.",
+    "es": "Reintenta destinatarios fallidos u omitidos de una campaña completada o fallida, o contactos/instalaciones específicos.",
+    "it": "Riprova i destinatari falliti o saltati di una campagna completata o fallita, oppure contatti/installazioni specifici.",
+    "ro": "Reîncearcă destinatarii eșuați sau omiși ai unei campanii finalizate sau eșuate, sau anumite contacte/instalări."
+  },
+  "bot": "Use to retry failed or skipped recipients. Omit contactIds/installIds to retry every retryable recipient. Only completed or failed campaigns can be retried.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Retry recipients",
+        "de": "Empfänger erneut senden",
+        "fr": "Relancer les destinataires",
+        "es": "Reintentar destinatarios",
+        "it": "Riprova destinatari",
+        "ro": "Reîncearcă destinatari"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/campaigns/{{campaign_id}}/retry",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Campaign ID",
+          "as": "campaign_id",
+          "description": {
+            "en": "The hashid of the campaign",
+            "de": "Die Hashid der Kampagne",
+            "fr": "Le hashid de la campagne",
+            "es": "El hashid de la campaña",
+            "it": "L'hashid della campagna",
+            "ro": "Hashid-ul campaniei"
+          },
+          "bot": "The campaign hash ID. If the user refers to a campaign by name, list campaigns first to find the matching ID.",
+          "type": "string",
+          "position": "url:campaign_id",
+          "source": "field",
+          "required": true,
+          "min": 1
+        },
+        {
+          "name": "Contact IDs",
+          "as": "contactIds",
+          "description": {
+            "en": "Specific contact hashids to retry (omit to retry all)",
+            "de": "Bestimmte Kontakt-Hashids erneut senden (weglassen für alle)",
+            "fr": "Hashids de contacts spécifiques à relancer (omettre pour tous)",
+            "es": "Hashids de contactos específicos a reintentar (omitir para todos)",
+            "it": "Hashid di contatti specifici da ritentare (omettere per tutti)",
+            "ro": "Hashid-uri de contacte specifice de reîncercat (omite pentru toți)"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Install IDs",
+          "as": "installIds",
+          "description": {
+            "en": "Specific push install hashids to retry (omit to retry all)",
+            "de": "Bestimmte Push-Installations-Hashids erneut senden (weglassen für alle)",
+            "fr": "Hashids d’installations push spécifiques à relancer (omettre pour tous)",
+            "es": "Hashids de instalaciones push específicas a reintentar (omitir para todas)",
+            "it": "Hashid di installazioni push specifiche da ritentare (omettere per tutte)",
+            "ro": "Hashid-uri de instalări push specifice de reîncercat (omite pentru toate)"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "fr": "Slug de l’équipe. Par défaut l’équipe actuelle.",
+            "es": "Slug del equipo. Por defecto el equipo actual.",
+            "it": "Slug del team. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei. Implicit echipa curentă."
+          },
+          "bot": "The slug of the team the campaign belongs to. Omit to use the current team.",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ],
+      "output": {
+        "retried": "out.data.retried"
+      }
+    }
+  ],
+  "output": {
+    "RETRIED": "out.data.retried"
+  },
+  "messages": {
+    "success": {
+      "en": "Retried {{RETRIED}} recipients.",
+      "de": "{{RETRIED}} Empfänger erneut gesendet.",
+      "fr": "{{RETRIED}} destinataires relancés.",
+      "es": "{{RETRIED}} destinatarios reintentados.",
+      "it": "{{RETRIED}} destinatari ritentati.",
+      "ro": "{{RETRIED}} destinatari reîncercați."
+    },
+    "error": {
+      "en": "Failed to retry recipients: {{MESSAGE}}",
+      "de": "Empfänger konnten nicht erneut gesendet werden: {{MESSAGE}}",
+      "fr": "Échec de la relance des destinataires : {{MESSAGE}}",
+      "es": "No se pudo reintentar a los destinatarios: {{MESSAGE}}",
+      "it": "Impossibile ritentare i destinatari: {{MESSAGE}}",
+      "ro": "Reîncercarea destinatarilor a eșuat: {{MESSAGE}}"
+    }
+  }
+}
