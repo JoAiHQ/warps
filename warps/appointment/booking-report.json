@@ -1,0 +1,139 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "Appointments: Booking Report",
+  "title": {
+    "en": "Booking report",
+    "de": "Buchungsbericht",
+    "es": "Informe de reservas",
+    "fr": "Rapport de réservation",
+    "it": "Report prenotazioni",
+    "ro": "Raport rezervări"
+  },
+  "description": {
+    "en": "Get a booking operations report with bookings, guests, no-show and cancellation rates, occupancy and breakdowns by period, source and day.",
+    "de": "Buchungsbericht mit Buchungen, Gästen, No-Show- und Stornoquoten, Auslastung sowie Auswertung nach Zeitraum, Quelle und Tag.",
+    "es": "Informe de reservas con reservas, huéspedes, tasas de ausencia y cancelación, ocupación y desgloses por periodo, fuente y día.",
+    "fr": "Rapport de réservation avec réservations, clients, taux d’absence et d’annulation, occupation et répartition par période, source et jour.",
+    "it": "Report prenotazioni con prenotazioni, ospiti, tassi di assenza e cancellazione, occupazione e dettagli per periodo, fonte e giorno.",
+    "ro": "Raport de rezervări cu rezervări, oaspeți, rate de neprezentare și anulare, ocupare și defalcări pe perioadă, sursă și zi."
+  },
+  "bot": "Use this to review booking performance for a date range and optional place. Occupancy compares allocated resource minutes with active resource minutes during open booking periods.",
+  "vars": {
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Load report",
+        "de": "Bericht laden",
+        "es": "Cargar informe",
+        "fr": "Charger le rapport",
+        "it": "Carica report",
+        "ro": "Încarcă raportul"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/appointments/report?from={{from}}&to={{to}}&place={{place}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Team slug. Defaults to the current team.",
+            "fr": "Team slug. Defaults to the current team.",
+            "it": "Team slug. Defaults to the current team.",
+            "ro": "Team slug. Defaults to the current team."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "position": "url:team"
+        },
+        {
+          "name": "Place",
+          "as": "place",
+          "description": {
+            "en": "Optional place slug or ID. Defaults to the primary bookable place.",
+            "de": "Optionaler Ort-Slug oder ID. Standardmäßig der primäre buchbare Ort.",
+            "es": "Slug o ID opcional de la ubicación. Por defecto la ubicación reservable principal.",
+            "fr": "Slug ou ID facultatif du lieu. Par défaut le lieu réservable principal.",
+            "it": "Slug o ID facoltativo della sede. Predefinito la sede prenotabile principale.",
+            "ro": "Slug sau ID opțional al locației. Implicit locația rezervabilă principală."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "From",
+          "as": "from",
+          "description": {
+            "en": "Start date in YYYY-MM-DD format",
+            "de": "Startdatum im Format JJJJ-MM-TT",
+            "es": "Fecha de inicio AAAA-MM-DD",
+            "fr": "Date de début AAAA-MM-JJ",
+            "it": "Data di inizio AAAA-MM-GG",
+            "ro": "Data de început AAAA-LL-ZZ"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "To",
+          "as": "to",
+          "description": {
+            "en": "End date in YYYY-MM-DD format",
+            "de": "Enddatum im Format JJJJ-MM-TT",
+            "es": "Fecha de fin AAAA-MM-DD",
+            "fr": "Date de fin AAAA-MM-JJ",
+            "it": "Data di fine AAAA-MM-GG",
+            "ro": "Data de sfârșit AAAA-LL-ZZ"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "output": {
+    "FROM": "out.data.from",
+    "TO": "out.data.to",
+    "TIMEZONE": "out.data.timezone",
+    "PLACE": "out.data.place",
+    "SUMMARY": "out.data.summary",
+    "BY_PERIOD": "out.data.byPeriod",
+    "BY_SOURCE": "out.data.bySource",
+    "BY_DAY": "out.data.byDay"
+  },
+  "messages": {
+    "error": {
+      "en": "Failed to load booking report: {{MESSAGE}}",
+      "de": "Buchungsbericht konnte nicht geladen werden: {{MESSAGE}}",
+      "es": "No se pudo cargar el informe de reservas: {{MESSAGE}}",
+      "fr": "Impossible de charger le rapport de réservation : {{MESSAGE}}",
+      "it": "Impossibile caricare il report prenotazioni: {{MESSAGE}}",
+      "ro": "Raportul de rezervări nu a putut fi încărcat: {{MESSAGE}}"
+    },
+    "success": {
+      "en": "Booking report loaded.",
+      "de": "Buchungsbericht geladen.",
+      "es": "Informe de reservas cargado.",
+      "fr": "Rapport de réservation chargé.",
+      "it": "Report prenotazioni caricato.",
+      "ro": "Raportul de rezervări a fost încărcat."
+    }
+  }
+}

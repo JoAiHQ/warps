@@ -1,0 +1,104 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "Appointments: Get Booking Layout",
+  "title": {
+    "en": "Get booking layout",
+    "de": "Buchungsressourcen abrufen",
+    "es": "Obtener configuración de reservas",
+    "fr": "Obtenir la configuration des réservations",
+    "it": "Ottieni configurazione prenotazioni",
+    "ro": "Obține configurația rezervărilor"
+  },
+  "description": {
+    "en": "Get booking areas and resources with kinds, shapes, rotation, floor levels, capacities, join groups, spatial coordinates, assigned users and active state.",
+    "de": "Bereiche und Buchungsressourcen mit Art, Form, Drehung, Etagen, Kapazitäten, Kombinationsgruppen, räumlichen Koordinaten, zugewiesenen Nutzern und Aktivstatus abrufen.",
+    "es": "Obtén las zonas y recursos de reserva con tipos, formas, rotación, plantas, capacidades, grupos de unión, coordenadas espaciales, usuarios asignados y estado activo.",
+    "fr": "Récupérez les zones et ressources de réservation avec types, formes, rotation, étages, capacités, groupes de combinaison, coordonnées spatiales, utilisateurs assignés et état actif.",
+    "it": "Recupera aree e risorse di prenotazione con tipi, forme, rotazione, piani, capienze, gruppi di unione, coordinate spaziali, utenti assegnati e stato attivo.",
+    "ro": "Obține zonele și resursele de rezervare cu tipuri, forme, rotație, etaje, capacități, grupuri de unire, coordonate spațiale, utilizatori alocați și stare activă."
+  },
+  "bot": "Use this to inspect configured booking areas and resources, find resource IDs and review the spatial map before creating or assigning a booking.",
+  "vars": {
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Load booking layout",
+        "de": "Buchungskonfiguration laden",
+        "es": "Cargar configuración de reservas",
+        "fr": "Charger la configuration des réservations",
+        "it": "Carica configurazione prenotazioni",
+        "ro": "Încarcă configurația rezervărilor"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/appointments/resources?place={{place}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut l’équipe actuelle.",
+            "it": "Slug del team. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei. Implicit echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "position": "url:team"
+        },
+        {
+          "name": "Place",
+          "as": "place",
+          "description": {
+            "en": "Optional place slug or ID. Defaults to the primary bookable place.",
+            "de": "Optionaler Ort-Slug oder ID. Standardmäßig der primäre buchbare Ort.",
+            "es": "Slug o ID opcional de la ubicación. Por defecto la ubicación reservable principal.",
+            "fr": "Slug ou ID facultatif du lieu. Par défaut le lieu réservable principal.",
+            "it": "Slug o ID facoltativo della sede. Predefinito la sede prenotabile principale.",
+            "ro": "Slug sau ID opțional al locației. Implicit locația rezervabilă principală."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "output": {
+    "place": "out.data.place",
+    "areas": "out.data.areas",
+    "resources": "out.data.resources"
+  },
+  "messages": {
+    "error": {
+      "en": "Failed to load booking layout: {{MESSAGE}}",
+      "de": "Buchungsressourcen konnten nicht geladen werden: {{MESSAGE}}",
+      "es": "No se pudo cargar la configuración de reservas: {{MESSAGE}}",
+      "fr": "Impossible de charger la configuration des réservations : {{MESSAGE}}",
+      "it": "Impossibile caricare la configurazione delle prenotazioni: {{MESSAGE}}",
+      "ro": "Configurația rezervărilor nu a putut fi încărcată: {{MESSAGE}}"
+    },
+    "success": {
+      "en": "Booking layout loaded.",
+      "de": "Buchungsressourcen geladen.",
+      "es": "Configuración de reservas cargada.",
+      "fr": "Configuration des réservations chargée.",
+      "it": "Configurazione prenotazioni caricata.",
+      "ro": "Configurația rezervărilor a fost încărcată."
+    }
+  }
+}

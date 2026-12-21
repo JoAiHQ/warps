@@ -1,0 +1,194 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "Appointments: Create Resource Block",
+  "title": {
+    "en": "Create resource block",
+    "de": "Ressourcensperre erstellen",
+    "es": "Crear bloqueo de recurso",
+    "fr": "Créer un blocage de ressource",
+    "it": "Crea blocco risorsa",
+    "ro": "Creează blocare resursă"
+  },
+  "description": {
+    "en": "Block a booking resource or an entire booking area for a date and time range.",
+    "de": "Eine Buchungsressource oder einen ganzen Bereich für einen Zeitraum sperren.",
+    "es": "Bloquea un recurso o una zona de reserva completa para un rango de fechas y horas.",
+    "fr": "Bloquez une ressource ou une zone de réservation complète pour une plage de dates et d’heures.",
+    "it": "Blocca una risorsa o un’intera area di prenotazione per un intervallo di date e ore.",
+    "ro": "Blochează o resursă sau o zonă de rezervare completă pentru un interval de date și ore."
+  },
+  "bot": "Use this when a booking resource or area is temporarily unavailable and must not be booked.",
+  "vars": {
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Create block",
+        "de": "Sperre anlegen",
+        "es": "Crear bloqueo",
+        "fr": "Créer le blocage",
+        "it": "Crea blocco",
+        "ro": "Creează blocarea"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/appointments/resource-blocks",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Team slug. Defaults to the current team.",
+            "fr": "Team slug. Defaults to the current team.",
+            "it": "Team slug. Defaults to the current team.",
+            "ro": "Team slug. Defaults to the current team."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "position": "url:team"
+        },
+        {
+          "name": "Place",
+          "as": "place",
+          "description": {
+            "en": "Optional place slug or ID. Defaults to the primary bookable place.",
+            "de": "Optionaler Ort-Slug oder ID. Standardmäßig der primäre buchbare Ort.",
+            "es": "Slug o ID opcional de la ubicación. Por defecto la ubicación reservable principal.",
+            "fr": "Slug ou ID facultatif du lieu. Par défaut le lieu réservable principal.",
+            "it": "Slug o ID facoltativo della sede. Predefinito la sede prenotabile principale.",
+            "ro": "Slug sau ID opțional al locației. Implicit locația rezervabilă principală."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Area ID",
+          "as": "areaId",
+          "description": {
+            "en": "Booking area ID to block instead of a resource",
+            "de": "Bereichs-ID zum Sperren statt einer Ressource",
+            "es": "ID de zona de reserva a bloquear en lugar de un recurso",
+            "fr": "ID de zone de réservation à bloquer au lieu d’une ressource",
+            "it": "ID area di prenotazione da bloccare invece di una risorsa",
+            "ro": "ID zonă de rezervare de blocat în loc de o resursă"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Resource ID",
+          "as": "resourceId",
+          "description": {
+            "en": "Booking resource ID to block instead of an area",
+            "de": "Ressourcen-ID zum Sperren statt eines Bereichs",
+            "es": "ID de recurso de reserva a bloquear en lugar de una zona",
+            "fr": "ID de ressource de réservation à bloquer au lieu d’une zone",
+            "it": "ID risorsa di prenotazione da bloccare invece di un’area",
+            "ro": "ID resursă de rezervare de blocat în loc de o zonă"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Starts At",
+          "as": "startsAt",
+          "description": {
+            "en": "Block start in ISO 8601 format",
+            "de": "Beginn der Sperre im ISO-8601-Format",
+            "es": "Inicio del bloqueo en formato ISO 8601",
+            "fr": "Début du blocage au format ISO 8601",
+            "it": "Inizio del blocco in formato ISO 8601",
+            "ro": "Începutul blocării în format ISO 8601"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true
+        },
+        {
+          "name": "Ends At",
+          "as": "endsAt",
+          "description": {
+            "en": "Block end in ISO 8601 format",
+            "de": "Ende der Sperre im ISO-8601-Format",
+            "es": "Fin del bloqueo en formato ISO 8601",
+            "fr": "Fin du blocage au format ISO 8601",
+            "it": "Fine del blocco in formato ISO 8601",
+            "ro": "Sfârșitul blocării în format ISO 8601"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true
+        },
+        {
+          "name": "Timezone",
+          "as": "timezone",
+          "description": {
+            "en": "Timezone identifier, e.g. Europe/Vienna",
+            "de": "Zeitzone, z. B. Europe/Vienna",
+            "es": "Zona horaria, p. ej. Europe/Vienna",
+            "fr": "Fuseau horaire, p. ex. Europe/Vienna",
+            "it": "Fuso orario, es. Europe/Vienna",
+            "ro": "Fus orar, ex. Europe/Vienna"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Reason",
+          "as": "reason",
+          "description": {
+            "en": "Optional reason shown in the settings",
+            "de": "Optionaler Grund für die Einstellungen",
+            "es": "Motivo opcional",
+            "fr": "Raison facultative",
+            "it": "Motivo facoltativo",
+            "ro": "Motiv opțional"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "output": {
+    "BLOCK_ID": "out.data.id",
+    "STARTS_AT": "out.data.startsAt",
+    "ENDS_AT": "out.data.endsAt"
+  },
+  "messages": {
+    "error": {
+      "en": "Failed to create resource block: {{MESSAGE}}",
+      "de": "Ressourcensperre konnte nicht erstellt werden: {{MESSAGE}}",
+      "es": "No se pudo crear el bloqueo de recurso: {{MESSAGE}}",
+      "fr": "Impossible de créer le blocage de ressource : {{MESSAGE}}",
+      "it": "Impossibile creare il blocco della risorsa: {{MESSAGE}}",
+      "ro": "Blocarea resursei nu a putut fi creată: {{MESSAGE}}"
+    },
+    "success": {
+      "en": "Resource block created.",
+      "de": "Ressourcensperre erstellt.",
+      "es": "Bloqueo de recurso creado.",
+      "fr": "Blocage de ressource créé.",
+      "it": "Blocco risorsa creato.",
+      "ro": "Blocarea resursei a fost creată."
+    }
+  }
+}

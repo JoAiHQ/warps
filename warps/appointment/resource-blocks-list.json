@@ -1,0 +1,102 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "Appointments: List Resource Blocks",
+  "title": {
+    "en": "List resource blocks",
+    "de": "Ressourcensperren auflisten",
+    "es": "Listar bloqueos de recursos",
+    "fr": "Lister les blocages de ressources",
+    "it": "Elenca blocchi risorse",
+    "ro": "Listează blocările resurselor"
+  },
+  "description": {
+    "en": "List blocked date and time windows for booking resources or areas.",
+    "de": "Gesperrte Zeiträume für Buchungsressourcen oder Bereiche auflisten.",
+    "es": "Lista los periodos bloqueados de recursos o zonas de reserva.",
+    "fr": "Liste les périodes bloquées pour les ressources ou zones de réservation.",
+    "it": "Elenca i periodi bloccati per risorse o aree di prenotazione.",
+    "ro": "Listează intervalele blocate pentru resursele sau zonele de rezervare."
+  },
+  "bot": "Use this to inspect maintenance, holiday or private-event blocks on booking resources and areas.",
+  "vars": {
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Load availability blocks",
+        "de": "Verfügbarkeitssperren laden",
+        "es": "Cargar bloqueos",
+        "fr": "Charger les blocages",
+        "it": "Carica blocchi",
+        "ro": "Încarcă blocările"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/appointments/resource-blocks?place={{place}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut l’équipe actuelle.",
+            "it": "Slug del team. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei. Implicit echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "position": "url:team"
+        },
+        {
+          "name": "Place",
+          "as": "place",
+          "description": {
+            "en": "Optional place slug or ID. Defaults to the primary bookable place.",
+            "de": "Optionaler Ort-Slug oder ID. Standardmäßig der primäre buchbare Ort.",
+            "es": "Slug o ID opcional de la ubicación. Por defecto la ubicación reservable principal.",
+            "fr": "Slug ou ID facultatif du lieu. Par défaut le lieu réservable principal.",
+            "it": "Slug o ID facoltativo della sede. Predefinito la sede prenotabile principale.",
+            "ro": "Slug sau ID opțional al locației. Implicit locația rezervabilă principală."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "output": {
+    "BLOCKS": "out.data"
+  },
+  "messages": {
+    "error": {
+      "en": "Failed to load resource blocks: {{MESSAGE}}",
+      "de": "Ressourcensperren konnten nicht geladen werden: {{MESSAGE}}",
+      "es": "No se pudieron cargar los bloqueos de recursos: {{MESSAGE}}",
+      "fr": "Impossible de charger les blocages de ressources : {{MESSAGE}}",
+      "it": "Impossibile caricare i blocchi delle risorse: {{MESSAGE}}",
+      "ro": "Blocările resurselor nu au putut fi încărcate: {{MESSAGE}}"
+    },
+    "success": {
+      "en": "Availability blocks loaded.",
+      "de": "Verfügbarkeitssperren geladen.",
+      "es": "Bloqueos cargados.",
+      "fr": "Blocages chargés.",
+      "it": "Blocchi caricati.",
+      "ro": "Blocările au fost încărcate."
+    }
+  }
+}

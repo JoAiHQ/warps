@@ -5,11 +5,14 @@ export type AppointmentsAvailabilityInputs = {
   windowStart: string;
   windowEnd: string;
   durationMinutes: number;
+  quantity: number;
   contactIds: string;
   attendeeName: string;
   attendeeEmail: string;
   description: string;
   timezone: string;
+  agentUuid: string;
+  place: string;
 };
 
 export type AppointmentsAvailabilityData = {
@@ -32,6 +35,10 @@ export type AppointmentsBookInputs = {
   attendeeEmail: string;
   description: string;
   conferenceProvider: string;
+  agentUuid: string;
+  quantity: number;
+  configuration: string;
+  place: string;
 };
 
 export type AppointmentsBookData = {
@@ -43,12 +50,95 @@ export type AppointmentsBookData = {
   SCHEDULED_AT: any;
 };
 
+export type AppointmentsCreateBookingInputs = {
+  team: string;
+  place: string;
+  guestName: string;
+  groupSize: number;
+  scheduledAt: string;
+  guestPhone: string;
+  guestEmail: string;
+  timezone: string;
+  notes: string;
+  resourceId: string;
+};
+
+export type AppointmentsCreateBookingData = {
+  MEETING_ID: any;
+  GUEST_NAME: any;
+  GROUP_SIZE: any;
+  RESOURCES: any;
+  PAYMENT_STATUS: any;
+  PAYMENT_URL: any;
+  PAYMENT_HOLD_EXPIRES_AT: any;
+};
+
+export type AppointmentsUpdateBookingDetailsInputs = {
+  team: string;
+  meetingId: string;
+  guestName: string;
+  groupSize: number;
+  guestEmail: string;
+  guestPhone: string;
+  notes: string;
+};
+
+export type AppointmentsUpdateBookingDetailsData = {
+  MEETING_ID: any;
+  GUEST_NAME: any;
+  QUANTITY: any;
+  RESOURCES: any;
+};
+
 export type AppointmentsBookingLinkInputs = {
+};
+
+export type AppointmentsBookingReportInputs = {
+  team: string;
+  place: string;
+  from: string;
+  to: string;
+};
+
+export type AppointmentsBookingReportData = {
+  FROM: any;
+  TO: any;
+  TIMEZONE: any;
+  PLACE: any;
+  SUMMARY: any;
+  BY_PERIOD: any;
+  BY_SOURCE: any;
+  BY_DAY: any;
+};
+
+export type AppointmentsAssignBookingResourcesInputs = {
+  team: string;
+  meetingId: string;
+  resourceIds: string;
+};
+
+export type AppointmentsAssignBookingResourcesData = {
+  MEETING_ID: any;
+  RESOURCES: any;
+};
+
+export type AppointmentsUpdateBookingStatusInputs = {
+  team: string;
+  meetingId: string;
+  status: string;
+};
+
+export type AppointmentsUpdateBookingStatusData = {
+  MEETING_ID: any;
+  STATUS: string;
+  RESOURCES: any;
+  PAYMENT_STATUS: any;
 };
 
 export type AppointmentsCancelPublicInputs = {
   meetingId: string;
   reason: string;
+  agentUuid: string;
 };
 
 export type AppointmentsCancelPublicData = {
@@ -89,6 +179,8 @@ export type AppointmentsOnboardingInputs = {
 
 export type AppointmentsUpsertPolicyInputs = {
   team: string;
+  place: string;
+  active: boolean;
   timezone: string;
   availability: string;
   minNoticeMinutes: number;
@@ -101,7 +193,28 @@ export type AppointmentsUpsertPolicyInputs = {
   serviceSelectionEnabled: boolean;
   paymentEnabled: boolean;
   notificationEmail: string;
+  cancellationNotice: string;
+  emailClosing: string;
+  reminderOffsets: string;
+  reminderChannels: string;
   sync: string;
+  resourceMode: boolean;
+  bookingPeriods: string;
+  occupancyMinutes: number;
+  occupancyMinutesByGroupSize: string;
+  turnoverBufferMinutes: number;
+  maxGroupSize: number;
+  pacingIntervalMinutes: number;
+  pacingMaxGuests: number;
+  specialHours: string;
+  waitlistAutoOffer: boolean;
+  waitlistOfferExpiryMinutes: number;
+  depositEnabled: boolean;
+  depositMinGroupSize: number;
+  depositAmount: number;
+  depositHoldMinutes: number;
+  depositForfeitOnNoShow: boolean;
+  depositRefundWindowHours: number;
 };
 
 export type AppointmentsRequestApprovalInputs = {
@@ -133,4 +246,122 @@ export type AppointmentsRescheduleInputs = {
 export type AppointmentsRescheduleData = {
   MEETING_ID: any;
   SCHEDULED_AT: any;
+};
+
+export type AppointmentsCreateResourceBlockInputs = {
+  team: string;
+  place: string;
+  areaId: string;
+  resourceId: string;
+  startsAt: string;
+  endsAt: string;
+  timezone: string;
+  reason: string;
+};
+
+export type AppointmentsCreateResourceBlockData = {
+  BLOCK_ID: any;
+  STARTS_AT: any;
+  ENDS_AT: any;
+};
+
+export type AppointmentsDeleteResourceBlockInputs = {
+  team: string;
+  place: string;
+  blockId: string;
+};
+
+export type AppointmentsDeleteResourceBlockData = {
+  DELETED: any;
+};
+
+export type AppointmentsListResourceBlocksInputs = {
+  team: string;
+  place: string;
+};
+
+export type AppointmentsListResourceBlocksData = {
+  BLOCKS: any;
+};
+
+export type AppointmentsBookingBoardInputs = {
+  team: string;
+  date: string;
+  place: string;
+};
+
+export type AppointmentsBookingBoardData = {
+  date: any;
+  timezone: any;
+  place: any;
+  areas: any;
+  resources: any;
+  bookings: any;
+  waitlist: any;
+};
+
+export type AppointmentsGetBookingLayoutInputs = {
+  team: string;
+  place: string;
+};
+
+export type AppointmentsGetBookingLayoutData = {
+  place: any;
+  areas: any;
+  resources: any;
+};
+
+export type AppointmentsUpdateBookingLayoutInputs = {
+  team: string;
+  place: string;
+  areas: string;
+  resources: string;
+};
+
+export type AppointmentsUpdateBookingLayoutData = {
+  place: any;
+  areas: any;
+  resources: any;
+};
+
+export type AppointmentsConvertWaitlistEntryInputs = {
+  team: string;
+  entryId: string;
+  scheduledAt: string;
+  timezone: string;
+};
+
+export type AppointmentsConvertWaitlistEntryData = {
+  MEETING_ID: any;
+  GROUP_SIZE: any;
+  RESOURCES: any;
+};
+
+export type AppointmentsJoinWaitlistInputs = {
+  place: string;
+  guestName: string;
+  groupSize: number;
+  preferredDate: string;
+  guestPhone: string;
+  guestEmail: string;
+  preferredFrom: string;
+  notes: string;
+  timezone: string;
+};
+
+export type AppointmentsJoinWaitlistData = {
+  WAITLIST_ID: any;
+  STATUS: string;
+  MANAGE_URL: any;
+};
+
+export type AppointmentsUpdateWaitlistEntryInputs = {
+  team: string;
+  entryId: string;
+  status: string;
+};
+
+export type AppointmentsUpdateWaitlistEntryData = {
+  WAITLIST_ID: any;
+  STATUS: string;
 };

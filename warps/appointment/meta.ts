@@ -446,4 +446,1487 @@ export const meta: Record<string, WarpExtras> = {
       ],
     },
   },
+
+  'resource-board': {
+      "keywords": {
+          "en": [
+              "booking board",
+              "day view",
+              "arrivals",
+              "resource map",
+              "waitlist",
+              "bookings"
+          ],
+          "de": [
+              "Buchungsboard",
+              "Tagesansicht",
+              "Ankünfte",
+              "Ressourcenkarte",
+              "Warteliste",
+              "Buchungen"
+          ],
+          "es": [
+              "tablero de reservas",
+              "vista del día",
+              "llegadas",
+              "mapa de recursos",
+              "lista de espera",
+              "reservas"
+          ],
+          "fr": [
+              "tableau des réservations",
+              "vue du jour",
+              "arrivées",
+              "carte des ressources",
+              "liste d’attente",
+              "réservations"
+          ],
+          "it": [
+              "tabellone prenotazioni",
+              "vista giornata",
+              "arrivi",
+              "mappa risorse",
+              "lista d’attesa",
+              "prenotazioni"
+          ],
+          "ro": [
+              "tablou rezervări",
+              "vedere zi",
+              "sosiri",
+              "hartă resurse",
+              "listă de așteptare",
+              "rezervări"
+          ]
+      },
+      "useCases": {
+          "en": [
+              "Review today’s bookings and resource assignments",
+              "Check the waitlist and free resources for a day",
+              "View the spatial resource map and current occupancy"
+          ],
+          "de": [
+              "Heutige Buchungen und Ressourcenzuweisungen prüfen",
+              "Warteliste und freie Ressourcen eines Tages prüfen",
+              "Räumliche Ressourcenkarte und Auslastung ansehen"
+          ],
+          "es": [
+              "Revisar las reservas y recursos del día",
+              "Consultar la lista de espera y recursos libres",
+              "Ver el mapa espacial y la ocupación actual"
+          ],
+          "fr": [
+              "Consulter les réservations et ressources du jour",
+              "Vérifier la liste d’attente et les ressources libres",
+              "Voir la carte spatiale et l’occupation actuelle"
+          ],
+          "it": [
+              "Controllare prenotazioni e risorse del giorno",
+              "Verificare lista d’attesa e risorse libere",
+              "Vedere la mappa spaziale e l’occupazione attuale"
+          ],
+          "ro": [
+              "Verifică rezervările și resursele zilei",
+              "Consultă lista de așteptare și resursele libere",
+              "Vezi harta spațială și ocuparea curentă"
+          ]
+      },
+      "category": "productivity",
+      "faq": {
+          "en": [
+              {
+                  "question": "What does the booking board show?",
+                  "answer": "It lists bookings, resource assignments, arrivals, waitlist entries, areas and resources for a chosen day."
+              }
+          ],
+          "de": [
+              {
+                  "question": "Was zeigt das Buchungsboard?",
+                  "answer": "Es listet Buchungen, Ressourcenzuweisungen, Ankünfte, Wartelisteneinträge, Bereiche und Ressourcen für einen gewählten Tag."
+              }
+          ],
+          "es": [
+              {
+                  "question": "¿Qué muestra el tablero de reservas?",
+                  "answer": "Lista reservas, recursos asignados, llegadas, lista de espera, zonas y recursos del día elegido."
+              }
+          ],
+          "fr": [
+              {
+                  "question": "Que montre le tableau des réservations ?",
+                  "answer": "Il liste les réservations, ressources attribuées, arrivées, liste d’attente, zones et ressources du jour choisi."
+              }
+          ],
+          "it": [
+              {
+                  "question": "Cosa mostra il tabellone prenotazioni?",
+                  "answer": "Elenca prenotazioni, risorse assegnate, arrivi, lista d’attesa, aree e risorse del giorno scelto."
+              }
+          ],
+          "ro": [
+              {
+                  "question": "Ce arată tabloul rezervărilor?",
+                  "answer": "Listează rezervările, resursele alocate, sosirile, lista de așteptare, zonele și resursele zilei alese."
+              }
+          ]
+      }
+  },
+  'booking-create': {
+      "keywords": {
+          "en": [
+              "create booking",
+              "book resource",
+              "new booking",
+              "walk-in"
+          ],
+          "de": [
+              "Buchung anlegen",
+              "Ressource buchen",
+              "neue Buchung",
+              "Walk-in"
+          ],
+          "es": [
+              "crear reserva",
+              "reservar recurso",
+              "nueva reserva",
+              "sin cita"
+          ],
+          "fr": [
+              "créer une réservation",
+              "réserver une ressource",
+              "nouvelle réservation",
+              "sans rendez-vous"
+          ],
+          "it": [
+              "crea prenotazione",
+              "prenota risorsa",
+              "nuova prenotazione",
+              "walk-in"
+          ],
+          "ro": [
+              "creează rezervare",
+              "rezervă resursă",
+              "rezervare nouă",
+              "fără programare"
+          ]
+      },
+      "useCases": {
+          "en": [
+              "Add a booking for a calling guest",
+              "Record a walk-in or phone booking with group size"
+          ],
+          "de": [
+              "Buchung für einen anrufenden Gast anlegen",
+              "Walk-in- oder Telefonbuchung mit Gruppengröße erfassen"
+          ],
+          "es": [
+              "Añadir una reserva para un cliente que llama",
+              "Registrar una reserva sin cita o por teléfono"
+          ],
+          "fr": [
+              "Ajouter une réservation pour un client au téléphone",
+              "Enregistrer une réservation sans rendez-vous ou par téléphone"
+          ],
+          "it": [
+              "Aggiungere una prenotazione per un ospite al telefono",
+              "Registrare una prenotazione walk-in o telefonica"
+          ],
+          "ro": [
+              "Adaugă o rezervare pentru un oaspete la telefon",
+              "Înregistrează o rezervare fără programare sau telefonică"
+          ]
+      },
+      "category": "productivity",
+      "faq": {
+          "en": [
+              {
+                  "question": "How are resources assigned?",
+                  "answer": "The best fitting free resource or combination is allocated automatically, or a specific resource can be chosen when available."
+              }
+          ],
+          "de": [
+              {
+                  "question": "Wie werden Ressourcen zugewiesen?",
+                  "answer": "Die passendste freie Ressource oder Kombination wird automatisch vergeben oder bei Bedarf manuell gewählt."
+              }
+          ],
+          "es": [
+              {
+                  "question": "¿Cómo se asignan los recursos?",
+                  "answer": "Se asigna automáticamente el recurso o combinación libre más adecuada, o se puede elegir uno concreto."
+              }
+          ],
+          "fr": [
+              {
+                  "question": "Comment les ressources sont-elles attribuées ?",
+                  "answer": "La ressource ou combinaison libre la plus adaptée est attribuée automatiquement, ou une ressource précise peut être choisie."
+              }
+          ],
+          "it": [
+              {
+                  "question": "Come vengono assegnate le risorse?",
+                  "answer": "Viene assegnata automaticamente la risorsa o combinazione libera più adatta, oppure se ne può scegliere una specifica."
+              }
+          ],
+          "ro": [
+              {
+                  "question": "Cum sunt alocate resursele?",
+                  "answer": "Resursa sau combinația liberă cea mai potrivită este alocată automat sau poți alege una specifică."
+              }
+          ]
+      }
+  },
+  'booking-status': {
+      "keywords": {
+          "en": [
+              "booking status",
+              "arrived",
+              "no-show",
+              "complete booking",
+              "restore booking"
+          ],
+          "de": [
+              "Buchungsstatus",
+              "angekommen",
+              "Nichterscheinen",
+              "Buchung abschließen",
+              "Buchung wiederherstellen"
+          ],
+          "es": [
+              "estado de reserva",
+              "llegó",
+              "ausencia",
+              "completar reserva",
+              "restaurar reserva"
+          ],
+          "fr": [
+              "statut de réservation",
+              "arrivé",
+              "absence",
+              "terminer réservation",
+              "restaurer réservation"
+          ],
+          "it": [
+              "stato prenotazione",
+              "arrivato",
+              "assenza",
+              "completa prenotazione",
+              "ripristina prenotazione"
+          ],
+          "ro": [
+              "stare rezervare",
+              "sosit",
+              "neprezentare",
+              "finalizează rezervarea",
+              "restaurează rezervarea"
+          ]
+      },
+      "useCases": {
+          "en": [
+              "Mark an arriving guest",
+              "Mark a no-show or complete a visit",
+              "Restore a booking to confirmed"
+          ],
+          "de": [
+              "Einen ankommenden Gast markieren",
+              "Nichterscheinen markieren oder Besuch abschließen",
+              "Buchung wieder auf bestätigt setzen"
+          ],
+          "es": [
+              "Marcar llegada de un huésped",
+              "Marcar ausencia o completar una visita",
+              "Restaurar una reserva a confirmada"
+          ],
+          "fr": [
+              "Marquer l’arrivée d’un client",
+              "Signaler une absence ou terminer une visite",
+              "Remettre une réservation en confirmée"
+          ],
+          "it": [
+              "Segnare l’arrivo di un ospite",
+              "Segnare assenza o completare una visita",
+              "Ripristinare una prenotazione come confermata"
+          ],
+          "ro": [
+              "Marchează sosirea unui oaspete",
+              "Marchează neprezentarea sau finalizează vizita",
+              "Restaurează o rezervare la confirmată"
+          ]
+      },
+      "category": "productivity",
+      "faq": {
+          "en": [
+              {
+                  "question": "What statuses exist?",
+                  "answer": "Bookings can be confirmed, arrived, completed, no-show or cancelled (including pending payment hold)."
+              }
+          ],
+          "de": [
+              {
+                  "question": "Welche Status gibt es?",
+                  "answer": "Buchungen können bestätigt, angekommen, abgeschlossen, nichterschienen oder storniert sein (inklusive ausstehender Anzahlung)."
+              }
+          ],
+          "es": [
+              {
+                  "question": "¿Qué estados existen?",
+                  "answer": "Las reservas pueden estar confirmadas, llegada, completadas, ausentes o canceladas (incluido pago pendiente)."
+              }
+          ],
+          "fr": [
+              {
+                  "question": "Quels statuts existent ?",
+                  "answer": "Une réservation peut être confirmée, arrivée, terminée, absente ou annulée (y compris paiement en attente)."
+              }
+          ],
+          "it": [
+              {
+                  "question": "Quali stati esistono?",
+                  "answer": "Le prenotazioni possono essere confermate, arrivate, completate, assenti o annullate (incluso pagamento in attesa)."
+              }
+          ],
+          "ro": [
+              {
+                  "question": "Ce stări există?",
+                  "answer": "Rezervările pot fi confirmate, sosite, finalizate, neprezentate sau anulate (inclusiv plată în așteptare)."
+              }
+          ]
+      }
+  },
+  'booking-resources': {
+      "keywords": {
+          "en": [
+              "assign resource",
+              "move booking resource",
+              "resource combination"
+          ],
+          "de": [
+              "Ressource zuweisen",
+              "Buchung umsetzen",
+              "Ressourcenkombination"
+          ],
+          "es": [
+              "asignar recurso",
+              "mover reserva",
+              "combinación de recursos"
+          ],
+          "fr": [
+              "attribuer une ressource",
+              "déplacer réservation",
+              "combinaison de ressources"
+          ],
+          "it": [
+              "assegna risorsa",
+              "sposta prenotazione",
+              "combinazione risorse"
+          ],
+          "ro": [
+              "alocă resursă",
+              "mută rezervarea",
+              "combinație de resurse"
+          ]
+      },
+      "useCases": {
+          "en": [
+              "Move a booking to preferred resources",
+              "Auto-assign the best fitting free resources"
+          ],
+          "de": [
+              "Eine Buchung auf Wunschressourcen verlegen",
+              "Passende freie Ressourcen automatisch zuweisen"
+          ],
+          "es": [
+              "Mover una reserva a recursos preferidos",
+              "Autoasignar los recursos libres adecuados"
+          ],
+          "fr": [
+              "Déplacer une réservation vers les ressources souhaitées",
+              "Attribuer automatiquement les ressources libres"
+          ],
+          "it": [
+              "Spostare una prenotazione su risorse preferite",
+              "Assegnare automaticamente le risorse libere"
+          ],
+          "ro": [
+              "Mută o rezervare pe resursele preferate",
+              "Alocă automat resursele libere potrivite"
+          ]
+      },
+      "category": "productivity",
+      "faq": {
+          "en": [
+              {
+                  "question": "Can I auto-assign resources?",
+                  "answer": "Yes, pass an empty list to let the system choose the best fitting free resources."
+              }
+          ],
+          "de": [
+              {
+                  "question": "Kann ich Ressourcen automatisch zuweisen?",
+                  "answer": "Ja, mit einer leeren Liste wählt das System die passendsten freien Ressourcen."
+              }
+          ],
+          "es": [
+              {
+                  "question": "¿Puedo autoasignar recursos?",
+                  "answer": "Sí, pasa una lista vacía para que el sistema elija los recursos libres más adecuados."
+              }
+          ],
+          "fr": [
+              {
+                  "question": "Puis-je attribuer automatiquement les ressources ?",
+                  "answer": "Oui, passez une liste vide pour que le système choisisse les ressources libres les plus adaptées."
+              }
+          ],
+          "it": [
+              {
+                  "question": "Posso assegnare automaticamente le risorse?",
+                  "answer": "Sì, passa una lista vuota per far scegliere al sistema le risorse libere più adatte."
+              }
+          ],
+          "ro": [
+              {
+                  "question": "Pot aloca automat resursele?",
+                  "answer": "Da, trimite o listă goală pentru ca sistemul să aleagă resursele libere potrivite."
+              }
+          ]
+      }
+  },
+  'waitlist-join': {
+      "keywords": {
+          "en": [
+              "waitlist",
+              "join waitlist",
+              "resource waitlist"
+          ],
+          "de": [
+              "Warteliste",
+              "auf Warteliste",
+              "Ressourcen-Warteliste"
+          ],
+          "es": [
+              "lista de espera",
+              "unirse a lista de espera",
+              "lista de recursos"
+          ],
+          "fr": [
+              "liste d’attente",
+              "rejoindre liste d’attente",
+              "liste de ressources"
+          ],
+          "it": [
+              "lista d’attesa",
+              "entra in lista d’attesa",
+              "lista risorse"
+          ],
+          "ro": [
+              "listă de așteptare",
+              "intră pe lista de așteptare",
+              "lista de resurse"
+          ]
+      },
+      "useCases": {
+          "en": [
+              "Offer a waitlist when no resource is free",
+              "Capture a guest request for a preferred time"
+          ],
+          "de": [
+              "Warteliste anbieten, wenn keine Ressource frei ist",
+              "Gästeanfrage für eine Wunschzeit erfassen"
+          ],
+          "es": [
+              "Ofrecer lista de espera si no hay recurso libre",
+              "Registrar la petición de un huésped para una hora"
+          ],
+          "fr": [
+              "Proposer une liste d’attente sans ressource libre",
+              "Enregistrer la demande d’un client pour un horaire"
+          ],
+          "it": [
+              "Offrire lista d’attesa se non ci sono risorse libere",
+              "Registrare la richiesta di un ospite per un orario"
+          ],
+          "ro": [
+              "Oferă listă de așteptare când nu e resursă liberă",
+              "Înregistrează cererea unui oaspete pentru o oră"
+          ]
+      },
+      "category": "productivity",
+      "faq": {
+          "en": [
+              {
+                  "question": "When should a guest join the waitlist?",
+                  "answer": "When the desired time is fully booked but a resource may free up later."
+              }
+          ],
+          "de": [
+              {
+                  "question": "Wann sollte ein Gast auf die Warteliste?",
+                  "answer": "Wenn die Wunschzeit ausgebucht ist, aber später eine Ressource frei werden kann."
+              }
+          ],
+          "es": [
+              {
+                  "question": "¿Cuándo debe unirse un huésped a la lista?",
+                  "answer": "Cuando la hora deseada está completa pero puede liberarse un recurso."
+              }
+          ],
+          "fr": [
+              {
+                  "question": "Quand un client doit-il rejoindre la liste ?",
+                  "answer": "Quand l’horaire souhaité est complet mais qu’une ressource peut se libérer."
+              }
+          ],
+          "it": [
+              {
+                  "question": "Quando un ospite deve entrare in lista?",
+                  "answer": "Quando l’orario richiesto è pieno ma una risorsa può liberarsi."
+              }
+          ],
+          "ro": [
+              {
+                  "question": "Când trebuie un oaspete pe lista de așteptare?",
+                  "answer": "Când ora dorită este completă, dar o resursă se poate elibera mai târziu."
+              }
+          ]
+      }
+  },
+  'waitlist-update': {
+      "keywords": {
+          "en": [
+              "update waitlist",
+              "cancel waitlist entry",
+              "expire waitlist"
+          ],
+          "de": [
+              "Warteliste aktualisieren",
+              "Wartelisteneintrag stornieren",
+              "Warteliste ablaufen"
+          ],
+          "es": [
+              "actualizar lista de espera",
+              "cancelar entrada de espera",
+              "caducar lista de espera"
+          ],
+          "fr": [
+              "mettre à jour liste d’attente",
+              "annuler entrée de liste d’attente",
+              "expirer liste d’attente"
+          ],
+          "it": [
+              "aggiorna lista d’attesa",
+              "annulla voce lista d’attesa",
+              "scadenza lista d’attesa"
+          ],
+          "ro": [
+              "actualizează lista de așteptare",
+              "anulează intrarea",
+              "expiră lista de așteptare"
+          ]
+      },
+      "useCases": {
+          "en": [
+              "Cancel a waitlist request",
+              "Mark a waitlist offer as expired"
+          ],
+          "de": [
+              "Eine Wartelistenanfrage stornieren",
+              "Ein Wartelistenangebot als abgelaufen markieren"
+          ],
+          "es": [
+              "Cancelar una solicitud de lista de espera",
+              "Marcar una oferta como caducada"
+          ],
+          "fr": [
+              "Annuler une demande de liste d’attente",
+              "Marquer une offre comme expirée"
+          ],
+          "it": [
+              "Annullare una richiesta in lista d’attesa",
+              "Segnare un’offerta come scaduta"
+          ],
+          "ro": [
+              "Anulează o cerere din lista de așteptare",
+              "Marchează o ofertă ca expirată"
+          ]
+      },
+      "category": "productivity",
+      "faq": {
+          "en": [
+              {
+                  "question": "Which waitlist statuses are available?",
+                  "answer": "Waiting, offered, cancelled and expired."
+              }
+          ],
+          "de": [
+              {
+                  "question": "Welche Wartelistenstatus gibt es?",
+                  "answer": "Wartend, angeboten, storniert und abgelaufen."
+              }
+          ],
+          "es": [
+              {
+                  "question": "¿Qué estados de espera existen?",
+                  "answer": "En espera, ofrecida, cancelada y caducada."
+              }
+          ],
+          "fr": [
+              {
+                  "question": "Quels statuts de liste existent ?",
+                  "answer": "En attente, proposée, annulée et expirée."
+              }
+          ],
+          "it": [
+              {
+                  "question": "Quali stati della lista esistono?",
+                  "answer": "In attesa, offerta, annullata e scaduta."
+              }
+          ],
+          "ro": [
+              {
+                  "question": "Ce stări are lista de așteptare?",
+                  "answer": "În așteptare, oferită, anulată și expirată."
+              }
+          ]
+      }
+  },
+  'waitlist-convert': {
+      "keywords": {
+          "en": [
+              "book waitlist guest",
+              "convert waitlist",
+              "waitlist to booking"
+          ],
+          "de": [
+              "Wartelistengast buchen",
+              "Warteliste umwandeln",
+              "Warteliste zu Buchung"
+          ],
+          "es": [
+              "reservar huésped en espera",
+              "convertir lista de espera",
+              "lista a reserva"
+          ],
+          "fr": [
+              "réserver client en attente",
+              "convertir liste d’attente",
+              "liste vers réservation"
+          ],
+          "it": [
+              "prenota ospite in attesa",
+              "converti lista d’attesa",
+              "lista in prenotazione"
+          ],
+          "ro": [
+              "rezervă oaspete din lista de așteptare",
+              "convertește lista de așteptare",
+              "listă în rezervare"
+          ]
+      },
+      "useCases": {
+          "en": [
+              "Turn a waiting guest into a confirmed booking",
+              "Allocate resources from the waitlist"
+          ],
+          "de": [
+              "Einen wartenden Gast in eine bestätigte Buchung umwandeln",
+              "Ressourcen aus der Warteliste vergeben"
+          ],
+          "es": [
+              "Convertir un huésped en espera en reserva confirmada",
+              "Asignar recursos desde la lista de espera"
+          ],
+          "fr": [
+              "Transformer un client en attente en réservation confirmée",
+              "Attribuer des ressources depuis la liste d’attente"
+          ],
+          "it": [
+              "Trasformare un ospite in attesa in prenotazione confermata",
+              "Assegnare risorse dalla lista d’attesa"
+          ],
+          "ro": [
+              "Transformă un oaspete în rezervare confirmată",
+              "Alocă resurse din lista de așteptare"
+          ]
+      },
+      "category": "productivity",
+      "faq": {
+          "en": [
+              {
+                  "question": "Does converting allocate resources?",
+                  "answer": "Yes, the booking uses the same resource allocation and availability checks as other bookings."
+              }
+          ],
+          "de": [
+              {
+                  "question": "Werden beim Umwandeln Ressourcen vergeben?",
+                  "answer": "Ja, die Buchung nutzt dieselbe Ressourcenzuweisung und Verfügbarkeitsprüfung wie andere Buchungen."
+              }
+          ],
+          "es": [
+              {
+                  "question": "¿Al convertir se asignan recursos?",
+                  "answer": "Sí, la reserva usa la misma asignación y comprobación de disponibilidad que otras reservas."
+              }
+          ],
+          "fr": [
+              {
+                  "question": "La conversion attribue-t-elle des ressources ?",
+                  "answer": "Oui, la réservation utilise la même attribution et vérification de disponibilité que les autres."
+              }
+          ],
+          "it": [
+              {
+                  "question": "La conversione assegna risorse?",
+                  "answer": "Sì, la prenotazione usa la stessa assegnazione e verifica disponibilità delle altre."
+              }
+          ],
+          "ro": [
+              {
+                  "question": "Conversia alocă resurse?",
+                  "answer": "Da, rezervarea folosește aceeași alocare și verificare a disponibilității."
+              }
+          ]
+      }
+  },
+  'resource-layout-get': {
+      "keywords": {
+          "en": [
+              "booking layout",
+              "resource list",
+              "floor plan",
+              "area resources"
+          ],
+          "de": [
+              "Buchungsressourcen",
+              "Ressourcenliste",
+              "Raumplan",
+              "Bereichsressourcen"
+          ],
+          "es": [
+              "configuración de reservas",
+              "lista de recursos",
+              "plano",
+              "recursos por zona"
+          ],
+          "fr": [
+              "configuration réservations",
+              "liste des ressources",
+              "plan",
+              "ressources par zone"
+          ],
+          "it": [
+              "configurazione prenotazioni",
+              "elenco risorse",
+              "pianta",
+              "risorse per area"
+          ],
+          "ro": [
+              "configurație rezervări",
+              "listă resurse",
+              "plan",
+              "resurse pe zonă"
+          ]
+      },
+      "useCases": {
+          "en": [
+              "Find resource IDs for a booking",
+              "Inspect areas, capacities and spatial positions"
+          ],
+          "de": [
+              "Ressourcen-IDs für eine Buchung finden",
+              "Bereiche, Kapazitäten und Positionen prüfen"
+          ],
+          "es": [
+              "Encontrar IDs de recursos para una reserva",
+              "Revisar zonas, capacidades y posiciones"
+          ],
+          "fr": [
+              "Trouver les IDs de ressources pour une réservation",
+              "Vérifier zones, capacités et positions"
+          ],
+          "it": [
+              "Trovare gli ID risorsa per una prenotazione",
+              "Controllare aree, capienze e posizioni"
+          ],
+          "ro": [
+              "Găsește ID-urile resurselor pentru o rezervare",
+              "Verifică zonele, capacitățile și pozițiile"
+          ]
+      },
+      "category": "productivity",
+      "faq": {
+          "en": [
+              {
+                  "question": "What does the booking layout include?",
+                  "answer": "Areas and resources with labels, kinds, shapes, rotation, floor levels, capacities, join groups, assigned users, active state and normalized map coordinates."
+              }
+          ],
+          "de": [
+              {
+                  "question": "Was enthält die Buchungskonfiguration?",
+                  "answer": "Bereiche und Ressourcen mit Bezeichnungen, Arten, Formen, Drehung, Etagen, Kapazitäten, Kombinationsgruppen, zugewiesenen Nutzern, Aktivstatus und normalisierten Kartenkoordinaten."
+              }
+          ],
+          "es": [
+              {
+                  "question": "¿Qué incluye la configuración de reservas?",
+                  "answer": "Zonas y recursos con nombres, tipos, formas, rotación, plantas, capacidades, grupos, usuarios asignados, estado activo y coordenadas normalizadas."
+              }
+          ],
+          "fr": [
+              {
+                  "question": "Que contient la configuration des réservations ?",
+                  "answer": "Zones et ressources avec libellés, types, formes, rotation, étages, capacités, groupes, utilisateurs assignés, état actif et coordonnées normalisées."
+              }
+          ],
+          "it": [
+              {
+                  "question": "Cosa include la configurazione prenotazioni?",
+                  "answer": "Aree e risorse con nomi, tipi, forme, rotazione, piani, capienze, gruppi, utenti assegnati, stato attivo e coordinate normalizzate."
+              }
+          ],
+          "ro": [
+              {
+                  "question": "Ce include configurația rezervărilor?",
+                  "answer": "Zone și resurse cu etichete, tipuri, forme, rotație, etaje, capacități, grupuri, utilizatori alocați, stare activă și coordonate normalizate."
+              }
+          ]
+      }
+  },
+  'resource-layout-upsert': {
+      "keywords": {
+          "en": [
+              "update booking layout",
+              "add booking resources",
+              "edit resource map",
+              "combine resources"
+          ],
+          "de": [
+              "Buchungsressourcen aktualisieren",
+              "Ressourcen hinzufügen",
+              "Ressourcenkarte bearbeiten",
+              "Ressourcen kombinieren"
+          ],
+          "es": [
+              "actualizar configuración",
+              "añadir recursos",
+              "editar mapa de recursos",
+              "combinar recursos"
+          ],
+          "fr": [
+              "mettre à jour configuration",
+              "ajouter ressources",
+              "modifier carte des ressources",
+              "combiner ressources"
+          ],
+          "it": [
+              "aggiorna configurazione",
+              "aggiungi risorse",
+              "modifica mappa risorse",
+              "combina risorse"
+          ],
+          "ro": [
+              "actualizează configurația",
+              "adaugă resurse",
+              "editează harta resurselor",
+              "combină resurse"
+          ]
+      },
+      "useCases": {
+          "en": [
+              "Add or rename booking resources and areas",
+              "Configure combinable resources and spatial positions",
+              "Deactivate a resource under maintenance"
+          ],
+          "de": [
+              "Buchungsressourcen und Bereiche hinzufügen oder umbenennen",
+              "Kombinierbare Ressourcen und Positionen konfigurieren",
+              "Eine Ressource bei Wartung deaktivieren"
+          ],
+          "es": [
+              "Añadir o renombrar recursos y zonas",
+              "Configurar recursos combinables y posiciones",
+              "Desactivar un recurso en mantenimiento"
+          ],
+          "fr": [
+              "Ajouter ou renommer ressources et zones",
+              "Configurer ressources combinables et positions",
+              "Désactiver une ressource en maintenance"
+          ],
+          "it": [
+              "Aggiungere o rinominare risorse e aree",
+              "Configurare risorse combinabili e posizioni",
+              "Disattivare una risorsa in manutenzione"
+          ],
+          "ro": [
+              "Adaugă sau redenumește resurse și zone",
+              "Configurează resurse combinabile și poziții",
+              "Dezactivează o resursă în mentenanță"
+          ]
+      },
+      "category": "productivity",
+      "faq": {
+          "en": [
+              {
+                  "question": "What happens to removed resources?",
+                  "answer": "Resources without booking history are deleted; resources with history are deactivated."
+              }
+          ],
+          "de": [
+              {
+                  "question": "Was passiert mit entfernten Ressourcen?",
+                  "answer": "Ressourcen ohne Buchungshistorie werden gelöscht, Ressourcen mit Historie deaktiviert."
+              }
+          ],
+          "es": [
+              {
+                  "question": "¿Qué pasa con los recursos eliminados?",
+                  "answer": "Los recursos sin historial se eliminan; los que tienen historial se desactivan."
+              }
+          ],
+          "fr": [
+              {
+                  "question": "Que deviennent les ressources supprimées ?",
+                  "answer": "Les ressources sans historique sont supprimées ; celles avec historique sont désactivées."
+              }
+          ],
+          "it": [
+              {
+                  "question": "Cosa succede alle risorse rimosse?",
+                  "answer": "Le risorse senza storico vengono eliminate; quelle con storico vengono disattivate."
+              }
+          ],
+          "ro": [
+              {
+                  "question": "Ce se întâmplă cu resursele eliminate?",
+                  "answer": "Resursele fără istoric sunt șterse; cele cu istoric sunt dezactivate."
+              }
+          ]
+      }
+  },
+  'booking-details': {
+      "keywords": {
+          "en": [
+              "edit booking",
+              "change group size",
+              "guest details",
+              "update booking"
+          ],
+          "de": [
+              "Buchung bearbeiten",
+              "Gruppengröße ändern",
+              "Gastdaten",
+              "Buchung aktualisieren"
+          ],
+          "es": [
+              "editar reserva",
+              "cambiar tamaño de grupo",
+              "datos del huésped",
+              "actualizar reserva"
+          ],
+          "fr": [
+              "modifier réservation",
+              "changer taille du groupe",
+              "données client",
+              "mettre à jour réservation"
+          ],
+          "it": [
+              "modifica prenotazione",
+              "cambia dimensione gruppo",
+              "dati ospite",
+              "aggiorna prenotazione"
+          ],
+          "ro": [
+              "editează rezervarea",
+              "schimbă dimensiunea grupului",
+              "datele oaspetelui",
+              "actualizează rezervarea"
+          ]
+      },
+      "useCases": {
+          "en": [
+              "Correct a guest name, phone or email",
+              "Change group size or special requests and reallocate resources"
+          ],
+          "de": [
+              "Name, Telefon oder E-Mail eines Gastes korrigieren",
+              "Gruppengröße oder Sonderwünsche ändern und Ressourcen neu vergeben"
+          ],
+          "es": [
+              "Corregir nombre, teléfono o correo de un huésped",
+              "Cambiar tamaño de grupo o peticiones y reasignar recursos"
+          ],
+          "fr": [
+              "Corriger nom, téléphone ou e-mail d’un client",
+              "Changer taille du groupe ou demandes et réattribuer les ressources"
+          ],
+          "it": [
+              "Correggere nome, telefono o email di un ospite",
+              "Cambiare dimensione gruppo o richieste e riassegnare le risorse"
+          ],
+          "ro": [
+              "Corectează numele, telefonul sau e-mailul",
+              "Schimbă dimensiunea grupului sau cererile și realocă resursele"
+          ]
+      },
+      "category": "productivity",
+      "faq": {
+          "en": [
+              {
+                  "question": "Are resources reassigned?",
+                  "answer": "Yes, the best fitting free resources are allocated automatically for the updated group size when resources are in use."
+              }
+          ],
+          "de": [
+              {
+                  "question": "Werden Ressourcen neu vergeben?",
+                  "answer": "Ja, die passendsten freien Ressourcen werden für die neue Gruppengröße automatisch vergeben, wenn Ressourcen genutzt werden."
+              }
+          ],
+          "es": [
+              {
+                  "question": "¿Se reasignan los recursos?",
+                  "answer": "Sí, se asignan automáticamente los recursos libres más adecuados para el nuevo tamaño de grupo."
+              }
+          ],
+          "fr": [
+              {
+                  "question": "Les ressources sont-elles réattribuées ?",
+                  "answer": "Oui, les ressources libres les plus adaptées sont attribuées automatiquement pour la nouvelle taille."
+              }
+          ],
+          "it": [
+              {
+                  "question": "Le risorse vengono riassegnate?",
+                  "answer": "Sì, vengono assegnate automaticamente le risorse libere più adatte alla nuova dimensione."
+              }
+          ],
+          "ro": [
+              {
+                  "question": "Se realocă resursele?",
+                  "answer": "Da, resursele libere cele mai potrivite sunt alocate automat pentru noua dimensiune."
+              }
+          ]
+      }
+  },
+  'resource-blocks-list': {
+      "keywords": {
+          "en": [
+              "resource blocks",
+              "area unavailable",
+              "maintenance",
+              "closure"
+          ],
+          "de": [
+              "Ressourcensperren",
+              "Bereich nicht verfügbar",
+              "Wartung",
+              "Schließung"
+          ],
+          "es": [
+              "bloqueos de recursos",
+              "zona no disponible",
+              "mantenimiento",
+              "cierre"
+          ],
+          "fr": [
+              "blocages de ressources",
+              "zone indisponible",
+              "maintenance",
+              "fermeture"
+          ],
+          "it": [
+              "blocchi risorse",
+              "area non disponibile",
+              "manutenzione",
+              "chiusura"
+          ],
+          "ro": [
+              "blocări resurse",
+              "zonă indisponibilă",
+              "mentenanță",
+              "închidere"
+          ]
+      },
+      "useCases": {
+          "en": [
+              "Check which resources or areas are blocked",
+              "Find the ID of a block to remove it"
+          ],
+          "de": [
+              "Prüfen, welche Ressourcen oder Bereiche gesperrt sind",
+              "Die ID einer Sperre zum Entfernen finden"
+          ],
+          "es": [
+              "Ver qué recursos o zonas están bloqueados",
+              "Encontrar el ID de un bloqueo para eliminarlo"
+          ],
+          "fr": [
+              "Vérifier quelles ressources ou zones sont bloquées",
+              "Trouver l’ID d’un blocage à supprimer"
+          ],
+          "it": [
+              "Controllare quali risorse o aree sono bloccate",
+              "Trovare l’ID di un blocco da rimuovere"
+          ],
+          "ro": [
+              "Verifică ce resurse sau zone sunt blocate",
+              "Găsește ID-ul unei blocări pentru a o elimina"
+          ]
+      },
+      "category": "productivity",
+      "faq": {
+          "en": [
+              {
+                  "question": "What can be blocked?",
+                  "answer": "A single resource or a whole booking area can be blocked for any date and time range."
+              }
+          ],
+          "de": [
+              {
+                  "question": "Was kann gesperrt werden?",
+                  "answer": "Eine einzelne Ressource oder ein ganzer Bereich kann für einen beliebigen Zeitraum gesperrt werden."
+              }
+          ],
+          "es": [
+              {
+                  "question": "¿Qué se puede bloquear?",
+                  "answer": "Un recurso o una zona completa puede bloquearse para cualquier rango de fechas y horas."
+              }
+          ],
+          "fr": [
+              {
+                  "question": "Que peut-on bloquer ?",
+                  "answer": "Une ressource ou une zone complète peut être bloquée pour toute plage de dates et d’heures."
+              }
+          ],
+          "it": [
+              {
+                  "question": "Cosa si può bloccare?",
+                  "answer": "Una singola risorsa o un’intera area può essere bloccata per qualsiasi intervallo."
+              }
+          ],
+          "ro": [
+              {
+                  "question": "Ce se poate bloca?",
+                  "answer": "O resursă sau o zonă întreagă poate fi blocată pentru orice interval de date și ore."
+              }
+          ]
+      }
+  },
+  'resource-block-create': {
+      "keywords": {
+          "en": [
+              "block resource",
+              "block area",
+              "private event",
+              "resource maintenance"
+          ],
+          "de": [
+              "Ressource sperren",
+              "Bereich sperren",
+              "Privatfeier",
+              "Ressourcenwartung"
+          ],
+          "es": [
+              "bloquear recurso",
+              "bloquear zona",
+              "evento privado",
+              "mantenimiento"
+          ],
+          "fr": [
+              "bloquer ressource",
+              "bloquer zone",
+              "événement privé",
+              "maintenance"
+          ],
+          "it": [
+              "blocca risorsa",
+              "blocca area",
+              "evento privato",
+              "manutenzione"
+          ],
+          "ro": [
+              "blochează resursă",
+              "blochează zona",
+              "eveniment privat",
+              "mentenanță"
+          ]
+      },
+      "useCases": {
+          "en": [
+              "Block a resource for maintenance",
+              "Reserve an area for a private event so it cannot be booked"
+          ],
+          "de": [
+              "Eine Ressource wegen Wartung sperren",
+              "Einen Bereich für eine Privatfeier sperren"
+          ],
+          "es": [
+              "Bloquear un recurso por mantenimiento",
+              "Reservar una zona para un evento privado"
+          ],
+          "fr": [
+              "Bloquer une ressource pour maintenance",
+              "Réserver une zone pour un événement privé"
+          ],
+          "it": [
+              "Bloccare una risorsa per manutenzione",
+              "Bloccare un’area per un evento privato"
+          ],
+          "ro": [
+              "Blochează o resursă pentru mentenanță",
+              "Blochează o zonă pentru un eveniment privat"
+          ]
+      },
+      "category": "productivity",
+      "faq": {
+          "en": [
+              {
+                  "question": "What happens if a booking overlaps?",
+                  "answer": "The block is rejected while an active booking overlaps the requested time range."
+              }
+          ],
+          "de": [
+              {
+                  "question": "Was passiert bei überschneidenden Buchungen?",
+                  "answer": "Die Sperre wird abgelehnt, solange eine aktive Buchung den Zeitraum überschneidet."
+              }
+          ],
+          "es": [
+              {
+                  "question": "¿Qué pasa si una reserva se superpone?",
+                  "answer": "El bloqueo se rechaza mientras una reserva activa se superponga al intervalo."
+              }
+          ],
+          "fr": [
+              {
+                  "question": "Que se passe-t-il en cas de chevauchement ?",
+                  "answer": "Le blocage est refusé tant qu’une réservation active chevauche la période."
+              }
+          ],
+          "it": [
+              {
+                  "question": "Cosa succede se una prenotazione si sovrappone?",
+                  "answer": "Il blocco viene rifiutato finché una prenotazione attiva si sovrappone."
+              }
+          ],
+          "ro": [
+              {
+                  "question": "Ce se întâmplă dacă o rezervare se suprapune?",
+                  "answer": "Blocarea este respinsă cât timp o rezervare activă se suprapune."
+              }
+          ]
+      }
+  },
+  'resource-block-delete': {
+      "keywords": {
+          "en": [
+              "unblock resource",
+              "remove resource block",
+              "resource available again"
+          ],
+          "de": [
+              "Ressource entsperren",
+              "Ressourcensperre entfernen",
+              "Ressource wieder verfügbar"
+          ],
+          "es": [
+              "desbloquear recurso",
+              "eliminar bloqueo",
+              "recurso disponible"
+          ],
+          "fr": [
+              "débloquer ressource",
+              "supprimer blocage",
+              "ressource disponible"
+          ],
+          "it": [
+              "sblocca risorsa",
+              "rimuovi blocco",
+              "risorsa disponibile"
+          ],
+          "ro": [
+              "deblochează resursă",
+              "elimină blocarea",
+              "resursă disponibilă"
+          ]
+      },
+      "useCases": {
+          "en": [
+              "Make a blocked resource or area bookable again",
+              "Remove a maintenance block early"
+          ],
+          "de": [
+              "Eine gesperrte Ressource oder einen Bereich wieder buchbar machen",
+              "Eine Wartungssperre früher entfernen"
+          ],
+          "es": [
+              "Volver a hacer reservable un recurso o zona",
+              "Eliminar antes un bloqueo de mantenimiento"
+          ],
+          "fr": [
+              "Rendre à nouveau réservable une ressource ou zone",
+              "Supprimer un blocage de maintenance plus tôt"
+          ],
+          "it": [
+              "Rendere di nuovo prenotabile una risorsa o area",
+              "Rimuovere prima un blocco di manutenzione"
+          ],
+          "ro": [
+              "Fă din nou rezervabilă o resursă sau zonă",
+              "Elimină mai devreme o blocare de mentenanță"
+          ]
+      },
+      "category": "productivity",
+      "faq": {
+          "en": [
+              {
+                  "question": "What happens after removing a block?",
+                  "answer": "Availability checks immediately include the resource or area again."
+              }
+          ],
+          "de": [
+              {
+                  "question": "Was passiert nach dem Entfernen einer Sperre?",
+                  "answer": "Verfügbarkeitsprüfungen berücksichtigen Ressource oder Bereich sofort wieder."
+              }
+          ],
+          "es": [
+              {
+                  "question": "¿Qué pasa al eliminar un bloqueo?",
+                  "answer": "La disponibilidad incluye de nuevo el recurso o la zona de inmediato."
+              }
+          ],
+          "fr": [
+              {
+                  "question": "Que se passe-t-il après suppression ?",
+                  "answer": "La disponibilité inclut immédiatement la ressource ou la zone."
+              }
+          ],
+          "it": [
+              {
+                  "question": "Cosa succede dopo aver rimosso un blocco?",
+                  "answer": "La disponibilità include subito di nuovo risorsa o area."
+              }
+          ],
+          "ro": [
+              {
+                  "question": "Ce se întâmplă după eliminarea blocării?",
+                  "answer": "Disponibilitatea include imediat resursa sau zona."
+              }
+          ]
+      }
+  },
+  'booking-report': {
+      "keywords": {
+          "en": [
+              "booking report",
+              "guests report",
+              "no-show rate",
+              "occupancy report",
+              "booking stats"
+          ],
+          "de": [
+              "Buchungsbericht",
+              "Gästeauswertung",
+              "No-Show-Quote",
+              "Auslastung",
+              "Buchungsstatistik"
+          ],
+          "es": [
+              "informe de reservas",
+              "informe de huéspedes",
+              "tasa de ausencia",
+              "ocupación",
+              "estadísticas"
+          ],
+          "fr": [
+              "rapport de réservation",
+              "rapport clients",
+              "taux d’absence",
+              "occupation",
+              "statistiques"
+          ],
+          "it": [
+              "report prenotazioni",
+              "report ospiti",
+              "tasso assenze",
+              "occupazione",
+              "statistiche"
+          ],
+          "ro": [
+              "raport rezervări",
+              "raport oaspeți",
+              "rată neprezentare",
+              "ocupare",
+              "statistici"
+          ]
+      },
+      "useCases": {
+          "en": [
+              "Review bookings, guests, no-shows and cancellations for a date range",
+              "See which booking periods and sources bring the most guests"
+          ],
+          "de": [
+              "Buchungen, Gäste, No-Shows und Stornierungen für einen Zeitraum prüfen",
+              "Sehen, welche Zeiträume und Quellen die meisten Gäste bringen"
+          ],
+          "es": [
+              "Revisar reservas, huéspedes, ausencias y cancelaciones por fecha",
+              "Ver qué periodos y fuentes traen más huéspedes"
+          ],
+          "fr": [
+              "Consulter réservations, clients, absences et annulations sur une période",
+              "Voir quelles périodes et sources amènent le plus de clients"
+          ],
+          "it": [
+              "Controllare prenotazioni, ospiti, assenze e cancellazioni",
+              "Vedere quali periodi e fonti portano più ospiti"
+          ],
+          "ro": [
+              "Verifică rezervări, oaspeți, neprezentări și anulări",
+              "Vezi ce perioade și surse aduc cei mai mulți oaspeți"
+          ]
+      },
+      "category": "productivity",
+      "faq": {
+          "en": [
+              {
+                  "question": "How is occupancy calculated?",
+                  "answer": "Allocated resource minutes are compared with active resources times open booking minutes for the selected range."
+              }
+          ],
+          "de": [
+              {
+                  "question": "Wie wird die Auslastung berechnet?",
+                  "answer": "Belegte Ressourcenminuten werden mit aktiven Ressourcen mal geöffneten Buchungsminuten im gewählten Zeitraum verglichen."
+              }
+          ],
+          "es": [
+              {
+                  "question": "¿Cómo se calcula la ocupación?",
+                  "answer": "Los minutos de recursos asignados se comparan con recursos activos por minutos abiertos del periodo."
+              }
+          ],
+          "fr": [
+              {
+                  "question": "Comment l’occupation est-elle calculée ?",
+                  "answer": "Les minutes de ressources attribuées sont comparées aux ressources actives fois les minutes ouvertes de la période."
+              }
+          ],
+          "it": [
+              {
+                  "question": "Come si calcola l’occupazione?",
+                  "answer": "I minuti di risorse assegnati sono confrontati con risorse attive per minuti aperti del periodo."
+              }
+          ],
+          "ro": [
+              {
+                  "question": "Cum se calculează ocuparea?",
+                  "answer": "Minutele de resurse alocate sunt comparate cu resursele active ori minutele deschise ale perioadei."
+              }
+          ]
+      }
+  },
 }

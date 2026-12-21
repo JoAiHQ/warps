@@ -10,14 +10,14 @@
     "it": "Update policy"
   },
   "description": {
-    "en": "Save the appointment booking policy for your agent. Configure timezone, availability, synchronized business opening hours, slot intervals, buffer times, and booking rules.",
-    "de": "Speichere die Terminrichtlinie für deinen Agenten. Konfiguriere Zeitzone, Verfügbarkeit, synchronisierte Geschäftsöffnungszeiten, Slot-Intervalle, Pufferzeiten und Buchungsregeln.",
-    "fr": "Enregistrez la politique de reservation de rendez-vous de votre agent. Configurez le fuseau horaire, les horaires d ouverture, les intervalles de creneaux, les temps tampon, le delai minimum et les services disponibles.",
-    "es": "Guarda la politica de reservas de tu agente. Configura la zona horaria, el horario laboral, los intervalos, los margenes, el aviso minimo y los servicios disponibles.",
-    "ro": "Salveaza politica de programari a agentului tau. Configureaza fusul orar, programul, intervalele sloturilor, timpii tampon, timpul minim de preaviz si serviciile disponibile.",
-    "it": "Save the appointment booking policy for your agent. Configure timezone, office hours, slot intervals, buffer times, minimum notice periods, and available services."
+    "en": "Save the appointment booking policy for your agent or place. Configure timezone, availability, synchronized opening hours, slot intervals, buffer times, booking resources, booking periods, occupancy, group limits, deposits, special hours, waitlist automation and booking rules.",
+    "de": "Speichere die Terminrichtlinie für deinen Agenten oder Ort. Konfiguriere Zeitzone, Verfügbarkeit, synchronisierte Öffnungszeiten, Slot-Intervalle, Pufferzeiten, Buchungsressourcen, Buchungszeiträume, Belegungsdauer, Gruppenlimits, Anzahlungen, Sonderzeiten, Wartelistenautomatik und Buchungsregeln.",
+    "es": "Guarda la política de reservas de tu agente o ubicación. Configura zona horaria, disponibilidad, horario sincronizado, intervalos, márgenes, recursos de reserva, periodos, ocupación, límites de grupo, depósitos, horarios especiales, lista de espera y reglas.",
+    "fr": "Enregistrez la politique de réservation de votre agent ou lieu. Configurez le fuseau horaire, les disponibilités, les horaires synchronisés, les intervalles, les marges, les ressources de réservation, les périodes, l’occupation, les limites de groupe, les acomptes, les horaires spéciaux, la liste d’attente et les règles.",
+    "it": "Salva la politica di prenotazione per agente o sede. Configura fuso orario, disponibilità, orari sincronizzati, intervalli, buffer, risorse di prenotazione, periodi, occupazione, limiti di gruppo, acconti, orari speciali, lista d’attesa e regole.",
+    "ro": "Salvează politica de rezervare pentru agent sau locație. Configurează fusul orar, disponibilitatea, programul sincronizat, intervalele, bufferele, resursele de rezervare, perioadele, ocuparea, limitele de grup, avansurile, orele speciale, lista de așteptare și regulile de rezervare."
   },
-  "bot": "Use this when the user wants to save appointment configuration changes such as active (booking on/off), timezone, availability, opening-hours synchronization, slot interval, buffer, notice period, or service settings. Pass active false to keep hours/sync without online booking. To keep hours synchronized with a selected native place, pass sync with enabled true after the place is selected; the source comes from the team place, not this input.",
+  "bot": "Use this to save appointment or booking resource configuration changes such as active (booking on/off), place, timezone, availability, slot interval, buffer, notice period, resource mode, booking periods, occupancy, group limits, pacing, deposits, special hours and waitlist automation. Pass active false to keep hours/sync without online booking. Pass syncHoursFromPlace true to keep weekly and special hours synchronized with the selected place opening hours. Configure requireApproval for manual confirmation, serviceSelectionEnabled for service choice, paymentEnabled for payment at booking, bookingCapacity with bookingCapacityUnit (booking or person), resourceMode, bookingPeriods (JSON array), occupancyMinutes, occupancyMinutesByGroupSize, turnoverBufferMinutes, maxGroupSize, pacingIntervalMinutes, pacingMaxGuests, waitlistAutoOffer, waitlistOfferExpiryMinutes and deposit settings. Pass place to scope settings to a location.",
   "vars": {
     "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG|Team identifier"
   },
@@ -53,6 +53,36 @@
             "en": "Team slug to configure. Defaults to the current team.",
             "de": "Team-Slug, das konfiguriert wird. Standardmäßig das aktuelle Team."
           }
+        },
+        {
+          "name": "Place",
+          "as": "place",
+          "description": {
+            "en": "Optional place slug or ID. Defaults to the primary bookable place.",
+            "de": "Optionaler Ort-Slug oder ID. Standardmäßig der primäre buchbare Ort.",
+            "es": "Slug o ID opcional de la ubicación. Por defecto la ubicación reservable principal.",
+            "fr": "Slug ou ID facultatif du lieu. Par défaut le lieu réservable principal.",
+            "it": "Slug o ID facoltativo della sede. Predefinito la sede prenotabile principale.",
+            "ro": "Slug sau ID opțional al locației. Implicit locația rezervabilă principală."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Booking agent",
+          "as": "agentUuid",
+          "description": {
+            "en": "UUID of the agent that owns booking automations for this place",
+            "de": "UUID des Agenten, der Buchungsautomatisierungen für diesen Ort besitzt",
+            "es": "UUID del agente responsable de las automatizaciones de reservas de este lugar",
+            "fr": "UUID de l’agent responsable des automatisations de réservation pour ce lieu",
+            "it": "UUID dell’agente responsabile delle automazioni di prenotazione per questa sede",
+            "ro": "UUID-ul agentului responsabil de automatizările de rezervare pentru această locație"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
         },
         {
           "name": "Active",
@@ -143,6 +173,55 @@
           "required": false
         },
         {
+          "name": "Require approval",
+          "as": "requireApproval",
+          "description": {
+            "en": "Keep new bookings as requests until a team member approves them (premium).",
+            "de": "Neue Buchungen als Anfragen behalten, bis ein Teammitglied sie bestätigt (Premium).",
+            "es": "Mantener nuevas reservas como solicitudes hasta que un miembro del equipo las apruebe (premium).",
+            "fr": "Conserver les nouvelles réservations comme demandes jusqu’à validation par un membre de l’équipe (premium).",
+            "it": "Mantieni le nuove prenotazioni come richieste finché un membro del team non le approva (premium).",
+            "ro": "Păstrează rezervările noi ca cereri până când un membru al echipei le aprobă (premium)."
+          },
+          "type": "boolean",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Booking capacity",
+          "as": "bookingCapacity",
+          "description": {
+            "en": "Maximum parallel bookings or guests per slot, depending on capacity unit.",
+            "de": "Maximale parallele Buchungen oder Gäste pro Zeitfenster, je nach Kapazitätseinheit.",
+            "es": "Máximo de reservas o personas en paralelo por franja, según la unidad de capacidad.",
+            "fr": "Nombre maximal de réservations ou de personnes en parallèle par créneau, selon l’unité de capacité.",
+            "it": "Numero massimo di prenotazioni o persone in parallelo per fascia, in base all’unità di capacità.",
+            "ro": "Număr maxim de rezervări sau persoane în paralel pe interval, în funcție de unitatea de capacitate."
+          },
+          "type": "number",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Booking capacity unit",
+          "as": "bookingCapacityUnit",
+          "description": {
+            "en": "Whether booking capacity counts bookings/tables (booking) or people/seats (person).",
+            "de": "Ob die Kapazität Buchungen/Tische (booking) oder Personen/Sitzplätze (person) zählt.",
+            "es": "Si la capacidad cuenta reservas/mesas (booking) o personas/asientos (person).",
+            "fr": "Indique si la capacité compte les réservations/tables (booking) ou les personnes/places (person).",
+            "it": "Se la capacità conta prenotazioni/tavoli (booking) o persone/posti (person).",
+            "ro": "Dacă capacitatea numără rezervări/mese (booking) sau persoane/locuri (person)."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "options": [
+            "booking",
+            "person"
+          ]
+        },
+        {
           "name": "Booking notification email",
           "as": "notificationEmail",
           "type": "string",
@@ -198,37 +277,294 @@
           }
         },
         {
-          "name": "Availability sync",
-          "as": "sync",
+          "name": "Sync opening hours from place",
+          "as": "syncHoursFromPlace",
+          "description": {
+            "en": "Keep weekly booking periods and special hours synchronized with the selected place opening hours.",
+            "de": "Wöchentliche Buchungszeiträume und Sonderzeiten mit den Öffnungszeiten des gewählten Ortes synchron halten.",
+            "es": "Mantener los periodos y horarios especiales sincronizados con las horas de apertura del lugar seleccionado.",
+            "fr": "Synchroniser les périodes et horaires spéciaux avec les horaires du lieu sélectionné.",
+            "it": "Mantieni periodi e orari speciali sincronizzati con gli orari della sede selezionata.",
+            "ro": "Menține perioadele și orele speciale sincronizate cu programul locației selectate."
+          },
+          "type": "boolean",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Resource mode",
+          "as": "resourceMode",
+          "description": {
+            "en": "Enable real booking resource allocation mode",
+            "de": "Echte Buchungsressourcen-Zuweisung aktivieren",
+            "es": "Activar asignación real de recursos de reserva",
+            "fr": "Activer l’attribution réelle des ressources de réservation",
+            "it": "Attiva l’assegnazione reale delle risorse di prenotazione",
+            "ro": "Activează alocarea reală a resurselor de rezervare"
+          },
+          "type": "boolean",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Booking periods",
+          "as": "bookingPeriods",
+          "description": {
+            "en": "JSON array of booking periods: [{key,name,days,start,end,lastBooking,slotIntervalMinutes,occupancyMinutes,maxGroupSize}]",
+            "de": "JSON-Array von Buchungszeiträumen: [{key,name,days,start,end,lastBooking,slotIntervalMinutes,occupancyMinutes,maxGroupSize}]",
+            "es": "Array JSON de periodos: [{key,name,days,start,end,lastBooking,slotIntervalMinutes,occupancyMinutes,maxGroupSize}]",
+            "fr": "Tableau JSON des périodes : [{key,name,days,start,end,lastBooking,slotIntervalMinutes,occupancyMinutes,maxGroupSize}]",
+            "it": "Array JSON di periodi: [{key,name,days,start,end,lastBooking,slotIntervalMinutes,occupancyMinutes,maxGroupSize}]",
+            "ro": "Array JSON de perioade: [{key,name,days,start,end,lastBooking,slotIntervalMinutes,occupancyMinutes,maxGroupSize}]"
+          },
           "type": "json",
           "source": "field",
           "required": false
         },
         {
-          "name": "Booking agent",
-          "as": "agentUuid",
-          "type": "string",
-          "source": "field",
-          "required": false,
+          "name": "Occupancy minutes",
+          "as": "occupancyMinutes",
           "description": {
-            "en": "UUID of the agent that owns shop/appointment bookings for this team. Required for pickup slot loading.",
-            "de": "UUID des Agenten, der Shop-/Terminbuchungen für dieses Team übernimmt. Erforderlich für Abholzeiten."
-          }
+            "en": "Default resource occupancy duration in minutes",
+            "de": "Standard-Belegungsdauer in Minuten",
+            "es": "Duración de ocupación por defecto en minutos",
+            "fr": "Durée d’occupation par défaut en minutes",
+            "it": "Durata di occupazione predefinita in minuti",
+            "ro": "Durata implicită de ocupare în minute"
+          },
+          "type": "number",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Occupancy by group size",
+          "as": "occupancyMinutesByGroupSize",
+          "description": {
+            "en": "JSON array of [{minGroupSize, occupancyMinutes}] overrides for larger groups",
+            "de": "JSON-Array [{minGroupSize, occupancyMinutes}] für größere Gruppen",
+            "es": "Array JSON de [{minGroupSize, occupancyMinutes}]",
+            "fr": "Tableau JSON de [{minGroupSize, occupancyMinutes}]",
+            "it": "Array JSON di [{minGroupSize, occupancyMinutes}]",
+            "ro": "Array JSON de [{minGroupSize, occupancyMinutes}]"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Turnover buffer minutes",
+          "as": "turnoverBufferMinutes",
+          "description": {
+            "en": "Buffer after each resource occupancy in minutes",
+            "de": "Puffer nach jeder Belegung in Minuten",
+            "es": "Margen tras cada ocupación en minutos",
+            "fr": "Marge après chaque occupation en minutes",
+            "it": "Buffer dopo ogni occupazione in minuti",
+            "ro": "Buffer după fiecare ocupare în minute"
+          },
+          "type": "number",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Max group size",
+          "as": "maxGroupSize",
+          "description": {
+            "en": "Maximum online group size",
+            "de": "Maximale Online-Gruppengröße",
+            "es": "Tamaño máximo de grupo",
+            "fr": "Taille de groupe maximale",
+            "it": "Dimensione massima del gruppo",
+            "ro": "Dimensiunea maximă a grupului"
+          },
+          "type": "number",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Pacing interval minutes",
+          "as": "pacingIntervalMinutes",
+          "description": {
+            "en": "Guest pacing interval in minutes",
+            "de": "Taktintervall in Minuten",
+            "es": "Intervalo de aforo en minutos",
+            "fr": "Intervalle de rythme en minutes",
+            "it": "Intervallo di coperti in minuti",
+            "ro": "Interval de acoperire în minute"
+          },
+          "type": "number",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Pacing max guests",
+          "as": "pacingMaxGuests",
+          "description": {
+            "en": "Maximum guests per pacing interval; 0 disables pacing",
+            "de": "Maximale Gäste pro Intervall; 0 deaktiviert die Begrenzung",
+            "es": "Máximo de huéspedes por intervalo; 0 lo desactiva",
+            "fr": "Clients max. par intervalle ; 0 désactive",
+            "it": "Ospiti massimi per intervallo; 0 disattiva",
+            "ro": "Oaspeți maximi pe interval; 0 dezactivează"
+          },
+          "type": "number",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Special hours",
+          "as": "specialHours",
+          "description": {
+            "en": "JSON array of date-specific special hours: [{date, label, closed, source, periods:[{key,name,start,end,lastBooking,slotIntervalMinutes,occupancyMinutes,maxGroupSize}]}]",
+            "de": "JSON-Array datumsbezogener Sonderöffnungszeiten: [{date, label, closed, source, periods:[{key,name,start,end,lastBooking,slotIntervalMinutes,occupancyMinutes,maxGroupSize}]}]",
+            "es": "Array JSON de horarios especiales por fecha",
+            "fr": "Tableau JSON des horaires spéciaux par date",
+            "it": "Array JSON di orari speciali per data",
+            "ro": "Array JSON de program special pe date"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Waitlist auto offer",
+          "as": "waitlistAutoOffer",
+          "description": {
+            "en": "Automatically offer freed resources to matching waitlist guests",
+            "de": "Frei gewordene Ressourcen automatisch passenden Wartelistengästen anbieten",
+            "es": "Ofrecer automáticamente recursos liberados a clientes en espera",
+            "fr": "Proposer automatiquement les ressources libérées aux clients en attente",
+            "it": "Offri automaticamente le risorse liberate ai clienti in attesa",
+            "ro": "Oferă automat resursele eliberate clienților din lista de așteptare"
+          },
+          "type": "boolean",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Waitlist offer expiry minutes",
+          "as": "waitlistOfferExpiryMinutes",
+          "description": {
+            "en": "Minutes before a waitlist offer expires",
+            "de": "Minuten bis ein Wartelisten-Angebot verfällt",
+            "es": "Minutos antes de que caduque una oferta de espera",
+            "fr": "Minutes avant l’expiration d’une offre de liste d’attente",
+            "it": "Minuti prima della scadenza di un’offerta della lista d’attesa",
+            "ro": "Minute până la expirarea unei oferte din lista de așteptare"
+          },
+          "type": "number",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Require deposit",
+          "as": "depositEnabled",
+          "description": {
+            "en": "Require a prepaid deposit for bookings",
+            "de": "Vorauszahlung für Buchungen verlangen",
+            "es": "Exigir un depósito prepagado para reservas",
+            "fr": "Exiger un acompte prépayé pour les réservations",
+            "it": "Richiedi un acconto prepagato per le prenotazioni",
+            "ro": "Solicită un avans plătit în avans pentru rezervări"
+          },
+          "type": "boolean",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Deposit minimum group size",
+          "as": "depositMinGroupSize",
+          "description": {
+            "en": "Minimum group size that requires a deposit",
+            "de": "Mindestgruppengröße für eine Anzahlung",
+            "es": "Tamaño mínimo de grupo para depósito",
+            "fr": "Taille minimale du groupe pour un acompte",
+            "it": "Dimensione minima gruppo per acconto",
+            "ro": "Dimensiunea minimă a grupului pentru avans"
+          },
+          "type": "number",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Deposit amount",
+          "as": "depositAmount",
+          "description": {
+            "en": "Deposit amount in minor currency units",
+            "de": "Anzahlungsbetrag in kleinen Währungseinheiten",
+            "es": "Importe del depósito en unidades menores",
+            "fr": "Montant de l’acompte en unités mineures",
+            "it": "Importo acconto in unità minori",
+            "ro": "Sumă avans în unități minore"
+          },
+          "type": "number",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Deposit hold minutes",
+          "as": "depositHoldMinutes",
+          "description": {
+            "en": "Minutes a pending payment booking holds resources",
+            "de": "Minuten, die eine ausstehende Zahlung Ressourcen reserviert",
+            "es": "Minutos que una reserva pendiente de pago retiene recursos",
+            "fr": "Minutes pendant lesquelles une réservation en attente bloque les ressources",
+            "it": "Minuti in cui una prenotazione in attesa blocca le risorse",
+            "ro": "Minute în care o rezervare în așteptare blochează resursele"
+          },
+          "type": "number",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Forfeit deposit on no-show",
+          "as": "depositForfeitOnNoShow",
+          "description": {
+            "en": "Forfeit the deposit on a no-show",
+            "de": "Anzahlung bei Nichterscheinen behalten",
+            "es": "Retener el depósito si no se presenta",
+            "fr": "Retenir l’acompte en cas d’absence",
+            "it": "Trattenere l’acconto in caso di assenza",
+            "ro": "Reține avansul la neprezentare"
+          },
+          "type": "boolean",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Deposit refund window hours",
+          "as": "depositRefundWindowHours",
+          "description": {
+            "en": "Hours before the booking within which the deposit is refundable",
+            "de": "Stunden vor der Buchung, in denen die Anzahlung erstattet wird",
+            "es": "Horas antes de la reserva en las que el depósito es reembolsable",
+            "fr": "Heures avant la réservation pendant lesquelles l’acompte est remboursable",
+            "it": "Ore prima della prenotazione in cui l’acconto è rimborsabile",
+            "ro": "Ore înainte de rezervare în care avansul este rambursabil"
+          },
+          "type": "number",
+          "source": "field",
+          "required": false
         }
       ]
     }
   ],
   "messages": {
     "error": {
-      "en": "Failed to save appointment settings: {{MESSAGE}}"
+      "en": "Failed to save appointment settings: {{MESSAGE}}",
+      "de": "Termineinstellungen konnten nicht gespeichert werden: {{MESSAGE}}",
+      "es": "No se pudo guardar la configuración de citas: {{MESSAGE}}",
+      "fr": "Impossible d’enregistrer les paramètres : {{MESSAGE}}",
+      "it": "Impossibile salvare le impostazioni: {{MESSAGE}}",
+      "ro": "Setările nu au putut fi salvate: {{MESSAGE}}"
     },
     "success": {
       "en": "Appointment settings saved.",
       "de": "Termineinstellungen gespeichert.",
-      "fr": "Parametres de rendez-vous enregistres.",
       "es": "Ajustes de citas guardados.",
-      "ro": "Setarile pentru programari au fost salvate.",
-      "it": "Appointment settings saved."
+      "fr": "Paramètres enregistrés.",
+      "it": "Impostazioni salvate.",
+      "ro": "Setările au fost salvate."
     }
   }
 }

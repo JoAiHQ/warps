@@ -1,0 +1,135 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "Appointments: Convert Waitlist Entry",
+  "title": {
+    "en": "Convert waitlist entry",
+    "de": "Wartelisteneintrag umwandeln",
+    "es": "Convertir entrada de espera",
+    "fr": "Convertir l’entrée de liste d’attente",
+    "it": "Converti voce lista d’attesa",
+    "ro": "Transformă intrarea din lista de așteptare"
+  },
+  "description": {
+    "en": "Convert a waiting waitlist entry into a confirmed booking and allocate resources.",
+    "de": "Einen wartenden Wartelisteneintrag in eine bestätigte Buchung umwandeln und Ressourcen zuweisen.",
+    "es": "Convierte una entrada en espera en una reserva confirmada y asigna recursos.",
+    "fr": "Convertissez une entrée en attente en réservation confirmée et attribuez les ressources.",
+    "it": "Converti una voce in attesa in prenotazione confermata e assegna le risorse.",
+    "ro": "Transformă o intrare în așteptare într-o rezervare confirmată și alocă resurse."
+  },
+  "bot": "Use this to seat a waitlisted guest and create a confirmed booking using the same resource allocation rules as other bookings.",
+  "vars": {
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Book waitlist guest",
+        "de": "Gast buchen",
+        "es": "Reservar cliente",
+        "fr": "Réserver le client",
+        "it": "Prenota ospite",
+        "ro": "Rezervă oaspetele"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/appointments/waitlist/{{entryId}}/convert",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Team slug. Defaults to the current team.",
+            "fr": "Team slug. Defaults to the current team.",
+            "it": "Team slug. Defaults to the current team.",
+            "ro": "Team slug. Defaults to the current team."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "position": "url:team"
+        },
+        {
+          "name": "Waitlist Entry ID",
+          "as": "entryId",
+          "description": {
+            "en": "Waitlist entry ID",
+            "de": "Wartelisten-ID",
+            "es": "ID de la lista de espera",
+            "fr": "ID de la liste d’attente",
+            "it": "ID lista d’attesa",
+            "ro": "ID listă de așteptare"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:entryId"
+        },
+        {
+          "name": "Scheduled At",
+          "as": "scheduledAt",
+          "description": {
+            "en": "Optional booking start in ISO format",
+            "de": "Optionaler Buchungsbeginn im ISO-Format",
+            "es": "Inicio opcional de la reserva en formato ISO",
+            "fr": "Début facultatif de la réservation au format ISO",
+            "it": "Inizio facoltativo della prenotazione in formato ISO",
+            "ro": "Început opțional al rezervării în format ISO"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Timezone",
+          "as": "timezone",
+          "description": {
+            "en": "Timezone identifier",
+            "de": "Zeitzone",
+            "es": "Zona horaria",
+            "fr": "Fuseau horaire",
+            "it": "Fuso orario",
+            "ro": "Fus orar"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "output": {
+    "MEETING_ID": "out.data.id",
+    "GROUP_SIZE": "out.data.quantity",
+    "RESOURCES": "out.data.resources"
+  },
+  "messages": {
+    "error": {
+      "en": "Failed to convert waitlist entry: {{MESSAGE}}",
+      "de": "Wartelisteneintrag konnte nicht umgewandelt werden: {{MESSAGE}}",
+      "es": "No se pudo convertir la entrada de espera: {{MESSAGE}}",
+      "fr": "Impossible de convertir l’entrée de liste d’attente : {{MESSAGE}}",
+      "it": "Impossibile convertire la voce in lista d’attesa: {{MESSAGE}}",
+      "ro": "Intrarea din lista de așteptare nu a putut fi transformată: {{MESSAGE}}"
+    },
+    "success": {
+      "en": "Waitlist entry converted.",
+      "de": "Wartelisteneintrag umgewandelt.",
+      "es": "Entrada de espera convertida.",
+      "fr": "Entrée de liste d’attente convertie.",
+      "it": "Voce lista d’attesa convertita.",
+      "ro": "Intrarea din lista de așteptare a fost transformată."
+    }
+  }
+}

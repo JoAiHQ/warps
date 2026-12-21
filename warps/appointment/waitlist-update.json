@@ -1,0 +1,153 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "Appointments: Update Waitlist Entry",
+  "title": {
+    "en": "Update waitlist entry",
+    "de": "Wartelisteneintrag aktualisieren",
+    "es": "Actualizar entrada de espera",
+    "fr": "Mettre à jour l’entrée de liste d’attente",
+    "it": "Aggiorna voce lista d’attesa",
+    "ro": "Actualizează intrarea din lista de așteptare"
+  },
+  "description": {
+    "en": "Update a waitlist entry status: waiting, offered, cancelled or expired.",
+    "de": "Status eines Wartelisteneintrags aktualisieren: wartend, angeboten, storniert oder abgelaufen.",
+    "es": "Actualiza el estado de una entrada de espera: en espera, ofrecida, cancelada o caducada.",
+    "fr": "Mettez à jour le statut d’une entrée de liste d’attente : en attente, proposée, annulée ou expirée.",
+    "it": "Aggiorna lo stato di una voce in lista d’attesa: in attesa, offerta, annullata o scaduta.",
+    "ro": "Actualizează starea unei intrări din lista de așteptare: în așteptare, oferită, anulată sau expirată."
+  },
+  "bot": "Use this when the host cancels or dismisses a waitlist entry.",
+  "vars": {
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Update waitlist entry",
+        "de": "Eintrag aktualisieren",
+        "es": "Actualizar entrada",
+        "fr": "Mettre à jour",
+        "it": "Aggiorna voce",
+        "ro": "Actualizează intrarea"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/appointments/waitlist/{{entryId}}",
+        "method": "PATCH",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Team slug. Defaults to the current team.",
+            "fr": "Team slug. Defaults to the current team.",
+            "it": "Team slug. Defaults to the current team.",
+            "ro": "Team slug. Defaults to the current team."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "position": "url:team"
+        },
+        {
+          "name": "Waitlist Entry ID",
+          "as": "entryId",
+          "description": {
+            "en": "Waitlist entry ID from get_booking_board",
+            "de": "Wartelisteneintrag-ID aus get_booking_board",
+            "es": "ID de entrada de espera de get_booking_board",
+            "fr": "ID d’entrée de liste d’attente depuis get_booking_board",
+            "it": "ID voce lista d’attesa da get_booking_board",
+            "ro": "ID intrare din lista de așteptare din get_booking_board"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:entryId"
+        },
+        {
+          "name": "Status",
+          "as": "status",
+          "description": {
+            "en": "New waitlist status",
+            "de": "Neuer Wartelistenstatus",
+            "es": "Nuevo estado",
+            "fr": "Nouveau statut",
+            "it": "Nuovo stato",
+            "ro": "Noua stare"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "options": {
+            "waiting": {
+              "en": "Waiting",
+              "de": "Wartet",
+              "es": "Esperando",
+              "fr": "En attente",
+              "it": "In attesa",
+              "ro": "În așteptare"
+            },
+            "offered": {
+              "en": "Offered",
+              "de": "Angeboten",
+              "es": "Ofrecida",
+              "fr": "Proposée",
+              "it": "Offerta",
+              "ro": "Oferită"
+            },
+            "cancelled": {
+              "en": "Cancelled",
+              "de": "Storniert",
+              "es": "Cancelada",
+              "fr": "Annulée",
+              "it": "Annullata",
+              "ro": "Anulată"
+            },
+            "expired": {
+              "en": "Expired",
+              "de": "Abgelaufen",
+              "es": "Caducada",
+              "fr": "Expirée",
+              "it": "Scaduta",
+              "ro": "Expirată"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "output": {
+    "WAITLIST_ID": "out.data.id",
+    "STATUS": "out.data.status"
+  },
+  "messages": {
+    "error": {
+      "en": "Failed to update waitlist entry: {{MESSAGE}}",
+      "de": "Wartelisteneintrag konnte nicht aktualisiert werden: {{MESSAGE}}",
+      "es": "No se pudo actualizar la entrada de espera: {{MESSAGE}}",
+      "fr": "Impossible de mettre à jour l’entrée de liste d’attente : {{MESSAGE}}",
+      "it": "Impossibile aggiornare la voce in lista d’attesa: {{MESSAGE}}",
+      "ro": "Intrarea din lista de așteptare nu a putut fi actualizată: {{MESSAGE}}"
+    },
+    "success": {
+      "en": "Waitlist entry updated.",
+      "de": "Wartelisteneintrag aktualisiert.",
+      "es": "Entrada de espera actualizada.",
+      "fr": "Entrée de liste d’attente mise à jour.",
+      "it": "Voce lista d’attesa aggiornata.",
+      "ro": "Intrarea din lista de așteptare a fost actualizată."
+    }
+  }
+}

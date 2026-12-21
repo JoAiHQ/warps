@@ -1,0 +1,155 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "Appointments: Update Booking Status",
+  "title": {
+    "en": "Update booking status",
+    "de": "Buchungsstatus aktualisieren",
+    "es": "Actualizar estado de reserva",
+    "fr": "Mettre à jour le statut de réservation",
+    "it": "Aggiorna stato prenotazione",
+    "ro": "Actualizează starea rezervării"
+  },
+  "description": {
+    "en": "Update a booking status: confirmed, arrived, completed or no_show.",
+    "de": "Buchungsstatus aktualisieren: bestätigt, angekommen, abgeschlossen oder nichterschienen.",
+    "es": "Actualiza el estado de una reserva: confirmada, llegada, completada o no presentada.",
+    "fr": "Mettez à jour le statut d’une réservation : confirmée, arrivée, terminée ou absence.",
+    "it": "Aggiorna lo stato di una prenotazione: confermata, arrivata, completata o assente.",
+    "ro": "Actualizează starea unei rezervări: confirmată, sosit, finalizat sau neprezentare."
+  },
+  "bot": "Use this to mark a booking as arrived, completed or no_show, or restore it to confirmed.",
+  "vars": {
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Update status",
+        "de": "Status aktualisieren",
+        "es": "Actualizar estado",
+        "fr": "Mettre à jour",
+        "it": "Aggiorna stato",
+        "ro": "Actualizează starea"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/appointments/bookings/{{meetingId}}/status",
+        "method": "PATCH",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Team slug. Defaults to the current team.",
+            "fr": "Team slug. Defaults to the current team.",
+            "it": "Team slug. Defaults to the current team.",
+            "ro": "Team slug. Defaults to the current team."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "position": "url:team"
+        },
+        {
+          "name": "Booking ID",
+          "as": "meetingId",
+          "description": {
+            "en": "Booking/meeting ID from get_booking_board",
+            "de": "Buchungs-/Meeting-ID aus get_booking_board",
+            "es": "ID de reserva/reunión de get_booking_board",
+            "fr": "ID de réservation/réunion depuis get_booking_board",
+            "it": "ID prenotazione/riunione da get_booking_board",
+            "ro": "ID rezervare/ședință din get_booking_board"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:meetingId"
+        },
+        {
+          "name": "Status",
+          "as": "status",
+          "description": {
+            "en": "New booking status: confirmed, arrived, completed or no_show",
+            "de": "Neuer Status: confirmed, arrived, completed oder no_show",
+            "es": "Nuevo estado: confirmed, arrived, completed o no_show",
+            "fr": "Nouveau statut : confirmed, arrived, completed ou no_show",
+            "it": "Nuovo stato: confirmed, arrived, completed o no_show",
+            "ro": "Stare nouă: confirmed, arrived, completed sau no_show"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "options": {
+            "confirmed": {
+              "en": "Confirmed",
+              "de": "Bestätigt",
+              "es": "Confirmada",
+              "fr": "Confirmée",
+              "it": "Confermata",
+              "ro": "Confirmată"
+            },
+            "seated": {
+              "en": "Seated",
+              "de": "Am Tisch",
+              "es": "Sentado",
+              "fr": "Installé",
+              "it": "Seduto",
+              "ro": "Așezat"
+            },
+            "completed": {
+              "en": "Completed",
+              "de": "Abgeschlossen",
+              "es": "Completada",
+              "fr": "Terminée",
+              "it": "Completata",
+              "ro": "Finalizată"
+            },
+            "no_show": {
+              "en": "No-show",
+              "de": "Nicht erschienen",
+              "es": "No presentado",
+              "fr": "Absent",
+              "it": "Non presentato",
+              "ro": "Neprezentare"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "output": {
+    "MEETING_ID": "out.data.id",
+    "STATUS": "out.data.bookingStatus",
+    "RESOURCES": "out.data.resources",
+    "PAYMENT_STATUS": "out.data.paymentStatus"
+  },
+  "messages": {
+    "error": {
+      "en": "Failed to update booking status: {{MESSAGE}}",
+      "de": "Buchungsstatus konnte nicht aktualisiert werden: {{MESSAGE}}",
+      "es": "No se pudo actualizar el estado de la reserva: {{MESSAGE}}",
+      "fr": "Impossible de mettre à jour le statut de la réservation : {{MESSAGE}}",
+      "it": "Impossibile aggiornare lo stato della prenotazione: {{MESSAGE}}",
+      "ro": "Starea rezervării nu a putut fi actualizată: {{MESSAGE}}"
+    },
+    "success": {
+      "en": "Booking status updated.",
+      "de": "Buchungsstatus aktualisiert.",
+      "es": "Estado de la reserva actualizado.",
+      "fr": "Statut de la réservation mis à jour.",
+      "it": "Stato prenotazione aggiornato.",
+      "ro": "Starea rezervării a fost actualizată."
+    }
+  }
+}

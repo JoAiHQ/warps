@@ -1413,6 +1413,26 @@ export const meta: Record<string, WarpExtras> = {
     },
     category: 'productivity',
   },
+  'service-resource-requirements-get': {
+    keywords: { en: ['service resource requirements', 'booking resources per service', 'resource allocation'], de: ['Ressourcenanforderungen', 'Buchungsressourcen pro Dienstleistung'] },
+    useCases: { en: ['Inspect which resources a service needs', 'Troubleshoot booking resource allocation'], de: ['Anzeigen, welche Ressourcen eine Dienstleistung braucht', 'Ressourcenzuweisung prüfen'] },
+    category: 'productivity',
+  },
+  'service-resource-requirements-upsert': {
+    keywords: { en: ['set service requirements', 'require practitioner room', 'booking resource requirement'], de: ['Ressourcenanforderungen setzen', 'Mitarbeiter Raum erforderlich'] },
+    useCases: { en: ['Require a practitioner and a room for a service', 'Clear service resource requirements'], de: ['Mitarbeiter und Raum für eine Dienstleistung verlangen', 'Ressourcenanforderungen entfernen'] },
+    category: 'productivity',
+  },
+  'service-forms-get': {
+    keywords: { en: ['service forms', 'intake forms', 'required forms'], de: ['Dienstleistungsformulare', 'Pflichtformulare'] },
+    useCases: { en: ['See which intake forms are linked to a service'], de: ['Verknüpfte Formulare einer Dienstleistung anzeigen'] },
+    category: 'productivity',
+  },
+  'service-forms-upsert': {
+    keywords: { en: ['set service forms', 'require intake form', 'booking form attachment'], de: ['Formulare einer Dienstleistung setzen', 'Pflichtformular Buchung'] },
+    useCases: { en: ['Require an intake form before booking a service', 'Unlink all forms from a service'], de: ['Pflichtformular vor der Buchung verlangen', 'Alle Formulare von einer Dienstleistung entfernen'] },
+    category: 'productivity',
+  },
   'service-delete': {
     keywords: {
       en: ['delete service', 'remove service', 'archive service', 'service catalog cleanup'],

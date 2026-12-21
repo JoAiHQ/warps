@@ -1,0 +1,181 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "Appointments: Update Booking Details",
+  "title": {
+    "en": "Update booking details",
+    "de": "Buchungsdetails aktualisieren",
+    "es": "Actualizar datos de reserva",
+    "fr": "Mettre à jour la réservation",
+    "it": "Aggiorna dettagli prenotazione",
+    "ro": "Actualizează detaliile rezervării"
+  },
+  "description": {
+    "en": "Update guest name, email, phone, group size and notes of an existing booking. Resources are reassigned automatically when resources are in use.",
+    "de": "Name, E-Mail, Telefon, Gruppengröße und Notizen einer Buchung aktualisieren. Ressourcen werden automatisch neu zugewiesen.",
+    "es": "Actualiza nombre, correo, teléfono, tamaño de grupo y notas de una reserva.",
+    "fr": "Mettez à jour nom, e-mail, téléphone, taille du groupe et notes d’une réservation.",
+    "it": "Aggiorna nome, email, telefono, dimensione gruppo e note di una prenotazione.",
+    "ro": "Actualizează numele, e-mailul, telefonul, dimensiunea grupului și notele unei rezervări."
+  },
+  "bot": "Use this when a guest changes contact details, group size or special requests for an existing booking.",
+  "vars": {
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Save details",
+        "de": "Details speichern",
+        "es": "Guardar detalles",
+        "fr": "Enregistrer",
+        "it": "Salva dettagli",
+        "ro": "Salvează detaliile"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/appointments/bookings/{{meetingId}}/details",
+        "method": "PATCH",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Team slug. Defaults to the current team.",
+            "fr": "Team slug. Defaults to the current team.",
+            "it": "Team slug. Defaults to the current team.",
+            "ro": "Team slug. Defaults to the current team."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "position": "url:team"
+        },
+        {
+          "name": "Booking ID",
+          "as": "meetingId",
+          "description": {
+            "en": "Booking/meeting ID from get_booking_board",
+            "de": "Buchungs-/Meeting-ID aus get_booking_board",
+            "es": "ID de reserva/reunión de get_booking_board",
+            "fr": "ID de réservation/réunion depuis get_booking_board",
+            "it": "ID prenotazione/riunione da get_booking_board",
+            "ro": "ID rezervare/ședință din get_booking_board"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:meetingId"
+        },
+        {
+          "name": "Guest Name",
+          "as": "guestName",
+          "description": {
+            "en": "Name of the guest",
+            "de": "Name des Gastes",
+            "es": "Nombre del cliente",
+            "fr": "Nom du client",
+            "it": "Nome dell’ospite",
+            "ro": "Numele oaspetelui"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true
+        },
+        {
+          "name": "Group Size",
+          "as": "groupSize",
+          "description": {
+            "en": "Number of guests or attendees",
+            "de": "Anzahl der Gäste oder Teilnehmer",
+            "es": "Número de huéspedes o asistentes",
+            "fr": "Nombre de clients ou participants",
+            "it": "Numero di ospiti o partecipanti",
+            "ro": "Număr de oaspeți sau participanți"
+          },
+          "type": "number",
+          "source": "field",
+          "required": true
+        },
+        {
+          "name": "Guest Email",
+          "as": "guestEmail",
+          "description": {
+            "en": "Guest email address",
+            "de": "E-Mail-Adresse des Gastes",
+            "es": "Correo del cliente",
+            "fr": "E-mail du client",
+            "it": "Email dell’ospite",
+            "ro": "E-mailul oaspetelui"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Guest Phone",
+          "as": "guestPhone",
+          "description": {
+            "en": "Guest phone number",
+            "de": "Telefonnummer des Gastes",
+            "es": "Teléfono del cliente",
+            "fr": "Téléphone du client",
+            "it": "Telefono dell’ospite",
+            "ro": "Telefonul oaspetelui"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Notes",
+          "as": "notes",
+          "description": {
+            "en": "Special requests or occasion",
+            "de": "Besondere Wünsche oder Anlass",
+            "es": "Peticiones especiales u ocasión",
+            "fr": "Demandes spéciales ou occasion",
+            "it": "Richieste speciali o occasione",
+            "ro": "Cereri speciale sau ocazie"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "output": {
+    "MEETING_ID": "out.data.id",
+    "GUEST_NAME": "out.data.name",
+    "QUANTITY": "out.data.quantity",
+    "RESOURCES": "out.data.resources"
+  },
+  "messages": {
+    "error": {
+      "en": "Failed to update booking details: {{MESSAGE}}",
+      "de": "Buchungsdetails konnten nicht aktualisiert werden: {{MESSAGE}}",
+      "es": "No se pudieron actualizar los datos de la reserva: {{MESSAGE}}",
+      "fr": "Impossible de mettre à jour la réservation : {{MESSAGE}}",
+      "it": "Impossibile aggiornare i dettagli della prenotazione: {{MESSAGE}}",
+      "ro": "Detaliile rezervării nu au putut fi actualizate: {{MESSAGE}}"
+    },
+    "success": {
+      "en": "Booking details updated.",
+      "de": "Buchungsdetails aktualisiert.",
+      "es": "Datos de la reserva actualizados.",
+      "fr": "Réservation mise à jour.",
+      "it": "Dettagli prenotazione aggiornati.",
+      "ro": "Detaliile rezervării au fost actualizate."
+    }
+  }
+}
