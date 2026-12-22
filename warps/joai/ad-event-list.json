@@ -1,0 +1,84 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: List Ad Events",
+  "title": {
+    "en": "List ad events",
+    "de": "Werbe-Ereignisse auflisten",
+    "es": "Listar eventos de anuncios",
+    "fr": "Lister les événements publicitaires",
+    "it": "Elenca eventi pubblicitari",
+    "ro": "Listează evenimentele de reclame"
+  },
+  "description": {
+    "en": "List first-party retargeting events (page views, carts, checkouts, leads) recorded for the team.",
+    "de": "Liste First-Party-Retargeting-Ereignisse (Seitenaufrufe, Warenkörbe, Checkouts, Leads) des Teams auf.",
+    "es": "Lista eventos propios de retargeting (vistas, carritos, checkouts, leads) registrados para el equipo.",
+    "fr": "Liste les événements propres de reciblage (pages, paniers, commandes, leads) enregistrés pour l’équipe.",
+    "it": "Elenca gli eventi proprietari di retargeting (visualizzazioni, carrelli, checkout, lead) registrati per il team.",
+    "ro": "Listează evenimentele proprii de retargeting (vizualizări, coșuri, checkout-uri, lead-uri) înregistrate pentru echipă."
+  },
+  "bot": "List recent retargeting events. Credentials and raw PII are never returned.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "List ad events",
+        "de": "Werbe-Ereignisse auflisten",
+        "es": "Listar eventos de anuncios",
+        "fr": "Lister les événements publicitaires",
+        "it": "Elenca eventi pubblicitari",
+        "ro": "Listează evenimentele de reclame"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/ads/events?eventName={{eventName}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "eventName",
+          "as": "eventName",
+          "description": {
+            "en": "Event name: page_view, view_content, add_to_cart, initiate_checkout, checkout_abandon, purchase, lead or booking",
+            "de": "Ereignisname: page_view, view_content, add_to_cart, initiate_checkout, checkout_abandon, purchase, lead oder booking",
+            "es": "Nombre del evento: page_view, view_content, add_to_cart, initiate_checkout, checkout_abandon, purchase, lead o booking",
+            "fr": "Nom de l’événement : page_view, view_content, add_to_cart, initiate_checkout, checkout_abandon, purchase, lead ou booking",
+            "it": "Nome evento: page_view, view_content, add_to_cart, initiate_checkout, checkout_abandon, purchase, lead o booking",
+            "ro": "Numele evenimentului: page_view, view_content, add_to_cart, initiate_checkout, checkout_abandon, purchase, lead sau booking"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "The slug of the team to operate on. Omit to use the current team.",
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "data": "out.data"
+  }
+}

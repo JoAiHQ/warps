@@ -1,0 +1,85 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Read Ad Experiment",
+  "title": {
+    "en": "Read one ad experiment",
+    "de": "Werbeexperiment lesen",
+    "es": "Leer experimento de anuncios",
+    "fr": "Lire un test publicitaire",
+    "it": "Leggi test pubblicitario",
+    "ro": "Citește experimentul de reclame"
+  },
+  "description": {
+    "en": "Read one ad experiment with campaign, ads, status, budget, decision and audiences.",
+    "de": "Liest ein Werbeexperiment mit Kampagne, Anzeigen, Status, Budget, Entscheidung und Publikumszielen.",
+    "es": "Lee un experimento con campaña, anuncios, estado, presupuesto, decisión y audiencias.",
+    "fr": "Lit un test avec campagne, annonces, statut, budget, décision et audiences.",
+    "it": "Legge un test con campagna, annunci, stato, budget, decisione e pubblici.",
+    "ro": "Citește un experiment cu campanie, reclame, stare, buget, decizie și publicuri."
+  },
+  "bot": "Read one ad experiment.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Read ad experiment",
+        "de": "Werbeexperiment lesen",
+        "es": "Leer experimento de anuncios",
+        "fr": "Lire le test publicitaire",
+        "it": "Leggi test pubblicitario",
+        "ro": "Citește experimentul de reclame"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/ads/experiments/{{experiment_id}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Experiment ID",
+          "as": "experiment_id",
+          "description": {
+            "en": "Experiment hashid from list_ad_experiments",
+            "de": "Experiment-Hashid aus list_ad_experiments",
+            "es": "Hashid del experimento de list_ad_experiments",
+            "fr": "Hashid du test depuis list_ad_experiments",
+            "it": "Hashid del test da list_ad_experiments",
+            "ro": "Hashid-ul experimentului din list_ad_experiments"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:experiment_id"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "The slug of the team to operate on. Omit to use the current team.",
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "data": "out.data"
+  }
+}

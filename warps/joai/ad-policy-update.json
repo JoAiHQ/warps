@@ -1,0 +1,261 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Update Ad Policy",
+  "title": {
+    "en": "Update ad policy",
+    "de": "Werberichtlinie aktualisieren",
+    "es": "Actualizar política de anuncios",
+    "fr": "Mettre à jour la politique publicitaire",
+    "it": "Aggiorna policy pubblicitaria",
+    "ro": "Actualizează politica de reclame"
+  },
+  "description": {
+    "en": "Update caps, test window, scale limits, banned words, kill switch and auto-pilot level.",
+    "de": "Grenzen, Testfenster, Skalierungslimits, gesperrte Wörter, Notausschalter und Autopilot-Stufe aktualisieren.",
+    "es": "Actualiza límites, ventana de pruebas, límites de escala, palabras prohibidas, interruptor y autopiloto.",
+    "fr": "Mets à jour plafonds, fenêtre de test, limites d’échelle, mots interdits, arrêt d’urgence et pilote automatique.",
+    "it": "Aggiorna limiti, finestra di test, limiti di scala, parole vietate, pulsante di emergenza e pilota automatico.",
+    "ro": "Actualizează limitele, fereastra de test, limitele de scalare, cuvintele interzise, întrerupătorul și pilotul automat."
+  },
+  "bot": "Update the team ad policy. Every change is audited as a SetPolicy action.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Update ad policy",
+        "de": "Werberichtlinie aktualisieren",
+        "es": "Actualizar política de anuncios",
+        "fr": "Mettre à jour la politique publicitaire",
+        "it": "Aggiorna policy pubblicitaria",
+        "ro": "Actualizează politica de reclame"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/ads/policy",
+        "method": "PUT",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "autoPilotLevel",
+          "as": "autoPilotLevel",
+          "description": {
+            "en": "Auto-pilot: read_only, propose, auto_gated or full",
+            "de": "Autopilot: read_only, propose, auto_gated oder full",
+            "es": "Autopiloto: read_only, propose, auto_gated o full",
+            "fr": "Pilote automatique : read_only, propose, auto_gated ou full",
+            "it": "Pilota automatico: read_only, propose, auto_gated o full",
+            "ro": "Pilot automat: read_only, propose, auto_gated sau full"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:autoPilotLevel"
+        },
+        {
+          "name": "maxDailySpendCents",
+          "as": "maxDailySpendCents",
+          "description": {
+            "en": "Maximum daily spend in minor units",
+            "de": "Maximale Tagesausgaben in der kleinsten Einheit",
+            "es": "Gasto diario máximo en la unidad mínima",
+            "fr": "Dépense quotidienne maximale dans l’unité minimale",
+            "it": "Spesa giornaliera massima nell’unità minima",
+            "ro": "Cheltuială zilnică maximă în unitatea minimă"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:maxDailySpendCents"
+        },
+        {
+          "name": "maxMonthlySpendCents",
+          "as": "maxMonthlySpendCents",
+          "description": {
+            "en": "Maximum monthly spend in minor units",
+            "de": "Maximale Monatsausgaben in der kleinsten Einheit",
+            "es": "Gasto mensual máximo en la unidad mínima",
+            "fr": "Dépense mensuelle maximale dans l’unité minimale",
+            "it": "Spesa mensile massima nell’unità minima",
+            "ro": "Cheltuială lunară maximă în unitatea minimă"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:maxMonthlySpendCents"
+        },
+        {
+          "name": "maxScaleStepPercent",
+          "as": "maxScaleStepPercent",
+          "description": {
+            "en": "Maximum budget increase step in percent",
+            "de": "Maximaler Budget-Erhöhungsschritt in Prozent",
+            "es": "Paso máximo de aumento de presupuesto en porcentaje",
+            "fr": "Pas maximal d’augmentation du budget en pourcentage",
+            "it": "Passo massimo di aumento del budget in percentuale",
+            "ro": "Pasul maxim de creștere a bugetului în procente"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:maxScaleStepPercent"
+        },
+        {
+          "name": "minChangeIntervalHours",
+          "as": "minChangeIntervalHours",
+          "description": {
+            "en": "Minimum hours between budget changes",
+            "de": "Mindeststunden zwischen Budgetänderungen",
+            "es": "Horas mínimas entre cambios de presupuesto",
+            "fr": "Heures minimales entre deux modifications de budget",
+            "it": "Ore minime tra modifiche al budget",
+            "ro": "Ore minime între modificările de buget"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:minChangeIntervalHours"
+        },
+        {
+          "name": "testDays",
+          "as": "testDays",
+          "description": {
+            "en": "Days before a concept can be decided",
+            "de": "Tage bis zur Entscheidung über ein Konzept",
+            "es": "Días antes de decidir un concepto",
+            "fr": "Jours avant de décider d’un concept",
+            "it": "Giorni prima di decidere su un concetto",
+            "ro": "Zile înainte de a decide un concept"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:testDays"
+        },
+        {
+          "name": "killGraceDays",
+          "as": "killGraceDays",
+          "description": {
+            "en": "Extra days before pausing a losing experiment",
+            "de": "Zusätzliche Tage vor Pause eines verlierenden Experiments",
+            "es": "Días extra antes de pausar un experimento perdedor",
+            "fr": "Jours supplémentaires avant de mettre en pause un test perdant",
+            "it": "Giorni extra prima di mettere in pausa un test perdente",
+            "ro": "Zile suplimentare înainte de a opri un experiment pierzător"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:killGraceDays"
+        },
+        {
+          "name": "minSpendCents",
+          "as": "minSpendCents",
+          "description": {
+            "en": "Minimum spend before judging the experiment",
+            "de": "Mindestausgaben, bevor das Experiment bewertet wird",
+            "es": "Gasto mínimo antes de evaluar el experimento",
+            "fr": "Dépense minimale avant de juger le test",
+            "it": "Spesa minima prima di valutare il test",
+            "ro": "Cheltuială minimă înainte de a evalua experimentul"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:minSpendCents"
+        },
+        {
+          "name": "minConversions",
+          "as": "minConversions",
+          "description": {
+            "en": "Minimum conversions before judging",
+            "de": "Mindest-Conversions, bevor bewertet wird",
+            "es": "Conversiones mínimas antes de evaluar",
+            "fr": "Conversions minimales avant de juger",
+            "it": "Conversioni minime prima di valutare",
+            "ro": "Conversii minime înainte de evaluare"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:minConversions"
+        },
+        {
+          "name": "bannedWords",
+          "as": "bannedWords",
+          "description": {
+            "en": "JSON array of words the ad copy must not contain",
+            "de": "JSON-Array von Wörtern, die der Anzeigentext nicht enthalten darf",
+            "es": "Array JSON de palabras que el texto no puede contener",
+            "fr": "Tableau JSON de mots interdits dans le texte",
+            "it": "Array JSON di parole che il testo non può contenere",
+            "ro": "Matrice JSON de cuvinte pe care textul nu le poate conține"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false,
+          "position": "payload:bannedWords"
+        },
+        {
+          "name": "killSwitch",
+          "as": "killSwitch",
+          "description": {
+            "en": "Pause all ads and block spend changes",
+            "de": "Alle Anzeigen pausieren und Ausgabenänderungen sperren",
+            "es": "Pausar todos los anuncios y bloquear cambios de gasto",
+            "fr": "Mettre toutes les annonces en pause et bloquer les changements de dépense",
+            "it": "Metti in pausa tutti gli annunci e blocca le modifiche di spesa",
+            "ro": "Oprește toate reclamele și blochează modificările de cheltuieli"
+          },
+          "type": "boolean",
+          "source": "field",
+          "required": false,
+          "position": "payload:killSwitch"
+        },
+        {
+          "name": "approverIds",
+          "as": "approverIds",
+          "description": {
+            "en": "JSON array of approver user hashids",
+            "de": "JSON-Array mit Hashids der Freigabe-Benutzer",
+            "es": "Array JSON de hashids de usuarios aprobadores",
+            "fr": "Tableau JSON de hashids des utilisateurs approbateurs",
+            "it": "Array JSON di hashid degli utenti approvatori",
+            "ro": "Array JSON de hashid-uri ale utilizatorilor aprobatori"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false,
+          "position": "payload:approverIds"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "The slug of the team to operate on. Omit to use the current team.",
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "data": "out.data"
+  }
+}

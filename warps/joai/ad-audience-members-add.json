@@ -1,0 +1,101 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Add Ad Audience Members",
+  "title": {
+    "en": "Add audience members",
+    "de": "Publikumsmitglieder hinzufügen",
+    "es": "Añadir miembros a la audiencia",
+    "fr": "Ajouter des membres à l’audience",
+    "it": "Aggiungi membri al pubblico",
+    "ro": "Adaugă membri în public"
+  },
+  "description": {
+    "en": "Add hashed members to a customer list audience (email, phone, externalRef or contactId).",
+    "de": "Füge einem Kundenlisten-Publikum gehashte Mitglieder hinzu (email, phone, externalRef oder contactId).",
+    "es": "Añade miembros hasheados a una audiencia de lista de clientes (email, phone, externalRef o contactId).",
+    "fr": "Ajoute des membres hachés à une audience de liste de clients (email, phone, externalRef ou contactId).",
+    "it": "Aggiungi membri con hash a un pubblico elenco clienti (email, phone, externalRef o contactId).",
+    "ro": "Adaugă membri cu hash unui public listă de clienți (email, phone, externalRef sau contactId)."
+  },
+  "bot": "Add members to a customer list audience. Requires approval.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Add audience members",
+        "de": "Publikumsmitglieder hinzufügen",
+        "es": "Añadir miembros a la audiencia",
+        "fr": "Ajouter des membres à l’audience",
+        "it": "Aggiungi membri al pubblico",
+        "ro": "Adaugă membri în public"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/ads/audiences/{{audience_id}}/members",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Audience ID",
+          "as": "audience_id",
+          "description": {
+            "en": "Audience hashid from list_ad_audiences",
+            "de": "Publikums-Hashid aus list_ad_audiences",
+            "es": "Hashid de la audiencia de list_ad_audiences",
+            "fr": "Hashid de l’audience depuis list_ad_audiences",
+            "it": "Hashid del pubblico da list_ad_audiences",
+            "ro": "Hashid-ul publicului din list_ad_audiences"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:audience_id"
+        },
+        {
+          "name": "members",
+          "as": "members",
+          "description": {
+            "en": "JSON array of members with email, phone, externalRef or contactId",
+            "de": "JSON-Array von Mitgliedern mit email, phone, externalRef oder contactId",
+            "es": "Array JSON de miembros con email, phone, externalRef o contactId",
+            "fr": "Tableau JSON de membres avec email, phone, externalRef ou contactId",
+            "it": "Array JSON di membri con email, phone, externalRef o contactId",
+            "ro": "Matrice JSON de membri cu email, phone, externalRef sau contactId"
+          },
+          "type": "json",
+          "source": "field",
+          "required": true,
+          "position": "payload:members"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "The slug of the team to operate on. Omit to use the current team.",
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "data": "out.data"
+  }
+}

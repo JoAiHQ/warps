@@ -1,0 +1,181 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Update Ad Audience",
+  "title": {
+    "en": "Update ad audience",
+    "de": "Werbe-Publikum aktualisieren",
+    "es": "Actualizar audiencia de anuncios",
+    "fr": "Mettre à jour une audience publicitaire",
+    "it": "Aggiorna pubblico pubblicitario",
+    "ro": "Actualizează publicul de reclame"
+  },
+  "description": {
+    "en": "Update audience source, retention window, refresh interval or account; resets the audience to draft for the next sync.",
+    "de": "Aktualisiere Publikumsquelle, Aufbewahrungsfenster, Aktualisierungsintervall oder Konto; setzt das Publikum für die nächste Synchronisierung auf Entwurf.",
+    "es": "Actualiza origen, retención, intervalo o cuenta; restablece la audiencia a borrador para la próxima sincronización.",
+    "fr": "Mets à jour la source, la rétention, l’intervalle ou le compte ; remet l’audience en brouillon pour la prochaine synchronisation.",
+    "it": "Aggiorna fonte, conservazione, intervallo o account; riporta il pubblico in bozza per la prossima sincronizzazione.",
+    "ro": "Actualizează sursa, păstrarea, intervalul sau contul; resetează publicul la schiță pentru următoarea sincronizare."
+  },
+  "bot": "Update an audience configuration. Requires approval.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Update ad audience",
+        "de": "Werbe-Publikum aktualisieren",
+        "es": "Actualizar audiencia de anuncios",
+        "fr": "Mettre à jour une audience publicitaire",
+        "it": "Aggiorna pubblico pubblicitario",
+        "ro": "Actualizează publicul de reclame"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/ads/audiences/{{audience_id}}",
+        "method": "PATCH",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Audience ID",
+          "as": "audience_id",
+          "description": {
+            "en": "Audience hashid from list_ad_audiences",
+            "de": "Publikums-Hashid aus list_ad_audiences",
+            "es": "Hashid de la audiencia de list_ad_audiences",
+            "fr": "Hashid de l’audience depuis list_ad_audiences",
+            "it": "Hashid del pubblico da list_ad_audiences",
+            "ro": "Hashid-ul publicului din list_ad_audiences"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:audience_id"
+        },
+        {
+          "name": "adAccountId",
+          "as": "adAccountId",
+          "description": {
+            "en": "Ad account hashid from list_ad_accounts",
+            "de": "Werbekonto-Hashid aus list_ad_accounts",
+            "es": "Hashid de la cuenta de anuncios de list_ad_accounts",
+            "fr": "Hashid du compte publicitaire depuis list_ad_accounts",
+            "it": "Hashid dell’account pubblicitario da list_ad_accounts",
+            "ro": "Hashid-ul contului de reclame din list_ad_accounts"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:adAccountId"
+        },
+        {
+          "name": "name",
+          "as": "name",
+          "description": {
+            "en": "Name",
+            "de": "Name",
+            "es": "Nombre",
+            "fr": "Nom",
+            "it": "Nome",
+            "ro": "Nume"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:name"
+        },
+        {
+          "name": "source",
+          "as": "source",
+          "description": {
+            "en": "JSON source config, e.g. {\"events\":[\"page_view\"],\"tags\":[\"vip\"],\"sourceAudienceId\":\"...\",\"country\":\"AT\",\"ratioPercent\":2}",
+            "de": "JSON-Quellkonfiguration, z. B. {\"events\":[\"page_view\"],\"tags\":[\"vip\"],\"sourceAudienceId\":\"...\",\"country\":\"AT\",\"ratioPercent\":2}",
+            "es": "Configuración JSON de origen, p. ej. {\"events\":[\"page_view\"],\"tags\":[\"vip\"],\"sourceAudienceId\":\"...\",\"country\":\"AT\",\"ratioPercent\":2}",
+            "fr": "Configuration JSON de la source, p. ex. {\"events\":[\"page_view\"],\"tags\":[\"vip\"],\"sourceAudienceId\":\"...\",\"country\":\"AT\",\"ratioPercent\":2}",
+            "it": "Configurazione JSON della fonte, es. {\"events\":[\"page_view\"],\"tags\":[\"vip\"],\"sourceAudienceId\":\"...\",\"country\":\"AT\",\"ratioPercent\":2}",
+            "ro": "Configurație JSON a sursei, de ex. {\"events\":[\"page_view\"],\"tags\":[\"vip\"],\"sourceAudienceId\":\"...\",\"country\":\"AT\",\"ratioPercent\":2}"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false,
+          "position": "payload:source"
+        },
+        {
+          "name": "retentionDays",
+          "as": "retentionDays",
+          "description": {
+            "en": "Retention window in days",
+            "de": "Aufbewahrungsfenster in Tagen",
+            "es": "Ventana de retención en días",
+            "fr": "Fenêtre de rétention en jours",
+            "it": "Finestra di conservazione in giorni",
+            "ro": "Fereastră de păstrare în zile"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:retentionDays"
+        },
+        {
+          "name": "refreshIntervalHours",
+          "as": "refreshIntervalHours",
+          "description": {
+            "en": "Refresh interval in hours",
+            "de": "Aktualisierungsintervall in Stunden",
+            "es": "Intervalo de actualización en horas",
+            "fr": "Intervalle d’actualisation en heures",
+            "it": "Intervallo di aggiornamento in ore",
+            "ro": "Interval de actualizare în ore"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:refreshIntervalHours"
+        },
+        {
+          "name": "meta",
+          "as": "meta",
+          "description": {
+            "en": "Optional JSON metadata",
+            "de": "Optionale JSON-Metadaten",
+            "es": "Metadatos JSON opcionales",
+            "fr": "Métadonnées JSON facultatives",
+            "it": "Metadati JSON facoltativi",
+            "ro": "Metadate JSON opționale"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false,
+          "position": "payload:meta"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "The slug of the team to operate on. Omit to use the current team.",
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "data": "out.data"
+  }
+}

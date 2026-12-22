@@ -1,0 +1,85 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Launch Ad Experiment",
+  "title": {
+    "en": "Launch ad experiment",
+    "de": "Werbe-Experiment starten",
+    "es": "Lanzar experimento de anuncios",
+    "fr": "Lancer un test publicitaire",
+    "it": "Avvia test pubblicitario",
+    "ro": "Lansează experimentul de reclame"
+  },
+  "description": {
+    "en": "Launch a planned ad experiment on the connected ad platform after policy checks.",
+    "de": "Ein geplantes Werbe-Experiment nach Richtlinienprüfung auf der verbundenen Plattform starten.",
+    "es": "Lanza un experimento planificado en la plataforma conectada tras validar la política.",
+    "fr": "Lance un test planifié sur la plateforme connectée après vérification de la politique.",
+    "it": "Avvia un test pianificato sulla piattaforma collegata dopo i controlli della policy.",
+    "ro": "Lansează un experiment planificat pe platforma conectată după verificarea politicii."
+  },
+  "bot": "Launch a planned experiment. Enforces kill switch, caps, banned words and future decision date.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Launch ad experiment",
+        "de": "Werbe-Experiment starten",
+        "es": "Lanzar experimento de anuncios",
+        "fr": "Lancer un test publicitaire",
+        "it": "Avvia test pubblicitario",
+        "ro": "Lansează experimentul de reclame"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/ads/experiments/{{experiment_id}}/launch",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Experiment ID",
+          "as": "experiment_id",
+          "description": {
+            "en": "experiment_id",
+            "de": "experiment_id",
+            "es": "experiment_id",
+            "fr": "experiment_id",
+            "it": "experiment_id",
+            "ro": "experiment_id"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:experiment_id"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "The slug of the team to operate on. Omit to use the current team.",
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "data": "out.data"
+  }
+}

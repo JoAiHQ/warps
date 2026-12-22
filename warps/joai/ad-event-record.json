@@ -1,0 +1,415 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Record Ad Event",
+  "title": {
+    "en": "Record ad event",
+    "de": "Werbe-Ereignis erfassen",
+    "es": "Registrar evento de anuncios",
+    "fr": "Enregistrer un événement publicitaire",
+    "it": "Registra evento pubblicitario",
+    "ro": "Înregistrează evenimentul de reclame"
+  },
+  "description": {
+    "en": "Record a first-party website, product or checkout event for retargeting; email and phone are hashed before storage.",
+    "de": "Erfasse ein First-Party-Website-, Produkt- oder Checkout-Ereignis für Retargeting; E-Mail und Telefon werden vor der Speicherung gehasht.",
+    "es": "Registra un evento propio de web, producto o checkout para retargeting; el correo y el teléfono se almacenan como hash.",
+    "fr": "Enregistre un événement propre de site, produit ou commande pour le reciblage ; l’e-mail et le téléphone sont hachés avant stockage.",
+    "it": "Registra un evento proprietario di sito, prodotto o checkout per il retargeting; email e telefono vengono salvati come hash.",
+    "ro": "Înregistrează un eveniment propriu de site, produs sau checkout pentru retargeting; e-mailul și telefonul sunt stocate ca hash."
+  },
+  "bot": "Record a first-party retargeting event. Omit raw PII when visitorId is sufficient.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Record ad event",
+        "de": "Werbe-Ereignis erfassen",
+        "es": "Registrar evento de anuncios",
+        "fr": "Enregistrer un événement publicitaire",
+        "it": "Registra evento pubblicitario",
+        "ro": "Înregistrează evenimentul de reclame"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/ads/events",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "externalId",
+          "as": "externalId",
+          "description": {
+            "en": "Stable external event ID for idempotent upserts",
+            "de": "Stabile externe Ereignis-ID für idempotente Updates",
+            "es": "ID externo estable del evento para upserts idempotentes",
+            "fr": "ID externe stable de l’événement pour des upserts idempotents",
+            "it": "ID esterno stabile dell’evento per upsert idempotenti",
+            "ro": "ID extern stabil al evenimentului pentru upsert idempotent"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:externalId"
+        },
+        {
+          "name": "eventName",
+          "as": "eventName",
+          "description": {
+            "en": "Event name: page_view, view_content, add_to_cart, initiate_checkout, checkout_abandon, purchase, lead or booking",
+            "de": "Ereignisname: page_view, view_content, add_to_cart, initiate_checkout, checkout_abandon, purchase, lead oder booking",
+            "es": "Nombre del evento: page_view, view_content, add_to_cart, initiate_checkout, checkout_abandon, purchase, lead o booking",
+            "fr": "Nom de l’événement : page_view, view_content, add_to_cart, initiate_checkout, checkout_abandon, purchase, lead ou booking",
+            "it": "Nome evento: page_view, view_content, add_to_cart, initiate_checkout, checkout_abandon, purchase, lead o booking",
+            "ro": "Numele evenimentului: page_view, view_content, add_to_cart, initiate_checkout, checkout_abandon, purchase, lead sau booking"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "payload:eventName",
+          "options": {
+            "page_view": "page_view",
+            "view_content": "view_content",
+            "add_to_cart": "add_to_cart",
+            "initiate_checkout": "initiate_checkout",
+            "checkout_abandon": "checkout_abandon",
+            "purchase": "purchase",
+            "lead": "lead",
+            "booking": "booking"
+          }
+        },
+        {
+          "name": "occurredAt",
+          "as": "occurredAt",
+          "description": {
+            "en": "When the event happened (ISO 8601)",
+            "de": "Wann das Ereignis stattfand (ISO 8601)",
+            "es": "Cuándo ocurrió el evento (ISO 8601)",
+            "fr": "Quand l’événement a eu lieu (ISO 8601)",
+            "it": "Quando è avvenuto l’evento (ISO 8601)",
+            "ro": "Când a avut loc evenimentul (ISO 8601)"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:occurredAt"
+        },
+        {
+          "name": "visitorId",
+          "as": "visitorId",
+          "description": {
+            "en": "Anonymous visitor or cookie ID",
+            "de": "Anonyme Besucher- oder Cookie-ID",
+            "es": "ID anónimo de visitante o cookie",
+            "fr": "ID anonyme de visiteur ou de cookie",
+            "it": "ID anonimo di visitatore o cookie",
+            "ro": "ID anonim de vizitator sau cookie"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:visitorId"
+        },
+        {
+          "name": "contactId",
+          "as": "contactId",
+          "description": {
+            "en": "Contact hashid when known",
+            "de": "Kontakt-Hashid, falls bekannt",
+            "es": "Hashid del contacto si se conoce",
+            "fr": "Hashid du contact si connu",
+            "it": "Hashid del contatto se noto",
+            "ro": "Hashid-ul contactului dacă este cunoscut"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:contactId"
+        },
+        {
+          "name": "email",
+          "as": "email",
+          "description": {
+            "en": "Email address; hashed before storage",
+            "de": "E-Mail-Adresse; vor der Speicherung gehasht",
+            "es": "Dirección de correo; se almacena con hash",
+            "fr": "Adresse e-mail ; hachée avant stockage",
+            "it": "Indirizzo email; salvato come hash",
+            "ro": "Adresă de e-mail; stocată ca hash"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:email"
+        },
+        {
+          "name": "phone",
+          "as": "phone",
+          "description": {
+            "en": "Phone number; hashed before storage",
+            "de": "Telefonnummer; vor der Speicherung gehasht",
+            "es": "Número de teléfono; se almacena con hash",
+            "fr": "Numéro de téléphone ; haché avant stockage",
+            "it": "Numero di telefono; salvato come hash",
+            "ro": "Număr de telefon; stocat ca hash"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:phone"
+        },
+        {
+          "name": "valueCents",
+          "as": "valueCents",
+          "description": {
+            "en": "Event value in minor currency units",
+            "de": "Ereigniswert in der kleinsten Währungseinheit",
+            "es": "Valor del evento en la unidad mínima de moneda",
+            "fr": "Valeur de l’événement dans l’unité monétaire minimale",
+            "it": "Valore dell’evento nell’unità minima della valuta",
+            "ro": "Valoarea evenimentului în unitatea minimă a monedei"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:valueCents"
+        },
+        {
+          "name": "currency",
+          "as": "currency",
+          "description": {
+            "en": "ISO currency code",
+            "de": "ISO-Währungscode",
+            "es": "Código de moneda ISO",
+            "fr": "Code de devise ISO",
+            "it": "Codice valuta ISO",
+            "ro": "Cod de monedă ISO"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:currency"
+        },
+        {
+          "name": "url",
+          "as": "url",
+          "description": {
+            "en": "Page URL where the event happened",
+            "de": "Seiten-URL, auf der das Ereignis stattfand",
+            "es": "URL de la página donde ocurrió el evento",
+            "fr": "URL de la page où l’événement a eu lieu",
+            "it": "URL della pagina in cui è avvenuto l’evento",
+            "ro": "URL-ul paginii unde a avut loc evenimentul"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:url"
+        },
+        {
+          "name": "referrer",
+          "as": "referrer",
+          "description": {
+            "en": "Referrer URL",
+            "de": "Referrer-URL",
+            "es": "URL de referencia",
+            "fr": "URL de référence",
+            "it": "URL di provenienza",
+            "ro": "URL-ul de proveniență"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:referrer"
+        },
+        {
+          "name": "clickId",
+          "as": "clickId",
+          "description": {
+            "en": "Platform click ID",
+            "de": "Plattform-Klick-ID",
+            "es": "ID de clic de la plataforma",
+            "fr": "ID de clic de la plateforme",
+            "it": "ID di clic della piattaforma",
+            "ro": "ID-ul de clic al platformei"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:clickId"
+        },
+        {
+          "name": "utmSource",
+          "as": "utmSource",
+          "description": {
+            "en": "UTM source",
+            "de": "UTM-Quelle",
+            "es": "Fuente UTM",
+            "fr": "Source UTM",
+            "it": "Sorgente UTM",
+            "ro": "Sursa UTM"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:utmSource"
+        },
+        {
+          "name": "utmMedium",
+          "as": "utmMedium",
+          "description": {
+            "en": "UTM medium",
+            "de": "UTM-Medium",
+            "es": "Medio UTM",
+            "fr": "Support UTM",
+            "it": "Canale UTM",
+            "ro": "Canalul UTM"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:utmMedium"
+        },
+        {
+          "name": "utmCampaign",
+          "as": "utmCampaign",
+          "description": {
+            "en": "UTM campaign",
+            "de": "UTM-Kampagne",
+            "es": "Campaña UTM",
+            "fr": "Campagne UTM",
+            "it": "Campagna UTM",
+            "ro": "Campania UTM"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:utmCampaign"
+        },
+        {
+          "name": "utmContent",
+          "as": "utmContent",
+          "description": {
+            "en": "UTM content",
+            "de": "UTM-Inhalt",
+            "es": "Contenido UTM",
+            "fr": "Contenu UTM",
+            "it": "Contenuto UTM",
+            "ro": "Conținut UTM"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:utmContent"
+        },
+        {
+          "name": "utmTerm",
+          "as": "utmTerm",
+          "description": {
+            "en": "UTM term",
+            "de": "UTM-Begriff",
+            "es": "Término UTM",
+            "fr": "Terme UTM",
+            "it": "Termine UTM",
+            "ro": "Termenul UTM"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:utmTerm"
+        },
+        {
+          "name": "campaignId",
+          "as": "campaignId",
+          "description": {
+            "en": "Campaign hashid when known",
+            "de": "Kampagnen-Hashid, falls bekannt",
+            "es": "Hashid de la campaña si se conoce",
+            "fr": "Hashid de la campagne si connu",
+            "it": "Hashid della campagna se noto",
+            "ro": "Hashid-ul campaniei dacă este cunoscut"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:campaignId"
+        },
+        {
+          "name": "experimentId",
+          "as": "experimentId",
+          "description": {
+            "en": "Experiment hashid when known",
+            "de": "Experiment-Hashid, falls bekannt",
+            "es": "Hashid del experimento si se conoce",
+            "fr": "Hashid du test si connu",
+            "it": "Hashid del test se noto",
+            "ro": "Hashid-ul experimentului dacă este cunoscut"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:experimentId"
+        },
+        {
+          "name": "adId",
+          "as": "adId",
+          "description": {
+            "en": "Ad hashid when known",
+            "de": "Anzeigen-Hashid, falls bekannt",
+            "es": "Hashid del anuncio si se conoce",
+            "fr": "Hashid de l’annonce si connu",
+            "it": "Hashid dell’annuncio se noto",
+            "ro": "Hashid-ul reclamei dacă este cunoscut"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:adId"
+        },
+        {
+          "name": "meta",
+          "as": "meta",
+          "description": {
+            "en": "Optional JSON metadata",
+            "de": "Optionale JSON-Metadaten",
+            "es": "Metadatos JSON opcionales",
+            "fr": "Métadonnées JSON facultatives",
+            "it": "Metadati JSON facoltativi",
+            "ro": "Metadate JSON opționale"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false,
+          "position": "payload:meta"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "The slug of the team to operate on. Omit to use the current team.",
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "data": "out.data"
+  }
+}
