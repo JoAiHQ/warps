@@ -18,6 +18,51 @@ export const meta: Record<string, WarpExtras> = {
     category: 'productivity',
     faq: { en: [{ question: 'How do I connect a custom domain to a site?', answer: 'Pass the bare hostname, for example example.com, as the custom domain. It must be unique across teams.' }], de: [{ question: 'Wie verbinde ich eine eigene Domain mit einer Website?', answer: 'Gib den nackten Hostname an, zum Beispiel example.com. Er muss teamübergreifend eindeutig sein.' }] },
   },
+  'site-custom-domain-verify': {
+    keywords: {
+      en: ['verify custom domain', 'domain verification', 'DNS TXT verification', 'site domain'],
+      de: ['eigene Domain verifizieren', 'Domain-Verifizierung', 'DNS-TXT-Verifizierung', 'Website-Domain'],
+      es: ['verificar dominio personalizado', 'verificación de dominio', 'verificación TXT DNS', 'dominio del sitio'],
+      fr: ['vérifier domaine personnalisé', 'vérification de domaine', 'vérification TXT DNS', 'domaine du site'],
+      it: ['verifica dominio personalizzato', 'verifica dominio', 'verifica TXT DNS', 'dominio del sito'],
+      ro: ['verifică domeniul personalizat', 'verificare domeniu', 'verificare TXT DNS', 'domeniul site-ului'],
+    },
+    useCases: {
+      en: ['Confirm ownership after adding a custom domain', 'Finish setting up a site domain for sign-in and publishing', 'Troubleshoot a custom domain that is still pending'],
+      de: ['Inhaberschaft nach dem Hinzufügen einer eigenen Domain bestätigen', 'Die Einrichtung einer Website-Domain für Anmeldung und Veröffentlichung abschließen', 'Eine eigene Domain prüfen, die noch ausstehend ist'],
+      es: ['Confirmar la propiedad tras añadir un dominio personalizado', 'Terminar de configurar el dominio de un sitio para iniciar sesión y publicar', 'Revisar un dominio personalizado que sigue pendiente'],
+      fr: ['Confirmer la propriété après l’ajout d’un domaine personnalisé', 'Terminer la configuration du domaine d’un site pour la connexion et la publication', 'Vérifier un domaine personnalisé encore en attente'],
+      it: ['Confermare la proprietà dopo aver aggiunto un dominio personalizzato', 'Completare la configurazione del dominio di un sito per accesso e pubblicazione', 'Controllare un dominio personalizzato ancora in attesa'],
+      ro: ['Confirmă proprietatea după adăugarea unui domeniu personalizat', 'Finalizează configurarea domeniului unui site pentru autentificare și publicare', 'Verifică un domeniu personalizat încă în așteptare'],
+    },
+    category: 'infrastructure',
+    faq: {
+      en: [
+        { question: 'When should I verify a custom domain?', answer: 'After saving the domain on the site and adding the returned DNS TXT record or verification URL.' },
+        { question: 'What happens after verification?', answer: 'The domain becomes trusted for site sign-in and delivery once DNS points to the site host.' },
+      ],
+      de: [
+        { question: 'Wann sollte ich eine eigene Domain verifizieren?', answer: 'Nachdem du die Domain an der Website gespeichert und den zurückgegebenen DNS-TXT-Eintrag oder die Verifizierungs-URL angelegt hast.' },
+        { question: 'Was passiert nach der Verifizierung?', answer: 'Die Domain ist für Anmeldung und Auslieferung der Website freigegeben, sobald der DNS-Eintrag auf den Website-Host zeigt.' },
+      ],
+      es: [
+        { question: '¿Cuándo debo verificar un dominio personalizado?', answer: 'Después de guardar el dominio en el sitio y añadir el registro TXT DNS o la URL de verificación devueltos.' },
+        { question: '¿Qué ocurre tras la verificación?', answer: 'El dominio queda autorizado para iniciar sesión y servir el sitio cuando el DNS apunta al host del sitio.' },
+      ],
+      fr: [
+        { question: 'Quand faut-il vérifier un domaine personnalisé ?', answer: 'Après avoir enregistré le domaine sur le site et ajouté l’enregistrement TXT DNS ou l’URL de vérification fournis.' },
+        { question: 'Que se passe-t-il après la vérification ?', answer: 'Le domaine est accepté pour la connexion et la diffusion du site dès que le DNS pointe vers l’hôte du site.' },
+      ],
+      it: [
+        { question: 'Quando verificare un dominio personalizzato?', answer: 'Dopo aver salvato il dominio sul sito e aggiunto il record TXT DNS o l’URL di verifica restituiti.' },
+        { question: 'Cosa succede dopo la verifica?', answer: 'Il dominio diventa autorizzato per l’accesso e la distribuzione del sito quando il DNS punta all’host del sito.' },
+      ],
+      ro: [
+        { question: 'Când ar trebui să verific un domeniu personalizat?', answer: 'După ce salvezi domeniul pe site și adaugi înregistrarea TXT DNS sau URL-ul de verificare primite.' },
+        { question: 'Ce se întâmplă după verificare?', answer: 'Domeniul devine acceptat pentru autentificare și livrarea site-ului după ce DNS-ul indică găzduirea site-ului.' },
+      ],
+    },
+  },
   'site-delete': {
     keywords: {
       en: ['delete site', 'remove website', 'delete website record', 'remove site monitoring', 'site cleanup'],
