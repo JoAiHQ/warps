@@ -1,0 +1,277 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Record Ad Conversion",
+  "title": {
+    "en": "Record ad conversion",
+    "de": "Werbe-Conversion erfassen",
+    "es": "Registrar conversión de anuncios",
+    "fr": "Enregistrer une conversion publicitaire",
+    "it": "Registra conversione pubblicitaria",
+    "ro": "Înregistrează conversia de reclame"
+  },
+  "description": {
+    "en": "Record a first-party conversion from JoAi orders, bookings or qualified leads.",
+    "de": "Eine First-Party-Conversion aus JoAi-Bestellungen, Buchungen oder qualifizierten Leads erfassen.",
+    "es": "Registra una conversión propia de pedidos, reservas o leads cualificados de JoAi.",
+    "fr": "Enregistre une conversion propre issue des commandes, réservations ou leads qualifiés JoAi.",
+    "it": "Registra una conversione proprietaria da ordini, prenotazioni o lead qualificati JoAi.",
+    "ro": "Înregistrează o conversie proprie din comenzi, rezervări sau lead-uri calificate JoAi."
+  },
+  "bot": "Upsert a first-party conversion by externalRef and eventType. Only qualified conversions count.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Record ad conversion",
+        "de": "Werbe-Conversion erfassen",
+        "es": "Registrar conversión de anuncios",
+        "fr": "Enregistrer une conversion publicitaire",
+        "it": "Registra conversione pubblicitaria",
+        "ro": "Înregistrează conversia de reclame"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/ads/conversions",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "externalRef",
+          "as": "externalRef",
+          "description": {
+            "en": "Stable order, booking or lead reference from JoAi",
+            "de": "Stabile Bestell-, Buchungs- oder Lead-Referenz aus JoAi",
+            "es": "Referencia estable de pedido, reserva o lead de JoAi",
+            "fr": "Référence stable de commande, réservation ou lead de JoAi",
+            "it": "Riferimento stabile di ordine, prenotazione o lead da JoAi",
+            "ro": "Referință stabilă de comandă, rezervare sau lead din JoAi"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "payload:externalRef"
+        },
+        {
+          "name": "eventType",
+          "as": "eventType",
+          "description": {
+            "en": "Conversion event type, e.g. purchase, booking or lead",
+            "de": "Conversion-Event-Typ, z. B. purchase, booking oder lead",
+            "es": "Tipo de evento de conversión, p. ej. purchase, booking o lead",
+            "fr": "Type d’événement de conversion, p. ex. purchase, booking ou lead",
+            "it": "Tipo di evento di conversione, es. purchase, booking o lead",
+            "ro": "Tip de eveniment de conversie, de ex. purchase, booking sau lead"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:eventType"
+        },
+        {
+          "name": "status",
+          "as": "status",
+          "description": {
+            "en": "Status filter or target status",
+            "de": "Statusfilter oder Zielstatus",
+            "es": "Filtro o estado objetivo",
+            "fr": "Filtre ou statut cible",
+            "it": "Filtro o stato obiettivo",
+            "ro": "Filtru sau stare țintă"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:status"
+        },
+        {
+          "name": "valueCents",
+          "as": "valueCents",
+          "description": {
+            "en": "Conversion value in minor units",
+            "de": "Conversion-Wert in der kleinsten Einheit",
+            "es": "Valor de la conversión en la unidad mínima",
+            "fr": "Valeur de conversion dans l’unité minimale",
+            "it": "Valore della conversione nell’unità minima",
+            "ro": "Valoarea conversiei în unitatea minimă"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:valueCents"
+        },
+        {
+          "name": "currency",
+          "as": "currency",
+          "description": {
+            "en": "ISO currency code, e.g. EUR",
+            "de": "ISO-Währungscode, z. B. EUR",
+            "es": "Código de moneda ISO, p. ej. EUR",
+            "fr": "Code de devise ISO, p. ex. EUR",
+            "it": "Codice valuta ISO, es. EUR",
+            "ro": "Cod de monedă ISO, de ex. EUR"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:currency"
+        },
+        {
+          "name": "clickId",
+          "as": "clickId",
+          "description": {
+            "en": "Platform click ID if known",
+            "de": "Plattform-Klick-ID, falls bekannt",
+            "es": "ID de clic de la plataforma si se conoce",
+            "fr": "ID de clic de la plateforme si connu",
+            "it": "ID di clic della piattaforma se noto",
+            "ro": "ID-ul de clic al platformei dacă este cunoscut"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:clickId"
+        },
+        {
+          "name": "matchedBy",
+          "as": "matchedBy",
+          "description": {
+            "en": "How the conversion was matched, e.g. click_id or utm",
+            "de": "Wie die Conversion zugeordnet wurde, z. B. click_id oder utm",
+            "es": "Cómo se emparejó la conversión, p. ej. click_id o utm",
+            "fr": "Comment la conversion a été associée, p. ex. click_id ou utm",
+            "it": "Come è stata associata la conversione, es. click_id o utm",
+            "ro": "Cum a fost asociată conversia, de ex. click_id sau utm"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:matchedBy"
+        },
+        {
+          "name": "occurredAt",
+          "as": "occurredAt",
+          "description": {
+            "en": "When the conversion happened (ISO 8601)",
+            "de": "Wann die Conversion stattfand (ISO 8601)",
+            "es": "Cuándo ocurrió la conversión (ISO 8601)",
+            "fr": "Quand la conversion a eu lieu (ISO 8601)",
+            "it": "Quando è avvenuta la conversione (ISO 8601)",
+            "ro": "Când a avut loc conversia (ISO 8601)"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:occurredAt"
+        },
+        {
+          "name": "platform",
+          "as": "platform",
+          "description": {
+            "en": "Ad platform: meta, google, tiktok or linkedin or openai",
+            "de": "Werbeplattform: meta, google, tiktok oder linkedin or openai",
+            "es": "Plataforma de anuncios: meta, google, tiktok o linkedin or openai",
+            "fr": "Plateforme publicitaire : meta, google, tiktok ou linkedin or openai",
+            "it": "Piattaforma pubblicitaria: meta, google, tiktok o linkedin or openai",
+            "ro": "Platformă de reclame: meta, google, tiktok sau linkedin or openai"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:platform"
+        },
+        {
+          "name": "adId",
+          "as": "adId",
+          "description": {
+            "en": "Ad hashid when known",
+            "de": "Anzeigen-Hashid, falls bekannt",
+            "es": "Hashid del anuncio si se conoce",
+            "fr": "Hashid de l’annonce si connu",
+            "it": "Hashid dell’annuncio se noto",
+            "ro": "Hashid-ul reclamei dacă este cunoscut"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:adId"
+        },
+        {
+          "name": "experimentId",
+          "as": "experimentId",
+          "description": {
+            "en": "Experiment hashid from list_ad_experiments",
+            "de": "Experiment-Hashid aus list_ad_experiments",
+            "es": "Hashid del experimento de list_ad_experiments",
+            "fr": "Hashid du test depuis list_ad_experiments",
+            "it": "Hashid del test da list_ad_experiments",
+            "ro": "Hashid-ul experimentului din list_ad_experiments"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:experimentId"
+        },
+        {
+          "name": "campaignId",
+          "as": "campaignId",
+          "description": {
+            "en": "Campaign hashid from list_ad_campaigns",
+            "de": "Kampagnen-Hashid aus list_ad_campaigns",
+            "es": "Hashid de la campaña de list_ad_campaigns",
+            "fr": "Hashid de la campagne depuis list_ad_campaigns",
+            "it": "Hashid della campagna da list_ad_campaigns",
+            "ro": "Hashid-ul campaniei din list_ad_campaigns"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:campaignId"
+        },
+        {
+          "name": "meta",
+          "as": "meta",
+          "description": {
+            "en": "Optional metadata as a JSON object",
+            "de": "Optionale Metadaten als JSON-Objekt",
+            "es": "Metadatos opcionales como objeto JSON",
+            "fr": "Métadonnées facultatives sous forme d’objet JSON",
+            "it": "Metadati facoltativi come oggetto JSON",
+            "ro": "Metadate opționale ca obiect JSON"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false,
+          "position": "payload:meta"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "The slug of the team to operate on. Omit to use the current team.",
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "data": "out.data"
+  }
+}

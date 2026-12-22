@@ -1,0 +1,112 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Submit Campaign for Approval",
+  "title": {
+    "en": "Submit a campaign for approval",
+    "de": "Kampagne zur Freigabe einreichen",
+    "fr": "Soumettre une campagne pour approbation",
+    "es": "Enviar una campaña para aprobación",
+    "it": "Invia una campagna per approvazione",
+    "ro": "Trimite o campanie spre aprobare"
+  },
+  "description": {
+    "en": "Submit a WhatsApp campaign template for Meta approval. Necessary before sending WhatsApp campaigns.",
+    "de": "Reiche eine WhatsApp-Kampagnenvorlage bei Meta zur Freigabe ein. Vor dem Senden von WhatsApp-Kampagnen erforderlich.",
+    "fr": "Soumets un modèle de campagne WhatsApp à l'approbation de Meta. Nécessaire avant d'envoyer des campagnes WhatsApp.",
+    "es": "Envía una plantilla de campaña de WhatsApp a aprobación de Meta. Necesario antes de enviar campañas de WhatsApp.",
+    "it": "Invia un template di campagna WhatsApp all'approvazione di Meta. Necessario prima di inviare campagne WhatsApp.",
+    "ro": "Trimite un șablon de campanie WhatsApp spre aprobarea Meta. Necesar înainte de a trimite campanii WhatsApp."
+  },
+  "bot": "Use to submit a WhatsApp campaign draft for Meta template approval. Then refresh_campaign_approval until approved, then send_campaign.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Submit for approval",
+        "de": "Zur Freigabe einreichen",
+        "fr": "Soumettre pour approbation",
+        "es": "Enviar para aprobación",
+        "it": "Invia per approvazione",
+        "ro": "Trimite spre aprobare"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/campaigns/{{campaign_id}}/submit",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Campaign ID",
+          "as": "campaign_id",
+          "description": {
+            "en": "The hashid of the WhatsApp campaign to submit",
+            "de": "Die Hashid der einzureichenden WhatsApp-Kampagne",
+            "fr": "Le hashid de la campagne WhatsApp à soumettre",
+            "es": "El hashid de la campaña de WhatsApp a enviar",
+            "it": "L'hashid della campagna WhatsApp da inviare",
+            "ro": "Hashid-ul campaniei WhatsApp de trimis"
+          },
+          "bot": "The campaign hash ID. If the user refers to a campaign by name, list campaigns first.",
+          "type": "string",
+          "position": "url:campaign_id",
+          "source": "field",
+          "required": true,
+          "min": 1
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "fr": "Slug de l'équipe. Par défaut l'équipe actuelle.",
+            "es": "Slug del equipo. Por defecto el equipo actual.",
+            "it": "Slug del team. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei. Implicit echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ],
+      "output": {
+        "id": "out.data.id",
+        "name": "out.data.name",
+        "status": "out.data.status",
+        "externalStatus": "out.data.approval.externalStatus"
+      }
+    }
+  ],
+  "output": {
+    "CAMPAIGN_ID": "out.data.id",
+    "CAMPAIGN_NAME": "out.data.name",
+    "CAMPAIGN_STATUS": "out.data.status"
+  },
+  "messages": {
+    "success": {
+      "en": "Campaign '{{CAMPAIGN_NAME}}' status: {{CAMPAIGN_STATUS}}.",
+      "de": "Kampagne '{{CAMPAIGN_NAME}}' Status: {{CAMPAIGN_STATUS}}.",
+      "fr": "Campagne « {{CAMPAIGN_NAME}} » statut : {{CAMPAIGN_STATUS}}.",
+      "es": "Campaña «{{CAMPAIGN_NAME}}» estado: {{CAMPAIGN_STATUS}}.",
+      "it": "Campagna «{{CAMPAIGN_NAME}}» stato: {{CAMPAIGN_STATUS}}.",
+      "ro": "Campania „{{CAMPAIGN_NAME}}” stare: {{CAMPAIGN_STATUS}}."
+    },
+    "error": {
+      "en": "Failed to submit campaign: {{MESSAGE}}",
+      "de": "Kampagne konnte nicht eingereicht werden: {{MESSAGE}}",
+      "fr": "Échec de la soumission : {{MESSAGE}}",
+      "es": "No se pudo enviar la campaña: {{MESSAGE}}",
+      "it": "Invio della campagna non riuscito: {{MESSAGE}}",
+      "ro": "Trimiterea campaniei a eșuat: {{MESSAGE}}"
+    }
+  }
+}

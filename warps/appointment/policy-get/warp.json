@@ -6,10 +6,14 @@
     "de": "Terminrichtlinie anzeigen"
   },
   "description": {
-    "en": "View the appointment booking policy for your team: availability, buffer times, notice periods, and configured services.",
-    "de": "Zeige die Terminbuchungsrichtlinie deines Teams: Verfügbarkeit, Pufferzeiten, Vorlaufzeiten und konfigurierte Services."
+    "en": "View the appointment booking policy for a team or place: availability, buffer times, notice periods, booking rules, capacity, deposits, notifications and configured services.",
+    "de": "Zeige die Terminbuchungsrichtlinie eines Teams oder Ortes: Verfügbarkeit, Pufferzeiten, Vorlaufzeiten, Buchungsregeln, Kapazität, Anzahlungen, Benachrichtigungen und konfigurierte Services.",
+    "es": "Consulta la política de reservas de un equipo o ubicación: disponibilidad, márgenes, aviso mínimo, reglas, capacidad, depósitos, notificaciones y servicios.",
+    "fr": "Consultez la politique de réservation d’une équipe ou d’un lieu : disponibilités, marges, délais, règles, capacité, acomptes, notifications et services configurés.",
+    "it": "Visualizza la politica di prenotazione di team o sede: disponibilità, buffer, preavviso, regole, capacità, acconti, notifiche e servizi configurati.",
+    "ro": "Vezi politica de rezervare a echipei sau locației: disponibilitate, buffere, termen minim, reguli, capacitate, avansuri, notificări și servicii configurate."
   },
-  "bot": "Use this when the user wants to see the appointment policy, availability, buffer times, or booking rules.",
+  "bot": "Use this to inspect the appointment policy, availability, buffer times, booking rules, capacity, deposits, notifications or services for a team or a specific place.",
   "vars": {
     "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
     "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
@@ -26,10 +30,11 @@
         "de": "Richtlinie anzeigen"
       },
       "destination": {
-        "url": "INJECT:API_BASE/v1/teams/{{JOAI_TEAM_SLUG}}/appointments/policy",
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/appointments/policy?place={{place}}",
         "method": "GET",
         "headers": {
-          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}"
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
         }
       },
       "inputs": [
@@ -40,14 +45,35 @@
           "source": "field",
           "required": false,
           "default": "{{JOAI_TEAM_SLUG}}",
+          "position": "url:team",
           "description": {
             "en": "Team slug for this action. Defaults to the current team.",
-            "de": "Team-Slug für diese Aktion. Standardmäßig das aktuelle Team."
+            "de": "Team-Slug für diese Aktion. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo para esta acción. Por defecto el equipo actual.",
+            "fr": "Slug de l’équipe pour cette action. Par défaut l’équipe actuelle.",
+            "it": "Slug del team per questa azione. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei pentru această acțiune. Implicit echipa curentă."
           },
           "bot": "The slug of the team whose appointment policy to fetch. Omit to use the current team."
+        },
+        {
+          "name": "Place",
+          "as": "place",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "query:place",
+          "description": {
+            "en": "Optional place slug or ID. Defaults to the primary bookable place.",
+            "de": "Optionaler Ort-Slug oder ID. Standardmäßig der primäre buchbare Ort.",
+            "es": "Slug o ID opcional de la ubicación. Por defecto la ubicación reservable principal.",
+            "fr": "Slug ou ID facultatif du lieu. Par défaut le lieu réservable principal.",
+            "it": "Slug o ID facoltativo della sede. Predefinito la sede prenotabile principale.",
+            "ro": "Slug sau ID opțional al locației. Implicit locația rezervabilă principală."
+          }
         }
       ]
     }
   ],
-  "ui": "https://raw.githubusercontent.com/JoAiHQ/warps/main/warps/appointment/policy-get/chatapp.a24fed8f.dist.html"
+  "ui": "https://raw.githubusercontent.com/JoAiHQ/warps/dev/warps/appointment/policy-get/chatapp.d5bb4fbc.dist.html"
 }

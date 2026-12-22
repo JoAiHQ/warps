@@ -1,0 +1,133 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Update Service Resource Requirements",
+  "title": {
+    "en": "Save service resource requirements",
+    "de": "Ressourcenanforderungen einer Dienstleistung speichern",
+    "es": "Guardar requisitos de recursos del servicio",
+    "fr": "Enregistrer les ressources requises du service",
+    "it": "Salva i requisiti risorse del servizio",
+    "ro": "Salvează cerințele de resurse ale serviciului"
+  },
+  "description": {
+    "en": "Replace the booking resource requirements for a service. Use an empty array to clear them.",
+    "de": "Ersetze die Buchungsressourcenanforderungen einer Dienstleistung. Eine leere Liste entfernt sie.",
+    "es": "Reemplaza los requisitos de recursos de reserva de un servicio. Usa una lista vacía para borrarlos.",
+    "fr": "Remplacez les ressources de réservation requises d’un service. Utilisez une liste vide pour les effacer.",
+    "it": "Sostituisci i requisiti di risorse di prenotazione di un servizio. Usa un array vuoto per rimuoverli.",
+    "ro": "Înlocuiește cerințele de resurse de rezervare pentru un serviciu. Folosește un array gol pentru a le șterge."
+  },
+  "bot": "Use this to set which resources a service needs, e.g. [{resourceKind:'practitioner',quantity:1},{resourceKind:'room',quantity:1}], or a specific resourceId. Pass an empty array to clear requirements.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Save requirements",
+        "de": "Anforderungen speichern",
+        "es": "Guardar requisitos",
+        "fr": "Enregistrer les exigences",
+        "it": "Salva requisiti",
+        "ro": "Salvează cerințele"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/services/{{service_id}}/resource-requirements?place={{place}}",
+        "method": "PUT",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Service ID",
+          "as": "service_id",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "The hashid of the service",
+            "de": "Die Hashid der Dienstleistung",
+            "es": "El hashid del servicio",
+            "fr": "Le hashid du service",
+            "it": "L’hashid del servizio",
+            "ro": "Hashid-ul serviciului"
+          },
+          "position": "url:service_id",
+          "min": 1
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Team slug of the service. Defaults to the current team.",
+            "de": "Team-Slug der Dienstleistung. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo del servicio. Por defecto el equipo actual.",
+            "fr": "Slug de l’équipe du service. Par défaut l’équipe actuelle.",
+            "it": "Slug del team del servizio. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei serviciului. Implicit echipa curentă."
+          },
+          "default": "{{JOAI_TEAM_SLUG}}"
+        },
+        {
+          "name": "Place",
+          "as": "place",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Optional place slug or ID. Defaults to the primary bookable place.",
+            "de": "Optionaler Ort-Slug oder ID. Standardmäßig der primäre buchbare Ort.",
+            "es": "Slug o ID opcional de la ubicación. Por defecto la ubicación reservable principal.",
+            "fr": "Slug ou ID facultatif du lieu. Par défaut le lieu réservable principal.",
+            "it": "Slug o ID facoltativo della sede. Predefinito la sede prenotabile principale.",
+            "ro": "Slug sau ID opțional al locației. Implicit locația rezervabilă principală."
+          }
+        },
+        {
+          "name": "Requirements",
+          "as": "requirements",
+          "type": "json",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "JSON array of requirements: [{resourceKind, resourceId, quantity, required, matchMode, sort}]",
+            "de": "JSON-Array der Anforderungen: [{resourceKind, resourceId, quantity, required, matchMode, sort}]",
+            "es": "Array JSON de requisitos: [{resourceKind, resourceId, quantity, required, matchMode, sort}]",
+            "fr": "Tableau JSON des exigences : [{resourceKind, resourceId, quantity, required, matchMode, sort}]",
+            "it": "Array JSON di requisiti: [{resourceKind, resourceId, quantity, required, matchMode, sort}]",
+            "ro": "Array JSON de cerințe: [{resourceKind, resourceId, quantity, required, matchMode, sort}]"
+          }
+        }
+      ]
+    }
+  ],
+  "output": {
+    "requirements": "out.data"
+  },
+  "messages": {
+    "success": {
+      "en": "Service resource requirements saved.",
+      "de": "Ressourcenanforderungen gespeichert.",
+      "es": "Requisitos de recursos guardados.",
+      "fr": "Ressources requises enregistrées.",
+      "it": "Requisiti risorse salvati.",
+      "ro": "Cerințele de resurse au fost salvate."
+    },
+    "error": {
+      "en": "Failed to save service resource requirements: {{MESSAGE}}",
+      "de": "Ressourcenanforderungen konnten nicht gespeichert werden: {{MESSAGE}}",
+      "es": "No se pudieron guardar los requisitos de recursos: {{MESSAGE}}",
+      "fr": "Impossible d’enregistrer les ressources requises : {{MESSAGE}}",
+      "it": "Impossibile salvare i requisiti risorse: {{MESSAGE}}",
+      "ro": "Cerințele de resurse nu au putut fi salvate: {{MESSAGE}}"
+    }
+  }
+}

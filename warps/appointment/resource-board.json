@@ -1,0 +1,123 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "Appointments: Booking Board",
+  "title": {
+    "en": "Booking board",
+    "de": "Buchungsboard",
+    "es": "Tablero de reservas",
+    "fr": "Tableau des réservations",
+    "it": "Tabellone prenotazioni",
+    "ro": "Tablou rezervări"
+  },
+  "description": {
+    "en": "Get the booking board for a day with bookings, resources, areas, waitlist entries and place context.",
+    "de": "Buchungsboard für einen Tag mit Buchungen, Ressourcen, Bereichen, Wartelisteneinträgen und Ortskontext abrufen.",
+    "es": "Obtén el tablero de reservas de un día con reservas, recursos, zonas, lista de espera y ubicación.",
+    "fr": "Récupérez le tableau des réservations d’une journée avec réservations, ressources, zones, liste d’attente et lieu.",
+    "it": "Ottieni il tabellone prenotazioni di un giorno con prenotazioni, risorse, aree, lista d’attesa e sede.",
+    "ro": "Obține tabloul rezervărilor pentru o zi cu rezervări, resurse, zone, lista de așteptare și locația."
+  },
+  "bot": "Use this to review a day’s bookings, arrivals, resource assignments, waitlist entries, free resources and the spatial resource map. Pass place for multi-location teams.",
+  "vars": {
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Load host view",
+        "de": "Empfang laden",
+        "es": "Cargar recepción",
+        "fr": "Charger l’accueil",
+        "it": "Carica host",
+        "ro": "Încarcă recepția"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/appointments/board?date={{date}}&place={{place}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Team slug. Defaults to the current team.",
+            "fr": "Team slug. Defaults to the current team.",
+            "it": "Team slug. Defaults to the current team.",
+            "ro": "Team slug. Defaults to the current team."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "position": "url:team"
+        },
+        {
+          "name": "Date",
+          "as": "date",
+          "description": {
+            "en": "Day in YYYY-MM-DD format. Defaults to today.",
+            "de": "Tag im Format YYYY-MM-DD. Standardmäßig heute.",
+            "es": "Día en formato YYYY-MM-DD. Por defecto hoy.",
+            "fr": "Jour au format YYYY-MM-DD. Par défaut aujourd’hui.",
+            "it": "Giorno in formato YYYY-MM-DD. Predefinito oggi.",
+            "ro": "Zi în format YYYY-MM-DD. Implicit astăzi."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Place",
+          "as": "place",
+          "description": {
+            "en": "Optional place slug or ID. Defaults to the primary bookable place.",
+            "de": "Optionaler Ort-Slug oder ID. Standardmäßig der primäre buchbare Ort.",
+            "es": "Slug o ID opcional de la ubicación. Por defecto la ubicación reservable principal.",
+            "fr": "Slug ou ID facultatif du lieu. Par défaut le lieu réservable principal.",
+            "it": "Slug o ID facoltativo della sede. Predefinito la sede prenotabile principale.",
+            "ro": "Slug sau ID opțional al locației. Implicit locația rezervabilă principală."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "output": {
+    "date": "out.data.date",
+    "timezone": "out.data.timezone",
+    "place": "out.data.place",
+    "areas": "out.data.areas",
+    "resources": "out.data.resources",
+    "bookings": "out.data.bookings",
+    "waitlist": "out.data.waitlist"
+  },
+  "messages": {
+    "error": {
+      "en": "Failed to load booking board: {{MESSAGE}}",
+      "de": "Buchungsboard konnte nicht geladen werden: {{MESSAGE}}",
+      "es": "No se pudo cargar el tablero de reservas: {{MESSAGE}}",
+      "fr": "Impossible de charger le tableau des réservations : {{MESSAGE}}",
+      "it": "Impossibile caricare il tabellone prenotazioni: {{MESSAGE}}",
+      "ro": "Tabloul rezervărilor nu a putut fi încărcat: {{MESSAGE}}"
+    },
+    "success": {
+      "en": "Host view loaded.",
+      "de": "Empfangsansicht geladen.",
+      "es": "Vista de recepción cargada.",
+      "fr": "Vue accueil chargée.",
+      "it": "Vista host caricata.",
+      "ro": "Vista recepției încărcată."
+    }
+  }
+}

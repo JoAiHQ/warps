@@ -1,0 +1,134 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "Appointments: Update Booking Layout",
+  "title": {
+    "en": "Update booking layout",
+    "de": "Buchungsressourcen aktualisieren",
+    "es": "Actualizar configuración de reservas",
+    "fr": "Mettre à jour la configuration des réservations",
+    "it": "Aggiorna configurazione prenotazioni",
+    "ro": "Actualizează configurația rezervărilor"
+  },
+  "description": {
+    "en": "Replace the booking areas and resources for a place. Resources omitted from the layout are removed or deactivated if they have booking history.",
+    "de": "Bereiche und Buchungsressourcen eines Ortes ersetzen. Nicht enthaltene Ressourcen werden entfernt oder bei Buchungshistorie deaktiviert.",
+    "es": "Reemplaza las zonas y recursos de reserva de una ubicación. Los recursos omitidos se eliminan o desactivan si tienen historial.",
+    "fr": "Remplace les zones et ressources de réservation d’un lieu. Les ressources omises sont supprimées ou désactivées si elles ont un historique.",
+    "it": "Sostituisci aree e risorse di prenotazione di una sede. Le risorse omesse vengono rimosse o disattivate se hanno storico prenotazioni.",
+    "ro": "Înlocuiește zonele și resursele de rezervare pentru o locație. Resursele omise sunt șterse sau dezactivate dacă au istoric de rezervări."
+  },
+  "bot": "Use this to configure booking areas, floor levels, resources, shapes, rotation, capacities, join groups, assigned team members and normalized spatial map coordinates (x, y, width, height).",
+  "vars": {
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Save booking layout",
+        "de": "Buchungskonfiguration speichern",
+        "es": "Guardar configuración de reservas",
+        "fr": "Enregistrer la configuration des réservations",
+        "it": "Salva configurazione prenotazioni",
+        "ro": "Salvează configurația rezervărilor"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/appointments/resources",
+        "method": "PUT",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut l’équipe actuelle.",
+            "it": "Slug del team. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei. Implicit echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "position": "url:team"
+        },
+        {
+          "name": "Place",
+          "as": "place",
+          "description": {
+            "en": "Optional place slug or ID. Defaults to the primary bookable place.",
+            "de": "Optionaler Ort-Slug oder ID. Standardmäßig der primäre buchbare Ort.",
+            "es": "Slug o ID opcional de la ubicación. Por defecto la ubicación reservable principal.",
+            "fr": "Slug ou ID facultatif du lieu. Par défaut le lieu réservable principal.",
+            "it": "Slug o ID facoltativo della sede. Predefinito la sede prenotabile principale.",
+            "ro": "Slug sau ID opțional al locației. Implicit locația rezervabilă principală."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Areas",
+          "as": "areas",
+          "description": {
+            "en": "JSON array of areas: [{id?, clientKey?, name, sort?, level?, active?, x?, y?, width?, height?}]",
+            "de": "JSON-Array von Bereichen: [{id?, clientKey?, name, sort?, level?, active?, x?, y?, width?, height?}]",
+            "es": "Array JSON de zonas: [{id?, clientKey?, name, sort?, level?, active?, x?, y?, width?, height?}]",
+            "fr": "Tableau JSON de zones : [{id?, clientKey?, name, sort?, level?, active?, x?, y?, width?, height?}]",
+            "it": "Array JSON di aree: [{id?, clientKey?, name, sort?, level?, active?, x?, y?, width?, height?}]",
+            "ro": "Array JSON de zone: [{id?, clientKey?, name, sort?, level?, active?, x?, y?, width?, height?}]"
+          },
+          "type": "json",
+          "source": "field",
+          "required": true
+        },
+        {
+          "name": "Resources",
+          "as": "resources",
+          "description": {
+            "en": "JSON array of resources: [{id?, label, kind?, shape?, rotation?, areaId?, areaKey?, userId?, minCapacity?, maxCapacity, combinable?, joinGroup?, active?, sort?, x?, y?, width?, height?}]",
+            "de": "JSON-Array von Ressourcen: [{id?, label, kind?, shape?, rotation?, areaId?, areaKey?, userId?, minCapacity?, maxCapacity, combinable?, joinGroup?, active?, sort?, x?, y?, width?, height?}]",
+            "es": "Array JSON de recursos: [{id?, label, kind?, shape?, rotation?, areaId?, areaKey?, userId?, minCapacity?, maxCapacity, combinable?, joinGroup?, active?, sort?, x?, y?, width?, height?}]",
+            "fr": "Tableau JSON de ressources : [{id?, label, kind?, shape?, rotation?, areaId?, areaKey?, userId?, minCapacity?, maxCapacity, combinable?, joinGroup?, active?, sort?, x?, y?, width?, height?}]",
+            "it": "Array JSON di risorse: [{id?, label, kind?, shape?, rotation?, areaId?, areaKey?, userId?, minCapacity?, maxCapacity, combinable?, joinGroup?, active?, sort?, x?, y?, width?, height?}]",
+            "ro": "Array JSON de resurse: [{id?, label, kind?, shape?, rotation?, areaId?, areaKey?, userId?, minCapacity?, maxCapacity, combinable?, joinGroup?, active?, sort?, x?, y?, width?, height?}]"
+          },
+          "type": "json",
+          "source": "field",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "output": {
+    "place": "out.data.place",
+    "areas": "out.data.areas",
+    "resources": "out.data.resources"
+  },
+  "messages": {
+    "error": {
+      "en": "Failed to save booking layout: {{MESSAGE}}",
+      "de": "Buchungsressourcen konnten nicht gespeichert werden: {{MESSAGE}}",
+      "es": "No se pudo guardar la configuración de reservas: {{MESSAGE}}",
+      "fr": "Impossible d’enregistrer la configuration des réservations : {{MESSAGE}}",
+      "it": "Impossibile salvare la configurazione delle prenotazioni: {{MESSAGE}}",
+      "ro": "Configurația rezervărilor nu a putut fi salvată: {{MESSAGE}}"
+    },
+    "success": {
+      "en": "Booking layout saved.",
+      "de": "Buchungsressourcen gespeichert.",
+      "es": "Configuración de reservas guardada.",
+      "fr": "Configuration des réservations enregistrée.",
+      "it": "Configurazione prenotazioni salvata.",
+      "ro": "Configurația rezervărilor a fost salvată."
+    }
+  }
+}

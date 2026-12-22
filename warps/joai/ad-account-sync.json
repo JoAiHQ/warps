@@ -1,0 +1,117 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Sync Ad Account",
+  "title": {
+    "en": "Sync ad account",
+    "de": "Werbekonto abgleichen",
+    "es": "Sincronizar cuenta de anuncios",
+    "fr": "Synchroniser un compte publicitaire",
+    "it": "Sincronizza account pubblicitario",
+    "ro": "Sincronizează contul de reclame"
+  },
+  "description": {
+    "en": "Pull daily ad-level metrics for an ad account.",
+    "de": "Tägliche Anzeigen-Metriken eines Werbekontos abrufen.",
+    "es": "Obtener métricas diarias por anuncio de una cuenta.",
+    "fr": "Récupérer les métriques quotidiennes par annonce d’un compte.",
+    "it": "Scarica le metriche giornaliere per annuncio di un account.",
+    "ro": "Preia metricile zilnice pe reclame ale unui cont."
+  },
+  "bot": "Sync metrics from the ad platform for a period. Unmatched ads are skipped.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Sync ad account",
+        "de": "Werbekonto abgleichen",
+        "es": "Sincronizar cuenta de anuncios",
+        "fr": "Synchroniser un compte publicitaire",
+        "it": "Sincronizza account pubblicitario",
+        "ro": "Sincronizează contul de reclame"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/ads/accounts/{{account_id}}/sync",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Account ID",
+          "as": "account_id",
+          "description": {
+            "en": "account_id",
+            "de": "account_id",
+            "es": "account_id",
+            "fr": "account_id",
+            "it": "account_id",
+            "ro": "account_id"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:account_id"
+        },
+        {
+          "name": "from",
+          "as": "from",
+          "description": {
+            "en": "Period start date (YYYY-MM-DD)",
+            "de": "Zeitraumstart (JJJJ-MM-TT)",
+            "es": "Fecha de inicio del periodo (AAAA-MM-DD)",
+            "fr": "Date de début de période (AAAA-MM-JJ)",
+            "it": "Data di inizio periodo (AAAA-MM-GG)",
+            "ro": "Data de început a perioadei (AAAA-LL-ZZ)"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:from"
+        },
+        {
+          "name": "to",
+          "as": "to",
+          "description": {
+            "en": "Period end date (YYYY-MM-DD)",
+            "de": "Zeitraumende (JJJJ-MM-TT)",
+            "es": "Fecha de fin del periodo (AAAA-MM-DD)",
+            "fr": "Date de fin de période (AAAA-MM-JJ)",
+            "it": "Data di fine periodo (AAAA-MM-GG)",
+            "ro": "Data de sfârșit a perioadei (AAAA-LL-ZZ)"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:to"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "The slug of the team to operate on. Omit to use the current team.",
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "data": "out.data"
+  }
+}

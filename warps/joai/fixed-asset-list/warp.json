@@ -1,0 +1,191 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: List Fixed Assets",
+  "title": {
+    "en": "List fixed assets",
+    "de": "Anlagen anzeigen",
+    "fr": "Lister les immobilisations",
+    "es": "Listar inmovilizado",
+    "it": "Elenca cespiti",
+    "ro": "Listează activele"
+  },
+  "description": {
+    "en": "List the fixed asset register for a team with book values and depreciation for a fiscal year.",
+    "de": "Das Anlagenverzeichnis eines Teams mit Buchwerten und AfA für ein Geschäftsjahr anzeigen.",
+    "fr": "Liste le registre des immobilisations d’une équipe avec valeurs comptables et amortissements pour un exercice.",
+    "es": "Lista el registro de inmovilizado de un equipo con valores contables y amortización de un ejercicio.",
+    "it": "Elenca il registro cespiti di un team con valori contabili e ammortamenti per un esercizio.",
+    "ro": "Listează registrul activelor unei echipe cu valorile contabile și amortizarea pentru un exercițiu."
+  },
+  "bot": "Use when the user wants the asset list, the Anlagenverzeichnis, or book values of fixed assets for a year.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "List fixed assets",
+        "de": "Anlagen anzeigen",
+        "fr": "Lister les immobilisations",
+        "es": "Listar inmovilizado",
+        "it": "Elenca cespiti",
+        "ro": "Listează activele"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/fixed-assets?fiscalYear={{fiscalYear}}&category={{category}}&status={{status}}&search={{search}}&page={{page}}&perPage={{perPage}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Fiscal year",
+          "as": "fiscalYear",
+          "type": "number",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Fiscal year (YYYY)",
+            "de": "Geschäftsjahr (JJJJ)",
+            "fr": "Exercice (AAAA)",
+            "es": "Ejercicio (AAAA)",
+            "it": "Esercizio (AAAA)",
+            "ro": "Exercițiu (AAAA)"
+          },
+          "bot": "Fiscal year between 2000 and 2100.",
+          "position": "query"
+        },
+        {
+          "name": "Category",
+          "as": "category",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Asset category: hardware, furniture, machinery, vehicles, software or gwg",
+            "de": "Anlagekategorie: hardware, furniture, machinery, vehicles, software oder gwg",
+            "fr": "Catégorie : hardware, furniture, machinery, vehicles, software ou gwg",
+            "es": "Categoría: hardware, furniture, machinery, vehicles, software o gwg",
+            "it": "Categoria: hardware, furniture, machinery, vehicles, software o gwg",
+            "ro": "Categorie: hardware, furniture, machinery, vehicles, software sau gwg"
+          },
+          "bot": "Optional category filter.",
+          "position": "query",
+          "options": [
+            "hardware",
+            "furniture",
+            "machinery",
+            "vehicles",
+            "software",
+            "gwg"
+          ]
+        },
+        {
+          "name": "Status",
+          "as": "status",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Status filter: active or disposed",
+            "de": "Statusfilter: active oder disposed",
+            "fr": "Filtre de statut : active ou disposed",
+            "es": "Filtro de estado: active o disposed",
+            "it": "Filtro stato: active o disposed",
+            "ro": "Filtru de stare: active sau disposed"
+          },
+          "bot": "Optional status filter.",
+          "position": "query",
+          "options": [
+            "active",
+            "disposed"
+          ]
+        },
+        {
+          "name": "Search",
+          "as": "search",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Search in number, name and vendor",
+            "de": "Suche in Nummer, Bezeichnung und Lieferant",
+            "fr": "Recherche dans le numéro, le nom et le fournisseur",
+            "es": "Buscar en número, nombre y proveedor",
+            "it": "Cerca in numero, nome e fornitore",
+            "ro": "Caută în număr, nume și furnizor"
+          },
+          "bot": "Optional text search.",
+          "position": "query"
+        },
+        {
+          "name": "Page",
+          "as": "page",
+          "type": "number",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Page number (default 1)",
+            "de": "Seitennummer (Standard 1)",
+            "fr": "Numéro de page (par défaut 1)",
+            "es": "Número de página (por defecto 1)",
+            "it": "Numero pagina (predefinito 1)",
+            "ro": "Numărul paginii (implicit 1)"
+          },
+          "bot": "1-based page number.",
+          "position": "query",
+          "default": "1"
+        },
+        {
+          "name": "Per page",
+          "as": "perPage",
+          "type": "number",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Results per page (max 100)",
+            "de": "Ergebnisse pro Seite (max. 100)",
+            "fr": "Résultats par page (max 100)",
+            "es": "Resultados por página (máx. 100)",
+            "it": "Risultati per pagina (max 100)",
+            "ro": "Rezultate pe pagină (max. 100)"
+          },
+          "bot": "Page size, max 100.",
+          "position": "query",
+          "default": "50"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "type": "string",
+          "position": "url:team",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "description": {
+            "en": "Team slug for this action. Defaults to the current team.",
+            "de": "Team-Slug für diese Aktion. Standardmäßig das aktuelle Team.",
+            "fr": "Slug de l’équipe pour cette action. Par défaut, l’équipe actuelle.",
+            "es": "Slug del equipo para esta acción. Por defecto, el equipo actual.",
+            "it": "Slug del team per questa azione. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei pentru această acțiune. Implicit echipa curentă."
+          },
+          "bot": "The slug of the team to operate on. Omit to use the current team."
+        }
+      ],
+      "output": {
+        "assets": "out.data",
+        "assetsCount": "out.data.length"
+      }
+    }
+  ],
+  "output": {
+    "FIXED_ASSETS": "out.data",
+    "FIXED_ASSETS_COUNT": "out.data.length"
+  },
+  "ui": "https://raw.githubusercontent.com/JoAiHQ/warps/dev/warps/joai/fixed-asset-list/chatapp.43b3fffb.dist.html"
+}

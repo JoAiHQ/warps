@@ -1,0 +1,171 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: List Campaign Recipients",
+  "title": {
+    "en": "List campaign recipients",
+    "de": "Kampagnen-Empfänger anzeigen",
+    "fr": "Lister les destinataires d’une campagne",
+    "es": "Listar destinatarios de una campaña",
+    "it": "Elenca i destinatari di una campagna",
+    "ro": "Listează destinatarii campaniei"
+  },
+  "description": {
+    "en": "View paginated recipients for a campaign with their delivery status, skip reason, and retryability.",
+    "de": "Zeige paginierte Empfänger einer Kampagne mit Zustellstatus, Überspringungsgrund und Wiederholbarkeit.",
+    "fr": "Affiche les destinataires paginés d’une campagne avec leur statut d’envoi, motif d’ignorance et possibilité de nouvel essai.",
+    "es": "Muestra los destinatarios paginados de una campaña con su estado de envío, motivo de omisión y posibilidad de reintento.",
+    "it": "Mostra i destinatari impaginati di una campagna con stato di invio, motivo di salto e possibilità di ritentativo.",
+    "ro": "Afișează destinatarii unei campanii, paginați, cu starea trimiterii, motivul omiterii și posibilitatea de reîncercare."
+  },
+  "bot": "Use to inspect individual recipients of a campaign, including failed or skipped recipients before retrying. Filter by status when needed.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "List recipients",
+        "de": "Empfänger anzeigen",
+        "fr": "Lister les destinataires",
+        "es": "Listar destinatarios",
+        "it": "Elenca destinatari",
+        "ro": "Listează destinatarii"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/campaigns/{{campaign_id}}/recipients?status={{status}}&page={{page}}&perPage={{perPage}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Campaign ID",
+          "as": "campaign_id",
+          "description": {
+            "en": "The hashid of the campaign",
+            "de": "Die Hashid der Kampagne",
+            "fr": "Le hashid de la campagne",
+            "es": "El hashid de la campaña",
+            "it": "L'hashid della campagna",
+            "ro": "Hashid-ul campaniei"
+          },
+          "bot": "The campaign hash ID. If the user refers to a campaign by name, list campaigns first to find the matching ID.",
+          "type": "string",
+          "position": "url:campaign_id",
+          "source": "field",
+          "required": true,
+          "min": 1
+        },
+        {
+          "name": "Status",
+          "as": "status",
+          "description": {
+            "en": "Filter recipients by delivery status",
+            "de": "Empfänger nach Zustellstatus filtern",
+            "fr": "Filtrer les destinataires par statut",
+            "es": "Filtrar destinatarios por estado",
+            "it": "Filtra i destinatari per stato",
+            "ro": "Filtrează destinatarii după starea trimiterii"
+          },
+          "type": "string",
+          "position": "query",
+          "source": "field",
+          "required": false,
+          "options": {
+            "pending": "Pending",
+            "sent": "Sent",
+            "failed": "Failed",
+            "skipped": "Skipped"
+          }
+        },
+        {
+          "name": "Page",
+          "as": "page",
+          "description": {
+            "en": "Page number (default 1)",
+            "de": "Seitennummer (Standard 1)",
+            "fr": "Numéro de page (par défaut 1)",
+            "es": "Número de página (por defecto 1)",
+            "it": "Numero di pagina (predefinito 1)",
+            "ro": "Numărul paginii (implicit 1)"
+          },
+          "type": "uint16",
+          "position": "query",
+          "source": "field",
+          "required": false,
+          "min": 1
+        },
+        {
+          "name": "Per Page",
+          "as": "perPage",
+          "description": {
+            "en": "Results per page (default 25, max 100)",
+            "de": "Ergebnisse pro Seite (Standard 25, max. 100)",
+            "fr": "Résultats par page (par défaut 25, max 100)",
+            "es": "Resultados por página (por defecto 25, máx. 100)",
+            "it": "Risultati per pagina (predefinito 25, max 100)",
+            "ro": "Rezultate pe pagină (implicit 25, max 100)"
+          },
+          "type": "uint16",
+          "position": "query",
+          "source": "field",
+          "required": false,
+          "min": 1,
+          "max": 100
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "fr": "Slug de l’équipe. Par défaut l’équipe actuelle.",
+            "es": "Slug del equipo. Por defecto el equipo actual.",
+            "it": "Slug del team. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei. Implicit echipa curentă."
+          },
+          "bot": "The slug of the team the campaign belongs to. Omit to use the current team.",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ],
+      "output": {
+        "recipients": "out.data",
+        "total": "out.meta.total",
+        "currentPage": "out.meta.currentPage",
+        "lastPage": "out.meta.lastPage"
+      }
+    }
+  ],
+  "output": {
+    "RECIPIENTS": "out.data",
+    "TOTAL": "out.meta.total",
+    "CURRENT_PAGE": "out.meta.currentPage",
+    "LAST_PAGE": "out.meta.lastPage"
+  },
+  "messages": {
+    "success": {
+      "en": "Recipients loaded.",
+      "de": "Empfänger geladen.",
+      "fr": "Destinataires chargés.",
+      "es": "Destinatarios cargados.",
+      "it": "Destinatari caricati.",
+      "ro": "Destinatarii au fost încărcați."
+    },
+    "error": {
+      "en": "Failed to list recipients: {{MESSAGE}}",
+      "de": "Empfänger konnten nicht geladen werden: {{MESSAGE}}",
+      "fr": "Échec du chargement des destinataires : {{MESSAGE}}",
+      "es": "No se pudieron listar los destinatarios: {{MESSAGE}}",
+      "it": "Impossibile elencare i destinatari: {{MESSAGE}}",
+      "ro": "Listarea destinatarilor a eșuat: {{MESSAGE}}"
+    }
+  }
+}

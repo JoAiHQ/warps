@@ -1,0 +1,205 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "Appointments: Join Waitlist",
+  "title": {
+    "en": "Join waitlist",
+    "de": "Warteliste beitreten",
+    "es": "Unirse a lista de espera",
+    "fr": "Rejoindre la liste d’attente",
+    "it": "Entra in lista d’attesa",
+    "ro": "Intră pe lista de așteptare"
+  },
+  "description": {
+    "en": "Add a guest to the waitlist for a preferred date and time when no suitable resource is available. Returns a manage URL for self-service.",
+    "de": "Einen Gast für Wunschdatum und -zeit auf die Warteliste setzen, wenn keine passende Ressource frei ist. Gibt eine Verwaltungs-URL zurück.",
+    "es": "Añade un huésped a la lista de espera para una fecha y hora preferidas. Devuelve una URL de gestión.",
+    "fr": "Ajoutez un client à la liste d’attente pour une date et heure souhaitées. Renvoie une URL de gestion.",
+    "it": "Aggiungi un ospite alla lista d’attesa per data e ora preferite. Restituisce un URL di gestione.",
+    "ro": "Adaugă un oaspete pe lista de așteptare pentru data și ora preferate. Returnează un URL de gestionare."
+  },
+  "bot": "Use this when no acceptable slot is available. Collect guest name, group size, contact (phone or email), preferred date and optional time and place.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Join waitlist",
+        "de": "Warteliste beitreten",
+        "es": "Apuntarse",
+        "fr": "Rejoindre",
+        "it": "Iscriviti",
+        "ro": "Mă înscriu"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/agents/{{JOAI_AGENT_UUID}}/appointments/waitlist",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Place",
+          "as": "place",
+          "description": {
+            "en": "Optional place slug or ID. Defaults to the primary bookable place.",
+            "de": "Optionaler Ort-Slug oder ID. Standardmäßig der primäre buchbare Ort.",
+            "es": "Slug o ID opcional de la ubicación. Por defecto la ubicación reservable principal.",
+            "fr": "Slug ou ID facultatif du lieu. Par défaut le lieu réservable principal.",
+            "it": "Slug o ID facoltativo della sede. Predefinito la sede prenotabile principale.",
+            "ro": "Slug sau ID opțional al locației. Implicit locația rezervabilă principală."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Guest Name",
+          "as": "guestName",
+          "description": {
+            "en": "Name of the guest",
+            "de": "Name des Gastes",
+            "es": "Nombre del cliente",
+            "fr": "Nom du client",
+            "it": "Nome dell’ospite",
+            "ro": "Numele oaspetelui"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true
+        },
+        {
+          "name": "Group Size",
+          "as": "groupSize",
+          "description": {
+            "en": "Number of guests or attendees",
+            "de": "Anzahl der Gäste oder Teilnehmer",
+            "es": "Número de huéspedes o asistentes",
+            "fr": "Nombre de clients ou participants",
+            "it": "Numero di ospiti o partecipanti",
+            "ro": "Număr de oaspeți sau participanți"
+          },
+          "type": "number",
+          "source": "field",
+          "required": true
+        },
+        {
+          "name": "Preferred Date",
+          "as": "preferredDate",
+          "description": {
+            "en": "Date in YYYY-MM-DD format",
+            "de": "Datum im Format JJJJ-MM-TT",
+            "es": "Fecha en formato AAAA-MM-DD",
+            "fr": "Date au format AAAA-MM-JJ",
+            "it": "Data in formato AAAA-MM-GG",
+            "ro": "Data în format AAAA-LL-ZZ"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true
+        },
+        {
+          "name": "Guest Phone",
+          "as": "guestPhone",
+          "description": {
+            "en": "Guest phone number",
+            "de": "Telefonnummer des Gastes",
+            "es": "Teléfono del cliente",
+            "fr": "Téléphone du client",
+            "it": "Telefono dell’ospite",
+            "ro": "Telefonul oaspetelui"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Guest Email",
+          "as": "guestEmail",
+          "description": {
+            "en": "Guest email address",
+            "de": "E-Mail-Adresse des Gastes",
+            "es": "Correo del cliente",
+            "fr": "E-mail du client",
+            "it": "Email dell’ospite",
+            "ro": "E-mailul oaspetelui"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Preferred From",
+          "as": "preferredFrom",
+          "description": {
+            "en": "Preferred earliest time in HH:MM format",
+            "de": "Bevorzugte früheste Uhrzeit im Format HH:MM",
+            "es": "Hora preferida en formato HH:MM",
+            "fr": "Heure souhaitée au format HH:MM",
+            "it": "Ora preferita in formato HH:MM",
+            "ro": "Ora preferată în format HH:MM"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Notes",
+          "as": "notes",
+          "description": {
+            "en": "Additional notes for the business",
+            "de": "Zusätzliche Hinweise für den Betrieb",
+            "es": "Notas adicionales para el negocio",
+            "fr": "Notes supplémentaires pour l’établissement",
+            "it": "Note aggiuntive per l’attività",
+            "ro": "Note suplimentare pentru afacere"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Timezone",
+          "as": "timezone",
+          "description": {
+            "en": "Timezone identifier",
+            "de": "Zeitzone",
+            "es": "Zona horaria",
+            "fr": "Fuseau horaire",
+            "it": "Fuso orario",
+            "ro": "Fus orar"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "output": {
+    "WAITLIST_ID": "out.data.id",
+    "STATUS": "out.data.status",
+    "MANAGE_URL": "out.data.manageUrl"
+  },
+  "messages": {
+    "error": {
+      "en": "Failed to join waitlist: {{MESSAGE}}",
+      "de": "Warteliste konnte nicht beigetreten werden: {{MESSAGE}}",
+      "es": "No se pudo unir a la lista de espera: {{MESSAGE}}",
+      "fr": "Impossible de rejoindre la liste d’attente : {{MESSAGE}}",
+      "it": "Impossibile entrare nella lista d’attesa: {{MESSAGE}}",
+      "ro": "Nu s-a putut intra pe lista de așteptare: {{MESSAGE}}"
+    },
+    "success": {
+      "en": "Added to waitlist.",
+      "de": "Zur Warteliste hinzugefügt.",
+      "es": "Añadido a la lista de espera.",
+      "fr": "Ajouté à la liste d’attente.",
+      "it": "Aggiunto alla lista d’attesa.",
+      "ro": "Adăugat pe lista de așteptare."
+    }
+  }
+}

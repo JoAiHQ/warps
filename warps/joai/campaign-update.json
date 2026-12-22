@@ -1,0 +1,368 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Update Campaign",
+  "title": {
+    "en": "Update a campaign",
+    "de": "Kampagne aktualisieren",
+    "fr": "Mettre à jour une campagne",
+    "es": "Actualizar una campaña",
+    "it": "Aggiorna una campagna",
+    "ro": "Actualizează o campanie"
+  },
+  "description": {
+    "en": "Update fields of an existing draft, pending, or approved campaign without replacing unspecified fields. Use update_campaign to change copy, subjects, blocks, mappings, agent, or audience.",
+    "de": "Aktualisiere Felder einer bestehenden Entwurfs-, ausstehenden oder freigegebenen Kampagne, ohne nicht angegebene Felder zu ersetzen.",
+    "fr": "Mets à jour des champs d’une campagne brouillon, en attente ou approuvée sans remplacer les champs non précisés.",
+    "es": "Actualiza campos de una campaña borrador, pendiente o aprobada sin reemplazar los campos no indicados.",
+    "it": "Aggiorna i campi di una campagna bozza, in attesa o approvata senza sostituire i campi non indicati.",
+    "ro": "Actualizează câmpurile unei campanii schiță, în așteptare sau aprobate fără a înlocui câmpurile nespecificate."
+  },
+  "bot": "Use to edit an existing campaign (draft, pending, or approved). Partial updates are supported — omit fields you do not want to change. Set archived true/false only by itself to archive or restore a completed/failed campaign. To replace actions on an automation use its own tool; for campaign templates use update_campaign_template. Pass empty strings to clear optional text fields; for A/B use subjectB with subject. Audience fields replace the audience together.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Update campaign",
+        "de": "Kampagne aktualisieren",
+        "fr": "Mettre à jour la campagne",
+        "es": "Actualizar campaña",
+        "it": "Aggiorna campagna",
+        "ro": "Actualizează campania"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/campaigns/{{campaign_id}}",
+        "method": "PATCH",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Campaign ID",
+          "as": "campaign_id",
+          "description": {
+            "en": "The hashid of the campaign",
+            "de": "Die Hashid der Kampagne",
+            "fr": "Le hashid de la campagne",
+            "es": "El hashid de la campaña",
+            "it": "L'hashid della campagna",
+            "ro": "Hashid-ul campaniei"
+          },
+          "bot": "The campaign hash ID. If the user refers to a campaign by name, list campaigns first to find the matching ID.",
+          "type": "string",
+          "position": "url:campaign_id",
+          "source": "field",
+          "required": true,
+          "min": 1
+        },
+        {
+          "name": "Archived",
+          "as": "archived",
+          "description": {
+            "en": "Archive (true) or restore (false) a completed or failed campaign. Cannot be combined with other campaign edits.",
+            "de": "Eine abgeschlossene oder fehlgeschlagene Kampagne archivieren (true) oder wiederherstellen (false). Nicht mit anderen Kampagnen-Änderungen kombinierbar.",
+            "fr": "Archiver (true) ou restaurer (false) une campagne terminée ou échouée. Non combinable avec d’autres modifications de la campagne.",
+            "es": "Archivar (true) o restaurar (false) una campaña completada o fallida. No se puede combinar con otras ediciones de la campaña.",
+            "it": "Archivia (true) o ripristina (false) una campagna completata o fallita. Non combinabile con altre modifiche della campagna.",
+            "ro": "Arhivează (true) sau restaurează (false) o campanie finalizată sau eșuată. Nu poate fi combinat cu alte modificări ale campaniei."
+          },
+          "type": "boolean",
+          "source": "field",
+          "required": false,
+          "position": "payload:archived"
+        },
+        {
+          "name": "Name",
+          "as": "name",
+          "description": {
+            "en": "Campaign name",
+            "de": "Kampagnenname",
+            "fr": "Nom de la campagne",
+            "es": "Nombre de la campaña",
+            "it": "Nome campagna",
+            "ro": "Numele campaniei"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "Only pass when changing the name."
+        },
+        {
+          "name": "Subject",
+          "as": "subject",
+          "description": {
+            "en": "Email subject or push title",
+            "de": "E-Mail-Betreff oder Push-Titel",
+            "fr": "Objet d’email ou titre push",
+            "es": "Asunto de email o título push",
+            "it": "Oggetto email o titolo push",
+            "ro": "Subiect email sau titlu push"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "Only pass when changing the subject; empty string clears."
+        },
+        {
+          "name": "Subject B",
+          "as": "subjectB",
+          "description": {
+            "en": "Variant B subject or title for A/B testing (email/push only)",
+            "de": "Betreff/Titel Variante B für A/B-Tests (nur E-Mail/Push)",
+            "fr": "Objet/titre variante B pour test A/B (e-mail/push uniquement)",
+            "es": "Asunto/título variante B para prueba A/B (solo email/push)",
+            "it": "Oggetto/titolo variante B per test A/B (solo email/push)",
+            "ro": "Subiect/titlu varianta B pentru test A/B (doar email/push)"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "Requires subject. Pass empty string to clear the A/B test."
+        },
+        {
+          "name": "Preheader",
+          "as": "preheader",
+          "description": {
+            "en": "Email preheader",
+            "de": "E-Mail-Preheader",
+            "fr": "Pré-en-tête e-mail",
+            "es": "Preheader de email",
+            "it": "Preheader email",
+            "ro": "Pre-header email"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "Email only; empty string clears."
+        },
+        {
+          "name": "Content",
+          "as": "content",
+          "description": {
+            "en": "Message content with {{placeholders}}",
+            "de": "Nachrichteninhalt mit {{Platzhaltern}}",
+            "fr": "Contenu du message avec {{placeholders}}",
+            "es": "Contenido del mensaje con {{placeholders}}",
+            "it": "Contenuto del messaggio con {{placeholders}}",
+            "ro": "Conținutul mesajului cu {{placeholders}}"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "Only pass when replacing content; placeholder mappings still apply."
+        },
+        {
+          "name": "Blocks",
+          "as": "blocks",
+          "description": {
+            "en": "Email blocks as a JSON array",
+            "de": "E-Mail-Blöcke als JSON-Array",
+            "fr": "Blocs e-mail en tableau JSON",
+            "es": "Bloques de email como array JSON",
+            "it": "Blocchi email come array JSON",
+            "ro": "Blocuri de email ca array JSON"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false,
+          "bot": "Optional editable email blocks (replaces blocks when provided)."
+        },
+        {
+          "name": "Template params",
+          "as": "templateParams",
+          "description": {
+            "en": "Static placeholder map as JSON object",
+            "de": "Statische Platzhalterzuordnung als JSON-Objekt",
+            "fr": "Mappage statique des placeholders en objet JSON",
+            "es": "Mapa estático de marcadores como objeto JSON",
+            "it": "Mappa statica dei segnaposto come oggetto JSON",
+            "ro": "Hartă statică de placeholder-uri ca obiect JSON"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "AI params",
+          "as": "aiParams",
+          "description": {
+            "en": "AI placeholder prompts as JSON object",
+            "de": "KI-Platzhalter-Prompts als JSON-Objekt",
+            "fr": "Prompts IA des placeholders en objet JSON",
+            "es": "Prompts de IA para marcadores como objeto JSON",
+            "it": "Prompt IA per segnaposto come oggetto JSON",
+            "ro": "Prompturi AI pentru placeholder-uri ca obiect JSON"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Agent ID",
+          "as": "agentId",
+          "description": {
+            "en": "Agent UUID for AI placeholder fill",
+            "de": "Agent-UUID für KI-Platzhalter",
+            "fr": "UUID de l’agent pour les placeholders IA",
+            "es": "UUID del agente para marcadores IA",
+            "it": "UUID agente per segnaposto IA",
+            "ro": "UUID-ul agentului pentru placeholder-uri AI"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Segment ID",
+          "as": "segmentId",
+          "description": {
+            "en": "Saved segment hashid to target",
+            "de": "Hashid eines gespeicherten Segments",
+            "fr": "Hashid du segment enregistré à cibler",
+            "es": "Hashid del segmento guardado a segmentar",
+            "it": "Hashid del segmento salvato da contattare",
+            "ro": "Hashid-ul segmentului salvat"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Tags",
+          "as": "tags",
+          "description": {
+            "en": "Tags — target contacts with any of these",
+            "de": "Tags — Kontakte mit einem dieser Tags ansprechen",
+            "fr": "Tags — cibler les contacts avec l’un de ces tags",
+            "es": "Etiquetas — dirigirse a contactos con cualquiera de estas",
+            "it": "Tag — contattare chi ha uno di questi tag",
+            "ro": "Taguri — țintește contactele cu oricare dintre acestea"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Contact IDs",
+          "as": "contactIds",
+          "description": {
+            "en": "Specific contact hashids to target",
+            "de": "Bestimmte Kontakt-Hashids als Zielgruppe",
+            "fr": "Hashids de contacts spécifiques à cibler",
+            "es": "Hashids de contactos específicos a los que dirigirse",
+            "it": "Hashid di contatti specifici da contattare",
+            "ro": "Hashid-uri de contacte specifice de țintit"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Install IDs",
+          "as": "installIds",
+          "description": {
+            "en": "Push only: specific install hashids",
+            "de": "Nur Push: bestimmte Installations-Hashids",
+            "fr": "Push uniquement : hashids d’installations spécifiques",
+            "es": "Solo push: hashids de instalaciones específicas",
+            "it": "Solo push: hashid di installazioni specifiche",
+            "ro": "Doar push: hashid-uri de instalări specifice"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Language",
+          "as": "language",
+          "description": {
+            "en": "WhatsApp template language code",
+            "de": "WhatsApp-Vorlagensprache",
+            "fr": "Code de langue du modèle WhatsApp",
+            "es": "Código de idioma de la plantilla WhatsApp",
+            "it": "Codice lingua template WhatsApp",
+            "ro": "Cod limbă șablon WhatsApp"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Category",
+          "as": "category",
+          "description": {
+            "en": "WhatsApp template category",
+            "de": "WhatsApp-Vorlagenkategorie",
+            "fr": "Catégorie du modèle WhatsApp",
+            "es": "Categoría de plantilla WhatsApp",
+            "it": "Categoria template WhatsApp",
+            "ro": "Categorie șablon WhatsApp"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "options": {
+            "MARKETING": "MARKETING",
+            "UTILITY": "UTILITY",
+            "AUTHENTICATION": "AUTHENTICATION"
+          }
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "fr": "Slug de l’équipe. Par défaut l’équipe actuelle.",
+            "es": "Slug del equipo. Por defecto el equipo actual.",
+            "it": "Slug del team. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei. Implicit echipa curentă."
+          },
+          "bot": "The slug of the team the campaign belongs to. Omit to use the current team.",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ],
+      "output": {
+        "id": "out.data.id",
+        "name": "out.data.name",
+        "status": "out.data.status",
+        "totalCount": "out.data.totalCount",
+        "archivedAt": "out.data.archivedAt"
+      }
+    }
+  ],
+  "output": {
+    "CAMPAIGN_ID": "out.data.id",
+    "CAMPAIGN_NAME": "out.data.name",
+    "CAMPAIGN_STATUS": "out.data.status",
+    "CAMPAIGN_TOTAL": "out.data.totalCount",
+    "CAMPAIGN_ARCHIVED_AT": "out.data.archivedAt"
+  },
+  "messages": {
+    "success": {
+      "en": "Campaign updated.",
+      "de": "Kampagne aktualisiert.",
+      "fr": "Campagne mise à jour.",
+      "es": "Campaña actualizada.",
+      "it": "Campagna aggiornata.",
+      "ro": "Campanie actualizată."
+    },
+    "error": {
+      "en": "Failed to update campaign: {{MESSAGE}}",
+      "de": "Kampagne konnte nicht aktualisiert werden: {{MESSAGE}}",
+      "fr": "Échec de la mise à jour de la campagne : {{MESSAGE}}",
+      "es": "No se pudo actualizar la campaña: {{MESSAGE}}",
+      "it": "Impossibile aggiornare la campagna: {{MESSAGE}}",
+      "ro": "Actualizarea campaniei a eșuat: {{MESSAGE}}"
+    }
+  }
+}

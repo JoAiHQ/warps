@@ -1,0 +1,228 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "Appointments: Create Booking",
+  "title": {
+    "en": "Create booking",
+    "de": "Buchung anlegen",
+    "es": "Crear reserva",
+    "fr": "Créer une réservation",
+    "it": "Crea prenotazione",
+    "ro": "Creează rezervare"
+  },
+  "description": {
+    "en": "Create a booking for a guest, including group size, contact details, notes and an optional resource. Uses the same resource allocation and availability rules as the booking board.",
+    "de": "Lege eine Buchung für einen Gast an, inklusive Gruppengröße, Kontaktdaten, Notizen und optionaler Ressource. Nutzt dieselben Ressourcenregeln wie das Buchungsboard.",
+    "es": "Crea una reserva para un huésped con tamaño de grupo, contacto, notas y recurso opcional.",
+    "fr": "Crée une réservation pour un client avec taille du groupe, coordonnées, notes et ressource facultative.",
+    "it": "Crea una prenotazione per un ospite con dimensione gruppo, contatti, note e risorsa opzionale.",
+    "ro": "Creează o rezervare pentru un oaspete cu dimensiunea grupului, contact, note și resursă opțională."
+  },
+  "bot": "Use this when a guest calls or walks in and the team wants to add a booking. Confirm date, time, group size and place first. Prefer using an available slot from check_appointment_availability. Deposit bookings return a payment URL.",
+  "vars": {
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Create booking",
+        "de": "Buchung anlegen",
+        "es": "Crear reserva",
+        "fr": "Créer une réservation",
+        "it": "Crea prenotazione",
+        "ro": "Creează rezervare"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/appointments/bookings",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Team slug. Defaults to the current team.",
+            "fr": "Team slug. Defaults to the current team.",
+            "it": "Team slug. Defaults to the current team.",
+            "ro": "Team slug. Defaults to the current team."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "position": "url:team"
+        },
+        {
+          "name": "Place",
+          "as": "place",
+          "description": {
+            "en": "Optional place slug or ID. Defaults to the primary bookable place.",
+            "de": "Optionaler Ort-Slug oder ID. Standardmäßig der primäre buchbare Ort.",
+            "es": "Slug o ID opcional de la ubicación. Por defecto la ubicación reservable principal.",
+            "fr": "Slug ou ID facultatif du lieu. Par défaut le lieu réservable principal.",
+            "it": "Slug o ID facoltativo della sede. Predefinito la sede prenotabile principale.",
+            "ro": "Slug sau ID opțional al locației. Implicit locația rezervabilă principală."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Guest Name",
+          "as": "guestName",
+          "description": {
+            "en": "Name of the guest",
+            "de": "Name des Gastes",
+            "es": "Nombre del cliente",
+            "fr": "Nom du client",
+            "it": "Nome dell’ospite",
+            "ro": "Numele oaspetelui"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true
+        },
+        {
+          "name": "Group Size",
+          "as": "groupSize",
+          "description": {
+            "en": "Number of guests or attendees",
+            "de": "Anzahl der Gäste oder Teilnehmer",
+            "es": "Número de huéspedes o asistentes",
+            "fr": "Nombre de clients ou participants",
+            "it": "Numero di ospiti o partecipanti",
+            "ro": "Număr de oaspeți sau participanți"
+          },
+          "type": "number",
+          "source": "field",
+          "required": true
+        },
+        {
+          "name": "Scheduled At",
+          "as": "scheduledAt",
+          "description": {
+            "en": "Booking start in ISO format",
+            "de": "Beginn der Buchung im ISO-Format",
+            "es": "Inicio de la reserva en formato ISO",
+            "fr": "Début de la réservation au format ISO",
+            "it": "Inizio della prenotazione in formato ISO",
+            "ro": "Începutul rezervării în format ISO"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true
+        },
+        {
+          "name": "Guest Phone",
+          "as": "guestPhone",
+          "description": {
+            "en": "Guest phone number",
+            "de": "Telefonnummer des Gastes",
+            "es": "Teléfono del cliente",
+            "fr": "Téléphone du client",
+            "it": "Telefono dell’ospite",
+            "ro": "Telefonul oaspetelui"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Guest Email",
+          "as": "guestEmail",
+          "description": {
+            "en": "Guest email address",
+            "de": "E-Mail-Adresse des Gastes",
+            "es": "Correo del cliente",
+            "fr": "E-mail du client",
+            "it": "Email dell’ospite",
+            "ro": "E-mailul oaspetelui"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Timezone",
+          "as": "timezone",
+          "description": {
+            "en": "Timezone identifier, e.g. Europe/Vienna",
+            "de": "Zeitzone, z. B. Europe/Vienna",
+            "es": "Zona horaria, p. ej. Europe/Vienna",
+            "fr": "Fuseau horaire, p. ex. Europe/Vienna",
+            "it": "Fuso orario, es. Europe/Vienna",
+            "ro": "Fus orar, ex. Europe/Vienna"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Notes",
+          "as": "notes",
+          "description": {
+            "en": "Special requests or occasion",
+            "de": "Besondere Wünsche oder Anlass",
+            "es": "Peticiones especiales u ocasión",
+            "fr": "Demandes spéciales ou occasion",
+            "it": "Richieste speciali o occasione",
+            "ro": "Cereri speciale sau ocazie"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Resource ID",
+          "as": "resourceId",
+          "description": {
+            "en": "Optional fixed resource ID from get_booking_layout",
+            "de": "Optionale feste Ressourcen-ID aus get_booking_layout",
+            "es": "ID de recurso opcional de get_booking_layout",
+            "fr": "ID de ressource facultatif depuis get_booking_layout",
+            "it": "ID risorsa opzionale da get_booking_layout",
+            "ro": "ID resursă opțional din get_booking_layout"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "output": {
+    "MEETING_ID": "out.data.id",
+    "GUEST_NAME": "out.data.name",
+    "GROUP_SIZE": "out.data.quantity",
+    "RESOURCES": "out.data.resources",
+    "PAYMENT_STATUS": "out.data.paymentStatus",
+    "PAYMENT_URL": "out.data.paymentUrl",
+    "PAYMENT_HOLD_EXPIRES_AT": "out.data.paymentHoldExpiresAt"
+  },
+  "messages": {
+    "error": {
+      "en": "Failed to create booking: {{MESSAGE}}",
+      "de": "Buchung konnte nicht angelegt werden: {{MESSAGE}}",
+      "es": "No se pudo crear la reserva: {{MESSAGE}}",
+      "fr": "Impossible de créer la réservation : {{MESSAGE}}",
+      "it": "Impossibile creare la prestazione: {{MESSAGE}}",
+      "ro": "Rezervarea nu a putut fi creată: {{MESSAGE}}"
+    },
+    "success": {
+      "en": "Booking created.",
+      "de": "Buchung erstellt.",
+      "es": "Reserva creada.",
+      "fr": "Réservation créée.",
+      "it": "Prenotazione creata.",
+      "ro": "Rezervare creată."
+    }
+  }
+}

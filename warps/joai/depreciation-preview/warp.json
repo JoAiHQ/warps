@@ -1,0 +1,90 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Depreciation Preview",
+  "title": {
+    "en": "Preview depreciation",
+    "de": "AfA-Vorschau",
+    "fr": "Aperçu de l’amortissement",
+    "es": "Vista previa de amortización",
+    "it": "Anteprima ammortamento",
+    "ro": "Previzualizare amortizare"
+  },
+  "description": {
+    "en": "Preview the annual depreciation run for a fiscal year. Shows each asset, the total, and blockers such as a locked year. Always preview before booking.",
+    "de": "Die jährliche AfA für ein Geschäftsjahr vorab anzeigen: Anlagegüter, Summe und Hindernisse wie ein gesperrtes Jahr. Vor dem Buchen immer zuerst anzeigen.",
+    "fr": "Aperçu de l’amortissement annuel pour un exercice : actifs, total et blocages comme un exercice verrouillé. Toujours prévisualiser avant d’enregistrer.",
+    "es": "Vista previa de la amortización anual de un ejercicio: activos, total y bloqueos como un año cerrado. Previsualiza siempre antes de registrar.",
+    "it": "Anteprima dell’ammortamento annuale per un esercizio: cespiti, totale e blocchi come un anno bloccato. Visualizza sempre prima di registrare.",
+    "ro": "Previzualizarea amortizării anuale pentru un exercițiu: active, total și blocaje precum un an blocat. Previzualizează întotdeauna înainte de înregistrare."
+  },
+  "bot": "Use before booking annual depreciation. Present rows, total and any blockers; never book without approval.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Preview depreciation",
+        "de": "AfA-Vorschau",
+        "fr": "Aperçu de l’amortissement",
+        "es": "Vista previa de amortización",
+        "it": "Anteprima ammortamento",
+        "ro": "Previzualizare amortizare"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/depreciation-runs/preview?fiscalYear={{fiscalYear}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Fiscal year",
+          "as": "fiscalYear",
+          "type": "number",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "Fiscal year (YYYY)",
+            "de": "Geschäftsjahr (JJJJ)",
+            "fr": "Exercice (AAAA)",
+            "es": "Ejercicio (AAAA)",
+            "it": "Esercizio (AAAA)",
+            "ro": "Exercițiu (AAAA)"
+          },
+          "bot": "Fiscal year between 2000 and 2100.",
+          "position": "query"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "type": "string",
+          "position": "url:team",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "description": {
+            "en": "Team slug for this action. Defaults to the current team.",
+            "de": "Team-Slug für diese Aktion. Standardmäßig das aktuelle Team.",
+            "fr": "Slug de l’équipe pour cette action. Par défaut, l’équipe actuelle.",
+            "es": "Slug del equipo para esta acción. Por defecto, el equipo actual.",
+            "it": "Slug del team per questa azione. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei pentru această acțiune. Implicit echipa curentă."
+          },
+          "bot": "The slug of the team to operate on. Omit to use the current team."
+        }
+      ],
+      "output": {
+        "preview": "out.data"
+      }
+    }
+  ],
+  "output": {
+    "DEPRECIATION_PREVIEW": "out.data"
+  },
+  "ui": "https://raw.githubusercontent.com/JoAiHQ/warps/dev/warps/joai/depreciation-preview/chatapp.8fd5d89c.dist.html"
+}

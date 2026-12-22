@@ -10,14 +10,14 @@
     "ro": "Adaugă un element în ofertă"
   },
   "description": {
-    "en": "Add one service or product variation to an editable client proposal. The item is placed last unless a display position is provided.",
-    "de": "Füge eine Dienstleistung oder Produktvariante zu einem bearbeitbaren Kundenangebot hinzu. Die Position wird am Ende eingefügt, sofern keine Anzeigeposition angegeben ist.",
-    "es": "Añade un servicio o variación de producto a una propuesta editable. El elemento se coloca al final salvo que se indique una posición.",
-    "fr": "Ajoute un service ou une variation de produit à une proposition modifiable. L’élément est placé à la fin sauf si une position est indiquée.",
-    "it": "Aggiungi un servizio o una variante di prodotto a una proposta modificabile. L’elemento viene inserito in fondo salvo diversa posizione.",
-    "ro": "Adaugă un serviciu sau o variantă de produs într-o ofertă editabilă. Elementul este adăugat la final dacă nu este specificată o poziție."
+    "en": "Add one service or product variation to an editable client proposal. The item is placed last unless a display position is provided. Use type custom with name, optional description, and price in cents for a one-time item without a catalog record.",
+    "de": "Füge eine Dienstleistung oder Produktvariante zu einem bearbeitbaren Kundenangebot hinzu. Die Position wird am Ende eingefügt, sofern keine Anzeigeposition angegeben ist. Verwende type custom mit name, optionaler description und price in Cent für eine einmalige Position ohne Katalogeintrag.",
+    "es": "Añade un servicio o variación de producto a una propuesta editable. El elemento se coloca al final salvo que se indique una posición. Usa type custom con name, description opcional y price en céntimos para un elemento de pago único sin registro en el catálogo.",
+    "fr": "Ajoute un service ou une variation de produit à une proposition modifiable. L’élément est placé à la fin sauf si une position est indiquée. Utilise type custom avec name, description facultative et price en centimes pour un élément à paiement unique sans entrée de catalogue.",
+    "it": "Aggiungi un servizio o una variante di prodotto a una proposta modificabile. L’elemento viene inserito in fondo salvo diversa posizione. Usa type custom con name, description facoltativa e price in centesimi per un elemento una tantum senza voce di catalogo.",
+    "ro": "Adaugă un serviciu sau o variantă de produs într-o ofertă editabilă. Elementul este adăugat la final dacă nu este specificată o poziție. Folosește type custom cu name, description opțional și price în cenți pentru un element unic fără înregistrare în catalog."
   },
-  "bot": "Use when adding one catalog item to an existing proposal. If the exact item ID is unknown, list services or products first.",
+  "bot": "Use when adding one item to an existing proposal. For a one-time custom item without a catalog record, use type custom with name and price in cents. If a catalog ID is unknown, list services or products first.",
   "vars": {
     "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
     "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
@@ -62,35 +62,66 @@
           "name": "Catalog item ID",
           "as": "id",
           "description": {
-            "en": "Service hash ID or product variation hash ID",
-            "de": "Service-Hash-ID oder Produktvarianten-Hash-ID",
-            "es": "ID hash del servicio o de la variación de producto",
-            "fr": "Hash ID du service ou de la variation de produit",
-            "it": "Hash ID del servizio o della variante di prodotto",
-            "ro": "Hash ID-ul serviciului sau al variantei de produs"
+            "en": "Service hash ID or product variation hash ID. Required for service and productVariation items; omit for custom items.",
+            "de": "Service-Hash-ID oder Produktvarianten-Hash-ID. Erforderlich für service- und productVariation-Positionen; bei individuellen Positionen weglassen.",
+            "es": "ID hash del servicio o de la variación de producto. Obligatorio para elementos service y productVariation; omítelo en elementos personalizados.",
+            "fr": "Hash ID du service ou de la variation de produit. Requis pour les éléments service et productVariation ; à omettre pour les éléments personnalisés.",
+            "it": "Hash ID del servizio o della variante di prodotto. Obbligatorio per elementi service e productVariation; omettilo per gli elementi personalizzati.",
+            "ro": "Hash ID-ul serviciului sau al variantei de produs. Obligatoriu pentru elementele service și productVariation; omite-l pentru elementele personalizate."
           },
           "type": "string",
           "source": "field",
-          "required": true
+          "required": false
         },
         {
           "name": "Item type",
           "as": "type",
           "description": {
-            "en": "Catalog item type",
-            "de": "Katalogpositionstyp",
-            "es": "Tipo de elemento del catálogo",
-            "fr": "Type d’élément du catalogue",
-            "it": "Tipo di elemento del catalogo",
-            "ro": "Tip de element din catalog"
+            "en": "Item type: catalog service, productVariation, or a one-time custom item",
+            "de": "Positionstyp: Katalog-Service, productVariation oder einmalige individuelle Position",
+            "es": "Tipo de elemento: servicio del catálogo, productVariation o elemento personalizado de pago único",
+            "fr": "Type d’élément : service du catalogue, productVariation ou élément personnalisé à paiement unique",
+            "it": "Tipo di elemento: servizio del catalogo, productVariation o elemento personalizzato una tantum",
+            "ro": "Tip de element: serviciu din catalog, productVariation sau element personalizat unic"
           },
           "type": "string",
           "source": "field",
           "required": true,
           "options": [
             "service",
-            "productVariation"
+            "productVariation",
+            "custom"
           ]
+        },
+        {
+          "name": "Name",
+          "as": "name",
+          "description": {
+            "en": "Custom item name shown to the client. Required for type custom.",
+            "de": "Name der individuellen Position für den Kunden. Erforderlich bei type custom.",
+            "es": "Nombre del elemento personalizado que ve el cliente. Obligatorio con type custom.",
+            "fr": "Nom de l’élément personnalisé affiché au client. Requis avec type custom.",
+            "it": "Nome dell’elemento personalizzato mostrato al cliente. Obbligatorio con type custom.",
+            "ro": "Numele elementului personalizat afișat clientului. Obligatoriu la type custom."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Description",
+          "as": "description",
+          "description": {
+            "en": "Optional custom item description shown to the client",
+            "de": "Optionale Beschreibung der individuellen Position für den Kunden",
+            "es": "Descripción opcional del elemento personalizado visible para el cliente",
+            "fr": "Description facultative de l’élément personnalisé affichée au client",
+            "it": "Descrizione facoltativa dell’elemento personalizzato mostrata al cliente",
+            "ro": "Descriere opțională a elementului personalizat afișată clientului"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
         },
         {
           "name": "Required",
@@ -168,15 +199,15 @@
           "required": false
         },
         {
-          "name": "Price override (cents)",
+          "name": "Price (cents)",
           "as": "price",
           "description": {
-            "en": "Optional unit price override in cents",
-            "de": "Optionale Einzelpreis-Überschreibung in Cent",
-            "es": "Precio unitario opcional en céntimos",
-            "fr": "Prix unitaire facultatif en centimes",
-            "it": "Prezzo unitario facoltativo in centesimi",
-            "ro": "Preț unitar opțional în cenți"
+            "en": "Fixed unit price in cents for custom items (required), or optional unit price override for catalog items",
+            "de": "Fester Einzelpreis in Cent für individuelle Positionen (erforderlich) oder optionale Preis-Überschreibung für Katalogpositionen",
+            "es": "Precio unitario fijo en céntimos para elementos personalizados (obligatorio) o anulación opcional del precio para elementos del catálogo",
+            "fr": "Prix unitaire fixe en centimes pour les éléments personnalisés (requis) ou substitution facultative du prix pour les éléments du catalogue",
+            "it": "Prezzo unitario fisso in centesimi per gli elementi personalizzati (obbligatorio) o sostituzione facoltativa per gli elementi di catalogo",
+            "ro": "Preț unitar fix în cenți pentru elementele personalizate (obligatoriu) sau suprascriere opțională pentru elementele din catalog"
           },
           "type": "number",
           "source": "field",

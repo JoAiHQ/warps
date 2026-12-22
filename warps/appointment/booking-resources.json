@@ -1,0 +1,119 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "Appointments: Assign Booking Resources",
+  "title": {
+    "en": "Assign booking resources",
+    "de": "Buchungsressourcen zuweisen",
+    "es": "Asignar recursos de reserva",
+    "fr": "Assigner les ressources de réservation",
+    "it": "Assegna risorse prenotazione",
+    "ro": "Alocă resurse rezervare"
+  },
+  "description": {
+    "en": "Assign one or more resources to a booking, or pass an empty array to auto-assign the best fitting resources.",
+    "de": "Eine oder mehrere Ressourcen einer Buchung zuweisen oder eine leere Liste zum automatischen Zuweisen übergeben.",
+    "es": "Asigna uno o más recursos a una reserva o pasa una lista vacía para autoasignar.",
+    "fr": "Assignez une ou plusieurs ressources à une réservation, ou une liste vide pour l’attribution automatique.",
+    "it": "Assegna una o più risorse a una prenotazione o passa un array vuoto per l’assegnazione automatica.",
+    "ro": "Alocă una sau mai multe resurse unei rezervări sau trimite un array gol pentru alocare automată."
+  },
+  "bot": "Use this to move a booking to specific resources or clear assignments so the allocator picks the best fitting combination.",
+  "vars": {
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Assign resources",
+        "de": "Ressourcen zuweisen",
+        "es": "Asignar recursos",
+        "fr": "Attribuer les ressources",
+        "it": "Assegna risorse",
+        "ro": "Alocă resurse"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/appointments/bookings/{{meetingId}}/resources",
+        "method": "PATCH",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Team slug. Defaults to the current team.",
+            "fr": "Team slug. Defaults to the current team.",
+            "it": "Team slug. Defaults to the current team.",
+            "ro": "Team slug. Defaults to the current team."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "position": "url:team"
+        },
+        {
+          "name": "Booking ID",
+          "as": "meetingId",
+          "description": {
+            "en": "Booking/meeting ID from get_booking_board",
+            "de": "Buchungs-/Meeting-ID aus get_booking_board",
+            "es": "ID de reserva/reunión de get_booking_board",
+            "fr": "ID de réservation/réunion depuis get_booking_board",
+            "it": "ID prenotazione/riunione da get_booking_board",
+            "ro": "ID rezervare/ședință din get_booking_board"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:meetingId"
+        },
+        {
+          "name": "Resource IDs",
+          "as": "resourceIds",
+          "description": {
+            "en": "Resource IDs from get_booking_layout; empty array auto-assigns",
+            "de": "Ressourcen-IDs aus get_booking_layout; leere Liste weist automatisch zu",
+            "es": "IDs de recursos de get_booking_layout; lista vacía autoasigna",
+            "fr": "IDs de ressources depuis get_booking_layout ; liste vide attribue automatiquement",
+            "it": "ID risorse da get_booking_layout; array vuoto assegna automaticamente",
+            "ro": "ID-uri de resurse din get_booking_layout; array gol alocă automat"
+          },
+          "type": "json",
+          "source": "field",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "output": {
+    "MEETING_ID": "out.data.id",
+    "RESOURCES": "out.data.resources"
+  },
+  "messages": {
+    "error": {
+      "en": "Failed to assign booking resources: {{MESSAGE}}",
+      "de": "Ressourcen konnten nicht zugewiesen werden: {{MESSAGE}}",
+      "es": "No se pudieron asignar los recursos: {{MESSAGE}}",
+      "fr": "Impossible d’assigner les ressources : {{MESSAGE}}",
+      "it": "Impossibile assegnare le risorse: {{MESSAGE}}",
+      "ro": "Resursele nu au putut fi alocate: {{MESSAGE}}"
+    },
+    "success": {
+      "en": "Booking resources assigned.",
+      "de": "Buchungsressourcen zugewiesen.",
+      "es": "Recursos de la reserva asignados.",
+      "fr": "Ressources de la réservation assignées.",
+      "it": "Risorse della prenotazione assegnate.",
+      "ro": "Resursele rezervării au fost alocate."
+    }
+  }
+}

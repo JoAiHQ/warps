@@ -1,0 +1,177 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Redeem Coupon Code",
+  "title": {
+    "en": "Redeem a voucher code",
+    "de": "Gutschein-Code einlösen",
+    "fr": "Utiliser un code de bon",
+    "es": "Canjear un código de vale",
+    "it": "Utilizza un codice del buono",
+    "ro": "Folosește un cod de voucher"
+  },
+  "description": {
+    "en": "Redeem all or part of a voucher code balance, optionally linking the redemption to an order or meeting.",
+    "de": "Das gesamte oder einen Teil des Guthabens eines Gutschein-Codes einlösen, optional verknüpft mit einer Bestellung oder einem Termin.",
+    "fr": "Utilise tout ou partie du solde d’un code de bon, éventuellement lié à une commande ou un rendez-vous.",
+    "es": "Canjea todo o parte del saldo de un código de vale, opcionalmente vinculado a un pedido o una cita.",
+    "it": "Utilizza tutto o parte del saldo di un codice del buono, eventualmente collegandolo a un ordine o a un appuntamento.",
+    "ro": "Folosește tot sau o parte din soldul unui cod de voucher, opțional legat de o comandă sau o programare."
+  },
+  "bot": "Use when the user wants to redeem a voucher code. Omit amount to redeem the full balance. Optionally link an order or meeting.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Redeem code",
+        "de": "Code einlösen",
+        "fr": "Utiliser le code",
+        "es": "Canjear código",
+        "it": "Utilizza codice",
+        "ro": "Folosește codul"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/coupon-codes/{{code}}/redeem",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Code",
+          "as": "code",
+          "description": {
+            "en": "Voucher code, for example VCH-ABCD-EFGH.",
+            "de": "Gutschein-Code, zum Beispiel VCH-ABCD-EFGH.",
+            "fr": "Code du bon, par exemple VCH-ABCD-EFGH.",
+            "es": "Código del vale, por ejemplo VCH-ABCD-EFGH.",
+            "it": "Codice del buono, ad esempio VCH-ABCD-EFGH.",
+            "ro": "Codul voucherului, de exemplu VCH-ABCD-EFGH."
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:code"
+        },
+        {
+          "name": "Amount",
+          "as": "amount",
+          "description": {
+            "en": "Amount to redeem in cents. Omit to redeem the full balance.",
+            "de": "Einzulösender Betrag in Cent. Weglassen, um das gesamte Guthaben einzulösen.",
+            "fr": "Montant à utiliser en centimes. Omettre pour utiliser tout le solde.",
+            "es": "Importe a canjear en céntimos. Omite para canjear todo el saldo.",
+            "it": "Importo da utilizzare in centesimi. Ometti per utilizzare tutto il saldo.",
+            "ro": "Suma de folosit în cenți. Omite pentru a folosi întregul sold."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Order ID",
+          "as": "orderId",
+          "description": {
+            "en": "Optional order hash ID to link the redemption.",
+            "de": "Optionale Bestell-Hash-ID zur Verknüpfung der Einlösung.",
+            "fr": "ID hash de commande facultative pour lier l’utilisation.",
+            "es": "ID hash de pedido opcional para vincular el canje.",
+            "it": "ID hash dell’ordine facoltativo per collegare l’utilizzo.",
+            "ro": "ID hash de comandă opțional pentru a lega folosirea."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Meeting ID",
+          "as": "meetingId",
+          "description": {
+            "en": "Optional meeting hash ID to link the redemption.",
+            "de": "Optionale Termin-Hash-ID zur Verknüpfung der Einlösung.",
+            "fr": "ID hash de rendez-vous facultative pour lier l’utilisation.",
+            "es": "ID hash de cita opcional para vincular el canje.",
+            "it": "ID hash dell’appuntamento facoltativo per collegare l’utilizzo.",
+            "ro": "ID hash de programare opțional pentru a lega folosirea."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Via",
+          "as": "via",
+          "description": {
+            "en": "Redemption channel.",
+            "de": "Einlösekanal.",
+            "fr": "Canal d’utilisation.",
+            "es": "Canal de canje.",
+            "it": "Canale di utilizzo.",
+            "ro": "Canal de folosire."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "manual",
+          "options": {
+            "manual": "Manual",
+            "scan": "Scan",
+            "booking": "Booking",
+            "checkout": "Checkout"
+          }
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug for this action. Defaults to the current team.",
+            "de": "Team-Slug für diese Aktion. Standardmäßig das aktuelle Team.",
+            "fr": "Slug d'équipe pour cette action. Par défaut l'équipe actuelle.",
+            "es": "Slug del equipo para esta acción. Por defecto el equipo actual.",
+            "it": "Slug del team per questa azione. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei pentru această acțiune. Implicit echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "bot": "The slug of the team to operate on. Omit to use the current team."
+        }
+      ],
+      "output": {
+        "REDEEMED_AMOUNT": "out.data.redemption.amount",
+        "REMAINING_BALANCE": "out.data.code.balance",
+        "CODE_STATUS": "out.data.code.status"
+      }
+    }
+  ],
+  "output": {
+    "REDEEMED_AMOUNT": "out.data.redemption.amount",
+    "REMAINING_BALANCE": "out.data.code.balance",
+    "CODE_STATUS": "out.data.code.status"
+  },
+  "messages": {
+    "success": {
+      "en": "Redeemed {{REDEEMED_AMOUNT}}. Remaining balance {{REMAINING_BALANCE}}.",
+      "de": "{{REDEEMED_AMOUNT}} eingelöst. Verbleibendes Guthaben {{REMAINING_BALANCE}}.",
+      "fr": "{{REDEEMED_AMOUNT}} utilisé. Solde restant {{REMAINING_BALANCE}}.",
+      "es": "{{REDEEMED_AMOUNT}} canjeado. Saldo restante {{REMAINING_BALANCE}}.",
+      "it": "{{REDEEMED_AMOUNT}} utilizzato. Saldo residuo {{REMAINING_BALANCE}}.",
+      "ro": "{{REDEEMED_AMOUNT}} folosit. Sold rămas {{REMAINING_BALANCE}}."
+    },
+    "error": {
+      "en": "Failed to redeem voucher code: {{MESSAGE}}",
+      "de": "Gutschein-Code konnte nicht eingelöst werden: {{MESSAGE}}",
+      "fr": "Échec de l’utilisation du code : {{MESSAGE}}",
+      "es": "Error al canjear el código: {{MESSAGE}}",
+      "it": "Impossibile utilizzare il codice: {{MESSAGE}}",
+      "ro": "Nu s-a putut folosi codul: {{MESSAGE}}"
+    }
+  }
+}

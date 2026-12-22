@@ -1,0 +1,118 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Get Service Resource Requirements",
+  "title": {
+    "en": "List service resource requirements",
+    "de": "Ressourcenanforderungen einer Dienstleistung anzeigen",
+    "es": "Listar requisitos de recursos del servicio",
+    "fr": "Lister les ressources requises du service",
+    "it": "Elenca i requisiti risorse del servizio",
+    "ro": "Listează cerințele de resurse ale serviciului"
+  },
+  "description": {
+    "en": "List the booking resources a service requires, such as practitioner, room, table or equipment, optionally scoped to a place.",
+    "de": "Liste die Buchungsressourcen auf, die eine Dienstleistung benötigt, z. B. Mitarbeitende, Raum, Tisch oder Ausstattung, optional für einen Ort.",
+    "es": "Lista los recursos de reserva que requiere un servicio, como profesional, sala, mesa o equipo, opcionalmente para una ubicación.",
+    "fr": "Liste les ressources de réservation requises par un service : praticien, salle, table ou équipement, éventuellement pour un lieu.",
+    "it": "Elenca le risorse di prenotazione richieste da un servizio, come operatore, sala, tavolo o attrezzatura, opzionalmente per una sede.",
+    "ro": "Listează resursele de rezervare necesare pentru un serviciu, cum ar fi practician, sală, masă sau echipament, opțional pentru o locație."
+  },
+  "bot": "Use this to inspect which resources a bookable service requires before changing them or troubleshooting resource allocation.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Load requirements",
+        "de": "Anforderungen laden",
+        "es": "Cargar requisitos",
+        "fr": "Charger les exigences",
+        "it": "Carica requisiti",
+        "ro": "Încarcă cerințele"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/services/{{service_id}}/resource-requirements?place={{place}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Service ID",
+          "as": "service_id",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "The hashid of the service",
+            "de": "Die Hashid der Dienstleistung",
+            "es": "El hashid del servicio",
+            "fr": "Le hashid du service",
+            "it": "L’hashid del servizio",
+            "ro": "Hashid-ul serviciului"
+          },
+          "position": "url:service_id",
+          "min": 1
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Team slug of the service. Defaults to the current team.",
+            "de": "Team-Slug der Dienstleistung. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo del servicio. Por defecto el equipo actual.",
+            "fr": "Slug de l’équipe du service. Par défaut l’équipe actuelle.",
+            "it": "Slug del team del servizio. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei serviciului. Implicit echipa curentă."
+          },
+          "default": "{{JOAI_TEAM_SLUG}}"
+        },
+        {
+          "name": "Place",
+          "as": "place",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Optional place slug or ID. Defaults to the primary bookable place.",
+            "de": "Optionaler Ort-Slug oder ID. Standardmäßig der primäre buchbare Ort.",
+            "es": "Slug o ID opcional de la ubicación. Por defecto la ubicación reservable principal.",
+            "fr": "Slug ou ID facultatif du lieu. Par défaut le lieu réservable principal.",
+            "it": "Slug o ID facoltativo della sede. Predefinito la sede prenotabile principale.",
+            "ro": "Slug sau ID opțional al locației. Implicit locația rezervabilă principală."
+          }
+        }
+      ]
+    }
+  ],
+  "output": {
+    "requirements": "out.data"
+  },
+  "messages": {
+    "success": {
+      "en": "Service resource requirements loaded.",
+      "de": "Ressourcenanforderungen geladen.",
+      "es": "Requisitos de recursos cargados.",
+      "fr": "Ressources requises chargées.",
+      "it": "Requisiti risorse caricati.",
+      "ro": "Cerințele de resurse au fost încărcate."
+    },
+    "error": {
+      "en": "Failed to load service resource requirements: {{MESSAGE}}",
+      "de": "Ressourcenanforderungen konnten nicht geladen werden: {{MESSAGE}}",
+      "es": "No se pudieron cargar los requisitos de recursos: {{MESSAGE}}",
+      "fr": "Impossible de charger les ressources requises : {{MESSAGE}}",
+      "it": "Impossibile caricare i requisiti risorse: {{MESSAGE}}",
+      "ro": "Cerințele de resurse nu au putut fi încărcate: {{MESSAGE}}"
+    }
+  }
+}

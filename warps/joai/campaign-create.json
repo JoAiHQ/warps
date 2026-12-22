@@ -10,14 +10,14 @@
     "ro": "Creează o campanie"
   },
   "description": {
-    "en": "Create a marketing campaign via email, WhatsApp, SMS, or push. Target a saved segment, tags, specific contacts, or (for push) specific app installs. Draft by default; optionally send or schedule in the same approval with send / scheduledAt (not for WhatsApp template approval).",
-    "de": "Erstelle eine Marketing-Kampagne per E-Mail, WhatsApp, SMS oder Push. Zielgruppe: Segment, Tags, Kontakte oder (bei Push) App-Installationen. Standard: Entwurf. Optional mit send / scheduledAt in derselben Freigabe senden oder planen (nicht bei WhatsApp-Vorlagen-Freigabe).",
-    "fr": "Créez une campagne marketing par e-mail, WhatsApp, SMS ou push. Brouillon par défaut ; optionnellement envoyer ou planifier dans la même approbation avec send / scheduledAt (pas pour l'approbation de modèles WhatsApp).",
-    "es": "Crea una campaña de marketing por email, WhatsApp, SMS o push. Borrador por defecto; opcionalmente envía o programa en la misma aprobación con send / scheduledAt (no para aprobación de plantillas WhatsApp).",
-    "it": "Crea una campagna di marketing via email, WhatsApp, SMS o push. Bozza di default; opzionalmente invia o programma nella stessa approvazione con send / scheduledAt (non per approvazione template WhatsApp).",
-    "ro": "Creează o campanie de marketing prin email, WhatsApp, SMS sau push. Implicit schiță; opțional trimite sau programează în aceeași aprobare cu send / scheduledAt (nu pentru aprobarea șabloanelor WhatsApp)."
+    "en": "Create a marketing campaign via email, WhatsApp, SMS, or push. Target a saved segment, tags, specific contacts, or (for push) specific app installs. Draft by default; optionally send or schedule in the same approval with send / scheduledAt (not for WhatsApp template approval). Also accepts structured draft blocks for email (variants, Shop products/coupons and side-by-side rows) to create an editable draft for review.",
+    "de": "Erstelle eine Marketing-Kampagne per E-Mail, WhatsApp, SMS oder Push. Zielgruppe: Segment, Tags, Kontakte oder (bei Push) App-Installationen. Standard: Entwurf. Optional mit send / scheduledAt in derselben Freigabe senden oder planen (nicht bei WhatsApp-Vorlagen-Freigabe). Akzeptiert auch strukturierte Entwurfsblöcke für E-Mails (Varianten, Shop-Produkte/-Rabattcodes und nebeneinander angeordnete Reihen), um einen bearbeitbaren Entwurf zur Prüfung zu erstellen.",
+    "fr": "Créez une campagne marketing par e-mail, WhatsApp, SMS ou push. Brouillon par défaut ; optionnellement envoyer ou planifier dans la même approbation avec send / scheduledAt (pas pour l'approbation de modèles WhatsApp). Accepte aussi des blocs brouillon structurés pour l’e-mail (variantes, produits/coupons de la boutique et lignes côte à côte) afin de créer un brouillon modifiable à examiner.",
+    "es": "Crea una campaña de marketing por email, WhatsApp, SMS o push. Borrador por defecto; opcionalmente envía o programa en la misma aprobación con send / scheduledAt (no para aprobación de plantillas WhatsApp). También admite bloques borrador estructurados para correo (variantes, productos/cupones de la tienda y filas lado a lado) para crear un borrador editable y revisarlo.",
+    "it": "Crea una campagna di marketing via email, WhatsApp, SMS o push. Bozza di default; opzionalmente invia o programma nella stessa approvazione con send / scheduledAt (non per approvazione template WhatsApp). Accetta anche blocchi bozza strutturati per email (varianti, prodotti/coupon dello shop e righe affiancate) per creare una bozza modificabile da rivedere.",
+    "ro": "Creează o campanie de marketing prin email, WhatsApp, SMS sau push. Implicit schiță; opțional trimite sau programează în aceeași aprobare cu send / scheduledAt (nu pentru aprobarea șabloanelor WhatsApp). Acceptă și blocuri schiță structurate pentru e-mail (variante, produse/cupoane din magazin și rânduri alăturate) pentru a crea o schiță editabilă de revizuit."
   },
-  "bot": "Use when creating a campaign. Collect channel, content, and audience. For push: omit audience to target all subscribed installs, or pass segmentId / installIds / contactIds. Prefer one Freigabe: set send=true to start delivery after create, or scheduledAt (ISO future) to schedule — both imply send. Omit both for draft-only. WhatsApp template approval still needs create → submit → send separately. If content uses {{placeholders}}, set templateParams and/or aiParams. For HTML email pass the full HTML document as content.",
+  "bot": "Use when creating a campaign. Collect channel, content, and audience. For push: omit audience to target all subscribed installs, or pass segmentId / installIds / contactIds. Prefer one Freigabe: set send=true to start delivery after create, or scheduledAt (ISO future) to schedule — both imply send. Omit both for draft-only. WhatsApp template approval still needs create → submit → send separately. If content uses {{placeholders}}, set templateParams and/or aiParams. For HTML email pass the full HTML document as content. For email, prefer draftBlocks (structured WYSIWYG blocks with variants, Shop productSlug/couponId references, and 2-3 item rows) instead of raw HTML: draftBlocks creates a draft-only campaign (omit content/send/scheduledAt) and the output includes a reviewUrl for the user to review, change and distribute. For email and push, pass subject plus subjectB to enable an A/B subject/title test.",
   "vars": {
     "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
     "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
@@ -95,6 +95,22 @@
           "required": false
         },
         {
+          "name": "Subject B",
+          "as": "subjectB",
+          "description": {
+            "en": "Variant B subject (email) or title (push) for an A/B test. Requires Subject.",
+            "de": "Betreff (E-Mail) oder Titel (Push) für Variante B eines A/B-Tests. Erfordert Betreff.",
+            "fr": "Objet (e-mail) ou titre (push) de la variante B pour un test A/B. Nécessite Objet.",
+            "es": "Asunto (correo) o título (push) de la variante B para una prueba A/B. Requiere Asunto.",
+            "it": "Oggetto (email) o titolo (push) della variante B per un test A/B. Richiede Oggetto.",
+            "ro": "Subiect (e-mail) sau titlu (push) pentru varianta B a unui test A/B. Necesită Subiect."
+          },
+          "bot": "Optional. Only for email and push campaigns; requires subject. Split is roughly 50/50 and deterministic per recipient.",
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
           "name": "Content",
           "as": "content",
           "description": {
@@ -107,7 +123,8 @@
           },
           "type": "string",
           "source": "field",
-          "required": true
+          "required": false,
+          "bot": " Required unless draftBlocks is provided."
         },
         {
           "name": "Tags",
@@ -306,6 +323,22 @@
           "source": "field",
           "required": false,
           "default": "{{JOAI_TEAM_SLUG}}"
+        },
+        {
+          "name": "Draft blocks",
+          "as": "draftBlocks",
+          "description": {
+            "en": "Structured email draft blocks (variants, Shop products/coupons and side-by-side rows). Creates an editable draft; do not pass content, send or scheduledAt.",
+            "de": "Strukturierte E-Mail-Entwurfsblöcke (Varianten, Shop-Produkte/-Rabattcodes und Reihen nebeneinander). Erstellt einen bearbeitbaren Entwurf; content, send und scheduledAt weglassen.",
+            "fr": "Blocs brouillon d’e-mail structurés (variantes, produits/coupons de la boutique et lignes côte à côte). Crée un brouillon modifiable ; ne pas passer content, send ni scheduledAt.",
+            "es": "Bloques borrador de correo estructurados (variantes, productos/cupones de la tienda y filas lado a lado). Crea un borrador editable; no pasar content, send ni scheduledAt.",
+            "it": "Blocchi bozza email strutturati (varianti, prodotti/coupon dello shop e righe affiancate). Crea una bozza modificabile; non passare content, send né scheduledAt.",
+            "ro": "Blocuri schiță de e-mail structurate (variante, produse/cupoane din magazin și rânduri alăturate). Creează o schiță editabilă; nu trimite content, send sau scheduledAt."
+          },
+          "bot": "JSON array of email blocks. Types: heading{text,level?,align?,variant?}, paragraph{text,align?,variant?}, button{label,url,align?,variant?}, image{imageUrl,alt?,url?,align?,variant?}, divider{variant?}, spacer{size?,variant?}, product{productSlug,variant?}, coupon{couponId,variant?}, row{items:[{type:\"product\",productSlug}|{type:\"coupon\",couponId}] (2-3 items),variant?}. Use slugs from list_products and hashids from list_coupons. Common variant ids: heading standard|display|eyebrow, paragraph standard|lead|quote, button solid|pill|outline, image rounded|framed|banner, divider solid|dashed|short, spacer small|medium|large, product card|compact|minimal, coupon ticket|banner|inline, row equal|featured. Draft only: omit content, send and scheduledAt.",
+          "type": "json",
+          "source": "field",
+          "required": false
         }
       ],
       "output": {
@@ -314,7 +347,8 @@
         "channel": "out.data.channel",
         "status": "out.data.status",
         "totalCount": "out.data.totalCount",
-        "scheduledAt": "out.data.scheduledAt"
+        "scheduledAt": "out.data.scheduledAt",
+        "reviewUrl": "out.data.reviewUrl"
       }
     }
   ],
@@ -322,16 +356,17 @@
     "CAMPAIGN_ID": "out.data.id",
     "CAMPAIGN_NAME": "out.data.name",
     "CAMPAIGN_TOTAL": "out.data.totalCount",
-    "CAMPAIGN_STATUS": "out.data.status"
+    "CAMPAIGN_STATUS": "out.data.status",
+    "CAMPAIGN_REVIEW_URL": "out.data.reviewUrl"
   },
   "messages": {
     "success": {
-      "en": "Campaign '{{CAMPAIGN_NAME}}' is {{CAMPAIGN_STATUS}} for {{CAMPAIGN_TOTAL}} recipients.",
-      "de": "Kampagne '{{CAMPAIGN_NAME}}' ist {{CAMPAIGN_STATUS}} für {{CAMPAIGN_TOTAL}} Empfänger.",
-      "fr": "Campagne « {{CAMPAIGN_NAME}} » est {{CAMPAIGN_STATUS}} pour {{CAMPAIGN_TOTAL}} destinataires.",
-      "es": "Campaña « {{CAMPAIGN_NAME}} » está {{CAMPAIGN_STATUS}} para {{CAMPAIGN_TOTAL}} destinatarios.",
-      "it": "Campagna « {{CAMPAIGN_NAME}} » è {{CAMPAIGN_STATUS}} per {{CAMPAIGN_TOTAL}} destinatari.",
-      "ro": "Campania „{{CAMPAIGN_NAME}}” este {{CAMPAIGN_STATUS}} pentru {{CAMPAIGN_TOTAL}} destinatari."
+      "en": "Campaign '{{CAMPAIGN_NAME}}' is {{CAMPAIGN_STATUS}} for {{CAMPAIGN_TOTAL}} recipients. Review: {{CAMPAIGN_REVIEW_URL}}",
+      "de": "Kampagne '{{CAMPAIGN_NAME}}' ist {{CAMPAIGN_STATUS}} für {{CAMPAIGN_TOTAL}} Empfänger. Prüfen: {{CAMPAIGN_REVIEW_URL}}",
+      "fr": "Campagne « {{CAMPAIGN_NAME}} » est {{CAMPAIGN_STATUS}} pour {{CAMPAIGN_TOTAL}} destinataires. À examiner : {{CAMPAIGN_REVIEW_URL}}",
+      "es": "Campaña « {{CAMPAIGN_NAME}} » está {{CAMPAIGN_STATUS}} para {{CAMPAIGN_TOTAL}} destinatarios. Revisar: {{CAMPAIGN_REVIEW_URL}}",
+      "it": "Campagna « {{CAMPAIGN_NAME}} » è {{CAMPAIGN_STATUS}} per {{CAMPAIGN_TOTAL}} destinatari. Rivedi: {{CAMPAIGN_REVIEW_URL}}",
+      "ro": "Campania „{{CAMPAIGN_NAME}}” este {{CAMPAIGN_STATUS}} pentru {{CAMPAIGN_TOTAL}} destinatari. Verifică: {{CAMPAIGN_REVIEW_URL}}"
     },
     "error": {
       "en": "Failed to create campaign: {{MESSAGE}}",

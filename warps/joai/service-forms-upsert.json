@@ -1,0 +1,118 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Update Service Forms",
+  "title": {
+    "en": "Save service intake forms",
+    "de": "Formulare einer Dienstleistung speichern",
+    "es": "Guardar formularios del servicio",
+    "fr": "Enregistrer les formulaires du service",
+    "it": "Salva i moduli del servizio",
+    "ro": "Salvează formularele serviciului"
+  },
+  "description": {
+    "en": "Replace the intake forms linked to a service. Each entry has a form id and whether it is required. Pass an empty array to unlink all forms.",
+    "de": "Ersetze die mit einer Dienstleistung verknüpften Formulare. Jeder Eintrag hat eine Formular-ID und ob sie Pflicht ist. Eine leere Liste entfernt alle Verknüpfungen.",
+    "es": "Reemplaza los formularios vinculados a un servicio. Cada entrada tiene un id de formulario y si es obligatorio. Usa una lista vacía para desvincularlos.",
+    "fr": "Remplacez les formulaires liés à un service. Chaque entrée contient un id de formulaire et s’il est obligatoire. Utilisez une liste vide pour tout dissocier.",
+    "it": "Sostituisci i moduli collegati a un servizio. Ogni voce ha un id modulo e se è obbligatorio. Usa un array vuoto per scollegarli.",
+    "ro": "Înlocuiește formularele asociate unui serviciu. Fiecare intrare are un id de formular și dacă este obligatoriu. Folosește un array gol pentru a le deconecta."
+  },
+  "bot": "Use this to require intake forms for a service. Pass forms as [{id:'<form warp hashid>',required:true}]. Form warps must belong to the same team. Pass an empty array to remove all forms.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Save forms",
+        "de": "Formulare speichern",
+        "es": "Guardar formularios",
+        "fr": "Enregistrer les formulaires",
+        "it": "Salva moduli",
+        "ro": "Salvează formularele"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/services/{{service_id}}/forms",
+        "method": "PUT",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Service ID",
+          "as": "service_id",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "The hashid of the service",
+            "de": "Die Hashid der Dienstleistung",
+            "es": "El hashid del servicio",
+            "fr": "Le hashid du service",
+            "it": "L’hashid del servizio",
+            "ro": "Hashid-ul serviciului"
+          },
+          "position": "url:service_id",
+          "min": 1
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Team slug of the service. Defaults to the current team.",
+            "de": "Team-Slug der Dienstleistung. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo del servicio. Por defecto el equipo actual.",
+            "fr": "Slug de l’équipe du service. Par défaut l’équipe actuelle.",
+            "it": "Slug del team del servizio. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei serviciului. Implicit echipa curentă."
+          },
+          "default": "{{JOAI_TEAM_SLUG}}"
+        },
+        {
+          "name": "Forms",
+          "as": "forms",
+          "type": "json",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "JSON array of linked forms: [{id, required}]",
+            "de": "JSON-Array verknüpfter Formulare: [{id, required}]",
+            "es": "Array JSON de formularios vinculados: [{id, required}]",
+            "fr": "Tableau JSON des formulaires liés : [{id, required}]",
+            "it": "Array JSON di moduli collegati: [{id, required}]",
+            "ro": "Array JSON de formulare asociate: [{id, required}]"
+          }
+        }
+      ]
+    }
+  ],
+  "output": {
+    "forms": "out.data"
+  },
+  "messages": {
+    "success": {
+      "en": "Service forms saved.",
+      "de": "Formulare gespeichert.",
+      "es": "Formularios guardados.",
+      "fr": "Formulaires enregistrés.",
+      "it": "Moduli salvati.",
+      "ro": "Formularele au fost salvate."
+    },
+    "error": {
+      "en": "Failed to save service forms: {{MESSAGE}}",
+      "de": "Formulare konnten nicht gespeichert werden: {{MESSAGE}}",
+      "es": "No se pudieron guardar los formularios: {{MESSAGE}}",
+      "fr": "Impossible d’enregistrer les formulaires : {{MESSAGE}}",
+      "it": "Impossibile salvare i moduli: {{MESSAGE}}",
+      "ro": "Formularele nu au putut fi salvate: {{MESSAGE}}"
+    }
+  }
+}

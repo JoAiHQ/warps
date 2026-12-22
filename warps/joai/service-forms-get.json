@@ -1,0 +1,103 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Get Service Forms",
+  "title": {
+    "en": "List service intake forms",
+    "de": "Formulare einer Dienstleistung anzeigen",
+    "es": "Listar formularios del servicio",
+    "fr": "Lister les formulaires du service",
+    "it": "Elenca i moduli del servizio",
+    "ro": "Listează formularele serviciului"
+  },
+  "description": {
+    "en": "List the intake forms linked to a service and whether each is required.",
+    "de": "Liste die mit einer Dienstleistung verknüpften Formulare und ob sie Pflicht sind.",
+    "es": "Lista los formularios vinculados a un servicio y si son obligatorios.",
+    "fr": "Liste les formulaires liés à un service et indique s’ils sont obligatoires.",
+    "it": "Elenca i moduli collegati a un servizio e se sono obbligatori.",
+    "ro": "Listează formularele asociate unui serviciu și dacă sunt obligatorii."
+  },
+  "bot": "Use this to inspect which intake forms a service requires before a booking.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Load forms",
+        "de": "Formulare laden",
+        "es": "Cargar formularios",
+        "fr": "Charger les formulaires",
+        "it": "Carica moduli",
+        "ro": "Încarcă formularele"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/services/{{service_id}}/forms",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Service ID",
+          "as": "service_id",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "The hashid of the service",
+            "de": "Die Hashid der Dienstleistung",
+            "es": "El hashid del servicio",
+            "fr": "Le hashid du service",
+            "it": "L’hashid del servizio",
+            "ro": "Hashid-ul serviciului"
+          },
+          "position": "url:service_id",
+          "min": 1
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "description": {
+            "en": "Team slug of the service. Defaults to the current team.",
+            "de": "Team-Slug der Dienstleistung. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo del servicio. Por defecto el equipo actual.",
+            "fr": "Slug de l’équipe du service. Par défaut l’équipe actuelle.",
+            "it": "Slug del team del servizio. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei serviciului. Implicit echipa curentă."
+          },
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "forms": "out.data"
+  },
+  "messages": {
+    "success": {
+      "en": "Service forms loaded.",
+      "de": "Formulare geladen.",
+      "es": "Formularios cargados.",
+      "fr": "Formulaires chargés.",
+      "it": "Moduli caricati.",
+      "ro": "Formularele au fost încărcate."
+    },
+    "error": {
+      "en": "Failed to load service forms: {{MESSAGE}}",
+      "de": "Formulare konnten nicht geladen werden: {{MESSAGE}}",
+      "es": "No se pudieron cargar los formularios: {{MESSAGE}}",
+      "fr": "Impossible de charger les formulaires : {{MESSAGE}}",
+      "it": "Impossibile caricare i moduli: {{MESSAGE}}",
+      "ro": "Formularele nu au putut fi încărcate: {{MESSAGE}}"
+    }
+  }
+}

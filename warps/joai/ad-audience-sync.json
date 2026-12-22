@@ -1,0 +1,85 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Sync Ad Audience",
+  "title": {
+    "en": "Sync ad audience",
+    "de": "Werbe-Publikum synchronisieren",
+    "es": "Sincronizar audiencia de anuncios",
+    "fr": "Synchroniser une audience publicitaire",
+    "it": "Sincronizza pubblico pubblicitario",
+    "ro": "Sincronizează publicul de reclame"
+  },
+  "description": {
+    "en": "Build members from the source and create or update the platform custom audience or lookalike with hashed identifiers.",
+    "de": "Erstelle Mitglieder aus der Quelle und lege das Plattform-Publikum oder Ähnlichkeitspublikum mit gehashten Kennungen an oder aktualisiere es.",
+    "es": "Crea miembros desde el origen y crea o actualiza la audiencia personalizada o similar con identificadores hasheados.",
+    "fr": "Construit les membres depuis la source et crée ou met à jour l’audience personnalisée ou similaire avec des identifiants hachés.",
+    "it": "Crea i membri dalla fonte e crea o aggiorna il pubblico personalizzato o simile con identificatori con hash.",
+    "ro": "Construiește membrii din sursă și creează sau actualizează publicul personalizat sau similar cu identificatori cu hash."
+  },
+  "bot": "Sync an audience to the ad platform. Requires approval and writes an audit action.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Sync ad audience",
+        "de": "Werbe-Publikum synchronisieren",
+        "es": "Sincronizar audiencia de anuncios",
+        "fr": "Synchroniser une audience publicitaire",
+        "it": "Sincronizza pubblico pubblicitario",
+        "ro": "Sincronizează publicul de reclame"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/ads/audiences/{{audience_id}}/sync",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Audience ID",
+          "as": "audience_id",
+          "description": {
+            "en": "Audience hashid from list_ad_audiences",
+            "de": "Publikums-Hashid aus list_ad_audiences",
+            "es": "Hashid de la audiencia de list_ad_audiences",
+            "fr": "Hashid de l’audience depuis list_ad_audiences",
+            "it": "Hashid del pubblico da list_ad_audiences",
+            "ro": "Hashid-ul publicului din list_ad_audiences"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:audience_id"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "The slug of the team to operate on. Omit to use the current team.",
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "data": "out.data"
+  }
+}

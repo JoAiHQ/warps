@@ -18,6 +18,51 @@ export const meta: Record<string, WarpExtras> = {
     category: 'productivity',
     faq: { en: [{ question: 'How do I connect a custom domain to a site?', answer: 'Pass the bare hostname, for example example.com, as the custom domain. It must be unique across teams.' }], de: [{ question: 'Wie verbinde ich eine eigene Domain mit einer Website?', answer: 'Gib den nackten Hostname an, zum Beispiel example.com. Er muss teamübergreifend eindeutig sein.' }] },
   },
+  'site-custom-domain-verify': {
+    keywords: {
+      en: ['verify custom domain', 'domain verification', 'DNS TXT verification', 'site domain'],
+      de: ['eigene Domain verifizieren', 'Domain-Verifizierung', 'DNS-TXT-Verifizierung', 'Website-Domain'],
+      es: ['verificar dominio personalizado', 'verificación de dominio', 'verificación TXT DNS', 'dominio del sitio'],
+      fr: ['vérifier domaine personnalisé', 'vérification de domaine', 'vérification TXT DNS', 'domaine du site'],
+      it: ['verifica dominio personalizzato', 'verifica dominio', 'verifica TXT DNS', 'dominio del sito'],
+      ro: ['verifică domeniul personalizat', 'verificare domeniu', 'verificare TXT DNS', 'domeniul site-ului'],
+    },
+    useCases: {
+      en: ['Confirm ownership after adding a custom domain', 'Finish setting up a site domain for sign-in and publishing', 'Troubleshoot a custom domain that is still pending'],
+      de: ['Inhaberschaft nach dem Hinzufügen einer eigenen Domain bestätigen', 'Die Einrichtung einer Website-Domain für Anmeldung und Veröffentlichung abschließen', 'Eine eigene Domain prüfen, die noch ausstehend ist'],
+      es: ['Confirmar la propiedad tras añadir un dominio personalizado', 'Terminar de configurar el dominio de un sitio para iniciar sesión y publicar', 'Revisar un dominio personalizado que sigue pendiente'],
+      fr: ['Confirmer la propriété après l’ajout d’un domaine personnalisé', 'Terminer la configuration du domaine d’un site pour la connexion et la publication', 'Vérifier un domaine personnalisé encore en attente'],
+      it: ['Confermare la proprietà dopo aver aggiunto un dominio personalizzato', 'Completare la configurazione del dominio di un sito per accesso e pubblicazione', 'Controllare un dominio personalizzato ancora in attesa'],
+      ro: ['Confirmă proprietatea după adăugarea unui domeniu personalizat', 'Finalizează configurarea domeniului unui site pentru autentificare și publicare', 'Verifică un domeniu personalizat încă în așteptare'],
+    },
+    category: 'infrastructure',
+    faq: {
+      en: [
+        { question: 'When should I verify a custom domain?', answer: 'After saving the domain on the site and adding the returned DNS TXT record or verification URL.' },
+        { question: 'What happens after verification?', answer: 'The domain becomes trusted for site sign-in and delivery once DNS points to the site host.' },
+      ],
+      de: [
+        { question: 'Wann sollte ich eine eigene Domain verifizieren?', answer: 'Nachdem du die Domain an der Website gespeichert und den zurückgegebenen DNS-TXT-Eintrag oder die Verifizierungs-URL angelegt hast.' },
+        { question: 'Was passiert nach der Verifizierung?', answer: 'Die Domain ist für Anmeldung und Auslieferung der Website freigegeben, sobald der DNS-Eintrag auf den Website-Host zeigt.' },
+      ],
+      es: [
+        { question: '¿Cuándo debo verificar un dominio personalizado?', answer: 'Después de guardar el dominio en el sitio y añadir el registro TXT DNS o la URL de verificación devueltos.' },
+        { question: '¿Qué ocurre tras la verificación?', answer: 'El dominio queda autorizado para iniciar sesión y servir el sitio cuando el DNS apunta al host del sitio.' },
+      ],
+      fr: [
+        { question: 'Quand faut-il vérifier un domaine personnalisé ?', answer: 'Après avoir enregistré le domaine sur le site et ajouté l’enregistrement TXT DNS ou l’URL de vérification fournis.' },
+        { question: 'Que se passe-t-il après la vérification ?', answer: 'Le domaine est accepté pour la connexion et la diffusion du site dès que le DNS pointe vers l’hôte du site.' },
+      ],
+      it: [
+        { question: 'Quando verificare un dominio personalizzato?', answer: 'Dopo aver salvato il dominio sul sito e aggiunto il record TXT DNS o l’URL di verifica restituiti.' },
+        { question: 'Cosa succede dopo la verifica?', answer: 'Il dominio diventa autorizzato per l’accesso e la distribuzione del sito quando il DNS punta all’host del sito.' },
+      ],
+      ro: [
+        { question: 'Când ar trebui să verific un domeniu personalizat?', answer: 'După ce salvezi domeniul pe site și adaugi înregistrarea TXT DNS sau URL-ul de verificare primite.' },
+        { question: 'Ce se întâmplă după verificare?', answer: 'Domeniul devine acceptat pentru autentificare și livrarea site-ului după ce DNS-ul indică găzduirea site-ului.' },
+      ],
+    },
+  },
   'site-delete': {
     keywords: {
       en: ['delete site', 'remove website', 'delete website record', 'remove site monitoring', 'site cleanup'],
@@ -1413,6 +1458,26 @@ export const meta: Record<string, WarpExtras> = {
     },
     category: 'productivity',
   },
+  'service-resource-requirements-get': {
+    keywords: { en: ['service resource requirements', 'booking resources per service', 'resource allocation'], de: ['Ressourcenanforderungen', 'Buchungsressourcen pro Dienstleistung'] },
+    useCases: { en: ['Inspect which resources a service needs', 'Troubleshoot booking resource allocation'], de: ['Anzeigen, welche Ressourcen eine Dienstleistung braucht', 'Ressourcenzuweisung prüfen'] },
+    category: 'productivity',
+  },
+  'service-resource-requirements-upsert': {
+    keywords: { en: ['set service requirements', 'require practitioner room', 'booking resource requirement'], de: ['Ressourcenanforderungen setzen', 'Mitarbeiter Raum erforderlich'] },
+    useCases: { en: ['Require a practitioner and a room for a service', 'Clear service resource requirements'], de: ['Mitarbeiter und Raum für eine Dienstleistung verlangen', 'Ressourcenanforderungen entfernen'] },
+    category: 'productivity',
+  },
+  'service-forms-get': {
+    keywords: { en: ['service forms', 'intake forms', 'required forms'], de: ['Dienstleistungsformulare', 'Pflichtformulare'] },
+    useCases: { en: ['See which intake forms are linked to a service'], de: ['Verknüpfte Formulare einer Dienstleistung anzeigen'] },
+    category: 'productivity',
+  },
+  'service-forms-upsert': {
+    keywords: { en: ['set service forms', 'require intake form', 'booking form attachment'], de: ['Formulare einer Dienstleistung setzen', 'Pflichtformular Buchung'] },
+    useCases: { en: ['Require an intake form before booking a service', 'Unlink all forms from a service'], de: ['Pflichtformular vor der Buchung verlangen', 'Alle Formulare von einer Dienstleistung entfernen'] },
+    category: 'productivity',
+  },
   'service-delete': {
     keywords: {
       en: ['delete service', 'remove service', 'archive service', 'service catalog cleanup'],
@@ -2091,6 +2156,103 @@ export const meta: Record<string, WarpExtras> = {
       ],
       de: [
         { question: 'Kann ich das Löschen rückgängig machen?', answer: 'Nein. Das Löschen ist endgültig.' },
+      ],
+    },
+  },
+  'coupon-code-issue': {
+    keywords: {
+      en: ['issue voucher', 'issue voucher code', 'gift card code', 'create voucher code', 'gift voucher', 'issue discount code', 'birthday coupon code'],
+      de: ['Gutschein ausgeben', 'Gutschein-Code ausgeben', 'Geschenkkarte Code', 'Gutschein-Code erstellen', 'Geschenkgutschein', 'Rabattcode ausgeben', 'Geburtstagsgutschein'],
+    },
+    useCases: {
+      en: ['Issue a gift-voucher code after a customer pays on site', 'Create several voucher codes for a promotion', 'Email a voucher code to a recipient', 'Give each birthday contact a unique discount code that expires after a set time'],
+      de: ['Einen Gutschein-Code ausgeben, nachdem der Kunde vor Ort bezahlt hat', 'Mehrere Gutschein-Codes für eine Aktion erstellen', 'Einen Gutschein-Code per E-Mail an einen Empfänger senden', 'Jedem Geburtstagskontakt einen eindeutigen Rabattcode mit zeitlicher Gültigkeit ausgeben'],
+    },
+    category: 'commerce',
+    faq: {
+      en: [
+        { question: 'Are codes generated automatically?', answer: 'Yes. The server generates unique VCH-XXXX-XXXX voucher codes and coupon-specific discount codes.' },
+        { question: 'Can I set when issued codes expire?', answer: 'Yes. Pass expiresAt for an exact ISO timestamp with timezone or validForMinutes for a duration from issue; do not combine them, and the parent coupon expiry still caps the result.' },
+      ],
+      de: [
+        { question: 'Werden die Codes automatisch erzeugt?', answer: 'Ja. Der Server erzeugt eindeutige VCH-XXXX-XXXX Gutschein-Codes und coupon-spezifische Rabattcodes.' },
+        { question: 'Kann ich das Ablaufdatum ausgegebener Codes festlegen?', answer: 'Ja. Gib expiresAt als exakten ISO-Zeitstempel mit Zeitzone oder validForMinutes als Dauer ab Ausgabe an; nicht kombinieren – das Ablaufdatum des übergeordneten Coupons begrenzt das Ergebnis weiterhin.' },
+      ],
+    },
+  },
+  'coupon-code-list': {
+    keywords: {
+      en: ['list voucher codes', 'issued vouchers', 'voucher balances', 'gift card codes'],
+      de: ['Gutschein-Codes auflisten', 'ausgegebene Gutscheine', 'Gutschein-Guthaben', 'Geschenkkarten-Codes'],
+    },
+    useCases: {
+      en: ['See which voucher codes were issued', 'Check remaining voucher balances', 'Find an issued voucher by code'],
+      de: ['Sehen, welche Gutschein-Codes ausgegeben wurden', 'Verbleibende Gutschein-Guthaben prüfen', 'Einen ausgegebenen Gutschein anhand des Codes finden'],
+    },
+    category: 'commerce',
+    faq: {
+      en: [
+        { question: 'Can I filter by status?', answer: 'The list is paginated; use the code lookup to inspect one voucher.' },
+      ],
+      de: [
+        { question: 'Kann ich nach Status filtern?', answer: 'Die Liste ist paginiert; nutze die Code-Prüfung, um einen Gutschein anzusehen.' },
+      ],
+    },
+  },
+  'coupon-code-get': {
+    keywords: {
+      en: ['check voucher', 'voucher balance', 'voucher status', 'lookup voucher code'],
+      de: ['Gutschein prüfen', 'Gutschein-Guthaben', 'Gutschein-Status', 'Gutschein-Code prüfen'],
+    },
+    useCases: {
+      en: ['Check a voucher balance before redeeming', 'Verify whether a voucher is still valid', 'Look up the coupon behind a voucher code'],
+      de: ['Das Guthaben eines Gutscheins vor dem Einlösen prüfen', 'Prüfen, ob ein Gutschein noch gültig ist', 'Den Gutschein hinter einem Code nachschlagen'],
+    },
+    category: 'commerce',
+    faq: {
+      en: [
+        { question: 'Does this redeem the voucher?', answer: 'No. It only reads the voucher.' },
+      ],
+      de: [
+        { question: 'Wird der Gutschein dabei eingelöst?', answer: 'Nein. Er wird nur gelesen.' },
+      ],
+    },
+  },
+  'coupon-code-redeem': {
+    keywords: {
+      en: ['redeem voucher', 'use voucher code', 'redeem gift card', 'partial voucher redemption'],
+      de: ['Gutschein einlösen', 'Gutschein-Code verwenden', 'Geschenkkarte einlösen', 'Gutschein teilweise einlösen'],
+    },
+    useCases: {
+      en: ['Redeem the full value of a voucher', 'Use part of a voucher balance', 'Link a voucher redemption to an order or appointment'],
+      de: ['Den vollen Wert eines Gutscheins einlösen', 'Einen Teil des Gutschein-Guthabens verwenden', 'Eine Gutschein-Einlösung mit einer Bestellung oder einem Termin verknüpfen'],
+    },
+    category: 'commerce',
+    faq: {
+      en: [
+        { question: 'Can I redeem part of a voucher?', answer: 'Yes. Provide amount in cents and the remaining balance stays on the code.' },
+      ],
+      de: [
+        { question: 'Kann ich einen Gutschein teilweise einlösen?', answer: 'Ja. Gib den Betrag in Cent an; das restliche Guthaben bleibt am Code.' },
+      ],
+    },
+  },
+  'coupon-code-void': {
+    keywords: {
+      en: ['void voucher', 'cancel voucher code', 'invalidate voucher', 'block voucher'],
+      de: ['Gutschein stornieren', 'Gutschein-Code abbrechen', 'Gutschein ungültig machen', 'Gutschein sperren'],
+    },
+    useCases: {
+      en: ['Void a lost or misused voucher code', 'Cancel a voucher after a refund', 'Make a voucher unusable'],
+      de: ['Einen verlorenen oder missbrauchten Gutschein-Code stornieren', 'Einen Gutschein nach einer Rückerstattung abbrechen', 'Einen Gutschein unbrauchbar machen'],
+    },
+    category: 'commerce',
+    faq: {
+      en: [
+        { question: 'Can a voided voucher be restored?', answer: 'No. Issue a new code instead.' },
+      ],
+      de: [
+        { question: 'Kann ein stornierter Gutschein wiederhergestellt werden?', answer: 'Nein. Gib stattdessen einen neuen Code aus.' },
       ],
     },
   },

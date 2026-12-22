@@ -1,0 +1,142 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: List Coupon Codes",
+  "title": {
+    "en": "List voucher codes",
+    "de": "Gutschein-Codes auflisten",
+    "fr": "Lister les codes de bon",
+    "es": "Listar códigos de vale",
+    "it": "Elenca i codici del buono",
+    "ro": "Listează codurile de voucher"
+  },
+  "description": {
+    "en": "List issued voucher codes for a gift-voucher coupon, including balance, status and expiry.",
+    "de": "Ausgegebene Gutschein-Codes für einen Gutschein auflisten, inklusive Guthaben, Status und Ablaufdatum.",
+    "fr": "Liste les codes émis pour un coupon cadeau, avec solde, statut et expiration.",
+    "es": "Lista los códigos emitidos para un cupón de vale regalo, con saldo, estado y caducidad.",
+    "it": "Elenca i codici emessi per un coupon buono regalo, con saldo, stato e scadenza.",
+    "ro": "Listează codurile emise pentru un cupon voucher cadou, cu sold, stare și expirare."
+  },
+  "bot": "Use when the user wants to see issued voucher codes for a coupon. Returns a paginated list with balance, status and expiry.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "List codes",
+        "de": "Codes auflisten",
+        "fr": "Lister les codes",
+        "es": "Listar códigos",
+        "it": "Elenca codici",
+        "ro": "Listează coduri"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/coupons/{{coupon_id}}/codes?page={{page}}&perPage={{perPage}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Coupon ID",
+          "as": "coupon_id",
+          "description": {
+            "en": "Coupon hash ID.",
+            "de": "Gutschein-Hash-ID.",
+            "fr": "ID hash du coupon.",
+            "es": "ID hash del cupón.",
+            "it": "ID hash del coupon.",
+            "ro": "ID hash al cuponului."
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:coupon_id"
+        },
+        {
+          "name": "Page",
+          "as": "page",
+          "description": {
+            "en": "Page number.",
+            "de": "Seitenzahl.",
+            "fr": "Numéro de page.",
+            "es": "Número de página.",
+            "it": "Numero di pagina.",
+            "ro": "Numărul paginii."
+          },
+          "type": "uint16",
+          "source": "field",
+          "required": false,
+          "position": "query",
+          "default": 1
+        },
+        {
+          "name": "Per page",
+          "as": "perPage",
+          "description": {
+            "en": "Items per page (max 100).",
+            "de": "Einträge pro Seite (max. 100).",
+            "fr": "Éléments par page (max 100).",
+            "es": "Elementos por página (máx. 100).",
+            "it": "Elementi per pagina (max 100).",
+            "ro": "Elemente pe pagină (max 100)."
+          },
+          "type": "uint16",
+          "source": "field",
+          "required": false,
+          "position": "query",
+          "default": 50
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug for this action. Defaults to the current team.",
+            "de": "Team-Slug für diese Aktion. Standardmäßig das aktuelle Team.",
+            "fr": "Slug d'équipe pour cette action. Par défaut l'équipe actuelle.",
+            "es": "Slug del equipo para esta acción. Por defecto el equipo actual.",
+            "it": "Slug del team per questa azione. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei pentru această acțiune. Implicit echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "bot": "The slug of the team to operate on. Omit to use the current team."
+        }
+      ],
+      "output": {
+        "CODES": "out.data",
+        "CODES_COUNT": "out.data.length"
+      }
+    }
+  ],
+  "output": {
+    "CODES": "out.data",
+    "CODES_COUNT": "out.data.length"
+  },
+  "messages": {
+    "success": {
+      "en": "Found {{CODES_COUNT}} voucher code(s).",
+      "de": "{{CODES_COUNT}} Gutschein-Code(s) gefunden.",
+      "fr": "{{CODES_COUNT}} code(s) de bon trouvé(s).",
+      "es": "{{CODES_COUNT}} código(s) de vale encontrados.",
+      "it": "{{CODES_COUNT}} codice/i del buono trovati.",
+      "ro": "{{CODES_COUNT}} cod(uri) de voucher găsite."
+    },
+    "error": {
+      "en": "Failed to list voucher codes: {{MESSAGE}}",
+      "de": "Gutschein-Codes konnten nicht geladen werden: {{MESSAGE}}",
+      "fr": "Échec du chargement des codes : {{MESSAGE}}",
+      "es": "Error al listar los códigos: {{MESSAGE}}",
+      "it": "Impossibile elencare i codici: {{MESSAGE}}",
+      "ro": "Nu s-au putut lista codurile: {{MESSAGE}}"
+    }
+  }
+}

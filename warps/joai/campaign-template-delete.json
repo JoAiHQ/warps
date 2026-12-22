@@ -1,0 +1,100 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Delete Campaign Template",
+  "title": {
+    "en": "Delete a campaign template",
+    "de": "Kampagnenvorlage löschen",
+    "fr": "Supprimer un modèle de campagne",
+    "es": "Eliminar una plantilla de campaña",
+    "it": "Elimina un template di campagna",
+    "ro": "Șterge un șablon de campanie"
+  },
+  "description": {
+    "en": "Permanently delete a saved campaign template.",
+    "de": "Lösche eine gespeicherte Kampagnenvorlage dauerhaft.",
+    "fr": "Supprime définitivement un modèle de campagne enregistré.",
+    "es": "Elimina permanentemente una plantilla de campaña guardada.",
+    "it": "Elimina definitivamente un template di campagna salvato.",
+    "ro": "Șterge definitiv un șablon de campanie salvat."
+  },
+  "bot": "Use when the user wants to remove a saved campaign template. List campaign templates first to find the template ID.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Delete template",
+        "de": "Vorlage löschen",
+        "fr": "Supprimer le modèle",
+        "es": "Eliminar plantilla",
+        "it": "Elimina template",
+        "ro": "Șterge șablonul"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/campaign-templates/{{template_id}}",
+        "method": "DELETE",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Template ID",
+          "as": "template_id",
+          "description": {
+            "en": "The hashid of the template to delete",
+            "de": "Die Hashid der zu löschenden Vorlage",
+            "fr": "Le hashid du modèle à supprimer",
+            "es": "El hashid de la plantilla a eliminar",
+            "it": "L'hashid del template da eliminare",
+            "ro": "Hashid-ul șablonului de șters"
+          },
+          "type": "string",
+          "position": "url:template_id",
+          "source": "field",
+          "required": true,
+          "min": 1
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "fr": "Slug de l'équipe. Par défaut l'équipe actuelle.",
+            "es": "Slug del equipo. Por defecto el equipo actual.",
+            "it": "Slug del team. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei. Implicit echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "messages": {
+    "success": {
+      "en": "Template deleted.",
+      "de": "Vorlage gelöscht.",
+      "fr": "Modèle supprimé.",
+      "es": "Plantilla eliminada.",
+      "it": "Template eliminato.",
+      "ro": "Șablon șters."
+    },
+    "error": {
+      "en": "Failed to delete template: {{MESSAGE}}",
+      "de": "Vorlage konnte nicht gelöscht werden: {{MESSAGE}}",
+      "fr": "Échec de la suppression : {{MESSAGE}}",
+      "es": "No se pudo eliminar la plantilla: {{MESSAGE}}",
+      "it": "Eliminazione del template non riuscita: {{MESSAGE}}",
+      "ro": "Ștergerea șablonului a eșuat: {{MESSAGE}}"
+    }
+  }
+}

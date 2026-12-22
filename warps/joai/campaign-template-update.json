@@ -1,0 +1,264 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Update Campaign Template",
+  "title": {
+    "en": "Update a campaign template",
+    "de": "Kampagnenvorlage aktualisieren",
+    "fr": "Mettre à jour un modèle de campagne",
+    "es": "Actualizar una plantilla de campaña",
+    "it": "Aggiorna un template di campagna",
+    "ro": "Actualizează un șablon de campanie"
+  },
+  "description": {
+    "en": "Update a saved campaign template with new content and placeholder mappings.",
+    "de": "Aktualisiere eine gespeicherte Kampagnenvorlage mit neuem Inhalt und Platzhalterzuordnungen.",
+    "fr": "Mets à jour un modèle de campagne enregistré avec un nouveau contenu et des mappages de placeholders.",
+    "es": "Actualiza una plantilla de campaña guardada con nuevo contenido y marcadores.",
+    "it": "Aggiorna un template di campagna salvato con nuovi contenuti e mappature dei segnaposto.",
+    "ro": "Actualizează un șablon de campanie salvat cu conținut și mapări de placeholder-uri noi."
+  },
+  "bot": "Use when the user wants to edit a saved campaign template. This replaces the template content and mappings; every placeholder must be mapped in templateParams or aiParams.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Update template",
+        "de": "Vorlage aktualisieren",
+        "fr": "Mettre à jour le modèle",
+        "es": "Actualizar plantilla",
+        "it": "Aggiorna template",
+        "ro": "Actualizează șablonul"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/campaign-templates/{{template_id}}",
+        "method": "PUT",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Template ID",
+          "as": "template_id",
+          "description": {
+            "en": "The hashid of the template to update",
+            "de": "Die Hashid der zu aktualisierenden Vorlage",
+            "fr": "Le hashid du modèle à mettre à jour",
+            "es": "El hashid de la plantilla a actualizar",
+            "it": "L'hashid del template da aggiornare",
+            "ro": "Hashid-ul șablonului de actualizat"
+          },
+          "type": "string",
+          "position": "url:template_id",
+          "source": "field",
+          "required": true,
+          "min": 1
+        },
+        {
+          "name": "Name",
+          "as": "name",
+          "description": {
+            "en": "Template name",
+            "de": "Vorlagenname",
+            "fr": "Nom du modèle",
+            "es": "Nombre de la plantilla",
+            "it": "Nome template",
+            "ro": "Nume șablon"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "payload:name"
+        },
+        {
+          "name": "Channel",
+          "as": "channel",
+          "description": {
+            "en": "Delivery channel",
+            "de": "Versandkanal",
+            "fr": "Canal de livraison",
+            "es": "Canal de envío",
+            "it": "Canale di invio",
+            "ro": "Canal de trimitere"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "payload:channel",
+          "options": {
+            "email": "Email",
+            "whatsapp": "WhatsApp",
+            "sms": "SMS",
+            "push": "Push"
+          }
+        },
+        {
+          "name": "Subject",
+          "as": "subject",
+          "description": {
+            "en": "Email subject or push title",
+            "de": "E-Mail-Betreff oder Push-Titel",
+            "fr": "Objet d'email ou titre push",
+            "es": "Asunto de email o título push",
+            "it": "Oggetto email o titolo push",
+            "ro": "Subiect email sau titlu push"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:subject"
+        },
+        {
+          "name": "Subject B",
+          "as": "subjectB",
+          "description": {
+            "en": "Optional variant B subject/title for an A/B test (email and push only; requires subject)",
+            "de": "Optionaler Betreff/Titel Variante B für einen A/B-Test (nur E-Mail und Push; erfordert Betreff)",
+            "fr": "Objet/titre variante B facultatif pour un test A/B (e-mail et push uniquement ; nécessite un objet)",
+            "es": "Asunto/título variante B opcional para una prueba A/B (solo email y push; requiere asunto)",
+            "it": "Oggetto/titolo variante B facoltativo per un test A/B (solo email e push; richiede oggetto)",
+            "ro": "Subiect/titlu variante B opțional pentru un test A/B (doar email și push; necesită subiect)"
+          },
+          "bot": "Required along with subject when configuring an A/B test. Only supported for email and push templates.",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:subjectB"
+        },
+        {
+          "name": "Content",
+          "as": "content",
+          "description": {
+            "en": "Message content with {{placeholders}}",
+            "de": "Nachrichteninhalt mit {{Platzhaltern}}",
+            "fr": "Contenu du message avec {{placeholders}}",
+            "es": "Contenido del mensaje con {{marcadores}}",
+            "it": "Contenuto del messaggio con {{segnaposto}}",
+            "ro": "Conținutul mesajului cu {{placeholder-uri}}"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "payload:content"
+        },
+        {
+          "name": "Language",
+          "as": "language",
+          "description": {
+            "en": "WhatsApp template language code",
+            "de": "WhatsApp-Vorlagensprache",
+            "fr": "Code de langue du modèle WhatsApp",
+            "es": "Código de idioma de la plantilla WhatsApp",
+            "it": "Codice lingua template WhatsApp",
+            "ro": "Cod limbă șablon WhatsApp"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:language"
+        },
+        {
+          "name": "Category",
+          "as": "category",
+          "description": {
+            "en": "WhatsApp template category",
+            "de": "WhatsApp-Vorlagenkategorie",
+            "fr": "Catégorie du modèle WhatsApp",
+            "es": "Categoría de plantilla WhatsApp",
+            "it": "Categoria template WhatsApp",
+            "ro": "Categorie șablon WhatsApp"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:category",
+          "options": {
+            "MARKETING": "MARKETING",
+            "UTILITY": "UTILITY",
+            "AUTHENTICATION": "AUTHENTICATION"
+          }
+        },
+        {
+          "name": "Template params",
+          "as": "templateParams",
+          "description": {
+            "en": "Static placeholder map as JSON object",
+            "de": "Statische Platzhalterzuordnung als JSON-Objekt",
+            "fr": "Mappage statique des placeholders en objet JSON",
+            "es": "Mapa estático de marcadores como objeto JSON",
+            "it": "Mappa statica dei segnaposto come oggetto JSON",
+            "ro": "Hartă statică de placeholder-uri ca obiect JSON"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false,
+          "position": "payload:templateParams"
+        },
+        {
+          "name": "AI params",
+          "as": "aiParams",
+          "description": {
+            "en": "AI placeholder prompts as JSON object",
+            "de": "KI-Platzhalter-Prompts als JSON-Objekt",
+            "fr": "Prompts IA des placeholders en objet JSON",
+            "es": "Prompts de IA para marcadores como objeto JSON",
+            "it": "Prompt IA per segnaposto come oggetto JSON",
+            "ro": "Prompturi AI pentru placeholder-uri ca obiect JSON"
+          },
+          "type": "json",
+          "source": "field",
+          "required": false,
+          "position": "payload:aiParams"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "fr": "Slug de l'équipe. Par défaut l'équipe actuelle.",
+            "es": "Slug del equipo. Por defecto el equipo actual.",
+            "it": "Slug del team. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei. Implicit echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ],
+      "output": {
+        "id": "out.data.id",
+        "name": "out.data.name"
+      }
+    }
+  ],
+  "output": {
+    "TEMPLATE_ID": "out.data.id",
+    "TEMPLATE_NAME": "out.data.name"
+  },
+  "messages": {
+    "success": {
+      "en": "Template '{{TEMPLATE_NAME}}' updated.",
+      "de": "Vorlage '{{TEMPLATE_NAME}}' aktualisiert.",
+      "fr": "Modèle « {{TEMPLATE_NAME}} » mis à jour.",
+      "es": "Plantilla «{{TEMPLATE_NAME}}» actualizada.",
+      "it": "Template «{{TEMPLATE_NAME}}» aggiornato.",
+      "ro": "Șablonul „{{TEMPLATE_NAME}}” a fost actualizat."
+    },
+    "error": {
+      "en": "Failed to update template: {{MESSAGE}}",
+      "de": "Vorlage konnte nicht aktualisiert werden: {{MESSAGE}}",
+      "fr": "Échec de la mise à jour : {{MESSAGE}}",
+      "es": "No se pudo actualizar la plantilla: {{MESSAGE}}",
+      "it": "Aggiornamento del template non riuscito: {{MESSAGE}}",
+      "ro": "Actualizarea șablonului a eșuat: {{MESSAGE}}"
+    }
+  }
+}

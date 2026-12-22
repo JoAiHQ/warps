@@ -1,0 +1,112 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Cancel Campaign Schedule",
+  "title": {
+    "en": "Cancel a campaign schedule",
+    "de": "Geplanten Kampagnenversand abbrechen",
+    "fr": "Annuler une planification de campagne",
+    "es": "Cancelar la programación de una campaña",
+    "it": "Annulla la programmazione di una campagna",
+    "ro": "Anulează programarea campaniei"
+  },
+  "description": {
+    "en": "Cancel a scheduled campaign send and return it to a draft.",
+    "de": "Breche den geplanten Versand einer Kampagne ab und setze sie zurück in den Entwurf.",
+    "fr": "Annule l’envoi planifié d’une campagne et la remet au brouillon.",
+    "es": "Cancela el envío programado de una campaña y la devuelve a borrador.",
+    "it": "Annulla l’invio programmato di una campagna e la riporta in bozza.",
+    "ro": "Anulează trimiterea programată a campaniei și o readuce în starea de schiță."
+  },
+  "bot": "Used by cancel_campaign with scheduled=true to cancel a scheduled send and return it to draft.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Cancel schedule",
+        "de": "Planung abbrechen",
+        "fr": "Annuler la planification",
+        "es": "Cancelar programación",
+        "it": "Annulla programmazione",
+        "ro": "Anulează programarea"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/campaigns/{{campaign_id}}/cancel-schedule",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Campaign ID",
+          "as": "campaign_id",
+          "description": {
+            "en": "The hashid of the campaign",
+            "de": "Die Hashid der Kampagne",
+            "fr": "Le hashid de la campagne",
+            "es": "El hashid de la campaña",
+            "it": "L'hashid della campagna",
+            "ro": "Hashid-ul campaniei"
+          },
+          "bot": "The campaign hash ID. If the user refers to a campaign by name, list campaigns first to find the matching ID.",
+          "type": "string",
+          "position": "url:campaign_id",
+          "source": "field",
+          "required": true,
+          "min": 1
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "fr": "Slug de l’équipe. Par défaut l’équipe actuelle.",
+            "es": "Slug del equipo. Por defecto el equipo actual.",
+            "it": "Slug del team. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei. Implicit echipa curentă."
+          },
+          "bot": "The slug of the team the campaign belongs to. Omit to use the current team.",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ],
+      "output": {
+        "id": "out.data.id",
+        "name": "out.data.name",
+        "status": "out.data.status"
+      }
+    }
+  ],
+  "output": {
+    "CAMPAIGN_ID": "out.data.id",
+    "CAMPAIGN_NAME": "out.data.name",
+    "CAMPAIGN_STATUS": "out.data.status"
+  },
+  "messages": {
+    "success": {
+      "en": "Campaign schedule cancelled.",
+      "de": "Kampagnen-Planung abgebrochen.",
+      "fr": "Planification de campagne annulée.",
+      "es": "Programación de campaña cancelada.",
+      "it": "Programmazione della campagna annullata.",
+      "ro": "Programarea campaniei a fost anulată."
+    },
+    "error": {
+      "en": "Failed to cancel schedule: {{MESSAGE}}",
+      "de": "Planung konnte nicht abgebrochen werden: {{MESSAGE}}",
+      "fr": "Échec de l’annulation de la planification : {{MESSAGE}}",
+      "es": "No se pudo cancelar la programación: {{MESSAGE}}",
+      "it": "Impossibile annullare la programmazione: {{MESSAGE}}",
+      "ro": "Anularea programării a eșuat: {{MESSAGE}}"
+    }
+  }
+}

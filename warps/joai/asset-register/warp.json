@@ -1,0 +1,90 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Asset Register",
+  "title": {
+    "en": "Asset register",
+    "de": "Anlagenverzeichnis",
+    "fr": "Registre des immobilisations",
+    "es": "Registro de inmovilizado",
+    "it": "Registro cespiti",
+    "ro": "Registrul activelor"
+  },
+  "description": {
+    "en": "Show the Anlagenspiegel and Anlagenverzeichnis for a fiscal year, with movements by category, reconciliation against the ledger and totals.",
+    "de": "Anlagenspiegel und Anlagenverzeichnis für ein Geschäftsjahr anzeigen, mit Bewegungen je Kategorie, Abgleich mit dem Journal und Summen.",
+    "fr": "Affiche l’Anlagenspiegel et le registre des immobilisations pour un exercice, avec mouvements par catégorie, rapprochement avec le journal et totaux.",
+    "es": "Muestra el Anlagenspiegel y el registro de inmovilizado de un ejercicio, con movimientos por categoría, conciliación con el diario y totales.",
+    "it": "Mostra Anlagenspiegel e registro cespiti di un esercizio, con movimenti per categoria, riconciliazione con il giornale e totali.",
+    "ro": "Afișează Anlagenspiegel și registrul activelor pentru un exercițiu, cu mișcări pe categorii, reconciliere cu jurnalul și totaluri."
+  },
+  "bot": "Use when the user asks for the Anlagenverzeichnis, Anlagenspiegel, or year-end asset report for the accountant.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Asset register",
+        "de": "Anlagenverzeichnis",
+        "fr": "Registre des immobilisations",
+        "es": "Registro de inmovilizado",
+        "it": "Registro cespiti",
+        "ro": "Registrul activelor"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/asset-register?fiscalYear={{fiscalYear}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Fiscal year",
+          "as": "fiscalYear",
+          "type": "number",
+          "source": "field",
+          "required": true,
+          "description": {
+            "en": "Fiscal year (YYYY)",
+            "de": "Geschäftsjahr (JJJJ)",
+            "fr": "Exercice (AAAA)",
+            "es": "Ejercicio (AAAA)",
+            "it": "Esercizio (AAAA)",
+            "ro": "Exercițiu (AAAA)"
+          },
+          "bot": "Fiscal year between 2000 and 2100.",
+          "position": "query"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "type": "string",
+          "position": "url:team",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "description": {
+            "en": "Team slug for this action. Defaults to the current team.",
+            "de": "Team-Slug für diese Aktion. Standardmäßig das aktuelle Team.",
+            "fr": "Slug de l’équipe pour cette action. Par défaut, l’équipe actuelle.",
+            "es": "Slug del equipo para esta acción. Por defecto, el equipo actual.",
+            "it": "Slug del team per questa azione. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei pentru această acțiune. Implicit echipa curentă."
+          },
+          "bot": "The slug of the team to operate on. Omit to use the current team."
+        }
+      ],
+      "output": {
+        "register": "out.data"
+      }
+    }
+  ],
+  "output": {
+    "ASSET_REGISTER": "out.data"
+  },
+  "ui": "https://raw.githubusercontent.com/JoAiHQ/warps/dev/warps/joai/asset-register/chatapp.eedea83d.dist.html"
+}

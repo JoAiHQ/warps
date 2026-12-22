@@ -1,0 +1,118 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "Appointments: Delete Resource Block",
+  "title": {
+    "en": "Delete resource block",
+    "de": "Ressourcensperre löschen",
+    "es": "Eliminar bloqueo de recurso",
+    "fr": "Supprimer le blocage de ressource",
+    "it": "Elimina blocco risorsa",
+    "ro": "Șterge blocare resursă"
+  },
+  "description": {
+    "en": "Remove a booking resource or area availability block.",
+    "de": "Eine Sperre für eine Buchungsressource oder einen Bereich entfernen.",
+    "es": "Elimina un bloqueo de disponibilidad de recurso o zona.",
+    "fr": "Supprime un blocage de disponibilité de ressource ou de zone.",
+    "it": "Rimuovi un blocco di disponibilità di risorsa o area.",
+    "ro": "Elimină o blocare a disponibilității pentru o resursă sau zonă."
+  },
+  "bot": "Use this when a booking resource or area becomes available again earlier than planned.",
+  "vars": {
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Remove block",
+        "de": "Sperre entfernen",
+        "es": "Eliminar bloqueo",
+        "fr": "Supprimer le blocage",
+        "it": "Rimuovi blocco",
+        "ro": "Elimină blocarea"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/teams/{{team}}/appointments/resource-blocks/{{blockId}}?place={{place}}",
+        "method": "DELETE",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Team slug. Defaults to the current team.",
+            "fr": "Team slug. Defaults to the current team.",
+            "it": "Team slug. Defaults to the current team.",
+            "ro": "Team slug. Defaults to the current team."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "position": "url:team"
+        },
+        {
+          "name": "Place",
+          "as": "place",
+          "description": {
+            "en": "Optional place slug or ID. Defaults to the primary bookable place.",
+            "de": "Optionaler Ort-Slug oder ID. Standardmäßig der primäre buchbare Ort.",
+            "es": "Slug o ID opcional de la ubicación. Por defecto la ubicación reservable principal.",
+            "fr": "Slug ou ID facultatif du lieu. Par défaut le lieu réservable principal.",
+            "it": "Slug o ID facoltativo della sede. Predefinito la sede prenotabile principale.",
+            "ro": "Slug sau ID opțional al locației. Implicit locația rezervabilă principală."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Block ID",
+          "as": "blockId",
+          "description": {
+            "en": "Availability block ID from list_resource_blocks",
+            "de": "Sperr-ID aus list_resource_blocks",
+            "es": "ID de bloqueo de list_resource_blocks",
+            "fr": "ID de blocage depuis list_resource_blocks",
+            "it": "ID blocco da list_resource_blocks",
+            "ro": "ID blocare din list_resource_blocks"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:blockId"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "DELETED": "out.data.deleted"
+  },
+  "messages": {
+    "error": {
+      "en": "Failed to delete resource block: {{MESSAGE}}",
+      "de": "Ressourcensperre konnte nicht gelöscht werden: {{MESSAGE}}",
+      "es": "No se pudo eliminar el bloqueo de recurso: {{MESSAGE}}",
+      "fr": "Impossible de supprimer le blocage de ressource : {{MESSAGE}}",
+      "it": "Impossibile eliminare il blocco della risorsa: {{MESSAGE}}",
+      "ro": "Blocarea resursei nu a putut fi ștearsă: {{MESSAGE}}"
+    },
+    "success": {
+      "en": "Resource block deleted.",
+      "de": "Ressourcensperre gelöscht.",
+      "es": "Bloqueo de recurso eliminado.",
+      "fr": "Blocage de ressource supprimé.",
+      "it": "Blocco risorsa eliminato.",
+      "ro": "Blocarea resursei a fost ștearsă."
+    }
+  }
+}

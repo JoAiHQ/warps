@@ -1,0 +1,104 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Verify Custom Domain",
+  "title": {
+    "en": "Verify custom domain",
+    "de": "Eigene Domain verifizieren",
+    "es": "Verificar dominio personalizado",
+    "fr": "Vérifier le domaine personnalisé",
+    "it": "Verifica dominio personalizzato",
+    "ro": "Verifică domeniul personalizat"
+  },
+  "description": {
+    "en": "Verify a website’s saved custom domain by checking its DNS TXT record or verification URL. Run it after updating the site’s custom domain and adding the returned verification record so the domain is trusted for site sign-in and delivery.",
+    "de": "Verifiziert die gespeicherte eigene Domain einer Website anhand ihres DNS-TXT-Eintrags oder der Verifizierungs-URL. Führe die Aktion aus, nachdem du die eigene Domain der Website aktualisiert und den zurückgegebenen Verifizierungseintrag angelegt hast, damit die Domain für Anmeldung und Auslieferung der Website freigegeben wird.",
+    "es": "Verifica el dominio personalizado guardado de un sitio web comprobando su registro TXT DNS o su URL de verificación. Ejecútala después de actualizar el dominio personalizado del sitio y añadir el registro de verificación devuelto para que el dominio se acepte al iniciar sesión y servir el sitio.",
+    "fr": "Vérifie le domaine personnalisé enregistré d’un site web en contrôlant son enregistrement TXT DNS ou son URL de vérification. Lance-la après avoir mis à jour le domaine personnalisé du site et ajouté l’enregistrement de vérification fourni, afin que le domaine soit accepté pour la connexion et la diffusion du site.",
+    "it": "Verifica il dominio personalizzato salvato di un sito web controllandone il record TXT DNS o l’URL di verifica. Eseguila dopo aver aggiornato il dominio personalizzato del sito e aggiunto il record di verifica restituito, così il dominio è autorizzato per l’accesso e la distribuzione del sito.",
+    "ro": "Verifică domeniul personalizat salvat al unui site web verificând înregistrarea sa TXT DNS sau URL-ul de verificare. Ruleaz-o după ce ai actualizat domeniul personalizat al site-ului și ai adăugat înregistrarea de verificare primită, astfel încât domeniul să fie acceptat pentru autentificarea și livrarea site-ului."
+  },
+  "bot": "Use after site-update saves customDomain and the DNS verification record or verification URL is in place. The site must already have a saved custom domain; this confirms ownership so the domain can sign in and serve the site. Requires site-manage permission on the team.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Verify domain",
+        "de": "Domain verifizieren",
+        "es": "Verificar dominio",
+        "fr": "Vérifier le domaine",
+        "it": "Verifica dominio",
+        "ro": "Verifică domeniul"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/sites/{{siteId}}/custom-domain/verify",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Site ID",
+          "as": "siteId",
+          "description": {
+            "en": "The site hashid from site-list.",
+            "de": "Die Website-Hashid aus site-list.",
+            "es": "El hashid del sitio desde site-list.",
+            "fr": "L’identifiant du site depuis site-list.",
+            "it": "L’hashid del sito da site-list.",
+            "ro": "Hashid-ul site-ului din site-list."
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:siteId",
+          "min": 1
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug of the site. Defaults to the current team.",
+            "de": "Team-Slug der Website. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo del sitio. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe du site. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team del sito. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei site-ului. Implicit echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "SITE_ID": "out.result.id",
+    "CUSTOM_DOMAIN": "out.result.customDomain",
+    "VERIFIED_AT": "out.result.customDomainVerifiedAt"
+  },
+  "messages": {
+    "success": {
+      "en": "Custom domain verified: {{CUSTOM_DOMAIN}}",
+      "de": "Eigene Domain verifiziert: {{CUSTOM_DOMAIN}}",
+      "es": "Dominio personalizado verificado: {{CUSTOM_DOMAIN}}",
+      "fr": "Domaine personnalisé vérifié : {{CUSTOM_DOMAIN}}",
+      "it": "Dominio personalizzato verificato: {{CUSTOM_DOMAIN}}",
+      "ro": "Domeniu personalizat verificat: {{CUSTOM_DOMAIN}}"
+    },
+    "error": {
+      "en": "Could not verify custom domain: {{MESSAGE}}",
+      "de": "Eigene Domain konnte nicht verifiziert werden: {{MESSAGE}}",
+      "es": "No se pudo verificar el dominio personalizado: {{MESSAGE}}",
+      "fr": "Impossible de vérifier le domaine personnalisé : {{MESSAGE}}",
+      "it": "Impossibile verificare il dominio personalizzato: {{MESSAGE}}",
+      "ro": "Domeniul personalizat nu a putut fi verificat: {{MESSAGE}}"
+    }
+  }
+}

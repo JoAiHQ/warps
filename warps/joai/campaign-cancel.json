@@ -1,0 +1,112 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Cancel Campaign",
+  "title": {
+    "en": "Cancel a sending campaign",
+    "de": "Laufenden Kampagnenversand abbrechen",
+    "fr": "Annuler une campagne en cours",
+    "es": "Cancelar una campaña en envío",
+    "it": "Annulla una campagna in invio",
+    "ro": "Anulează o campanie în curs"
+  },
+  "description": {
+    "en": "Stop an in-flight campaign. Remaining recipients are marked as failed. Only available while the campaign is sending.",
+    "de": "Stoppe eine laufende Kampagne. Verbleibende Empfänger werden als fehlgeschlagen markiert. Nur verfügbar, solange die Kampagne sendet.",
+    "fr": "Arrête une campagne en cours. Les destinataires restants sont marqués comme échoués. Disponible uniquement pendant l’envoi.",
+    "es": "Detén una campaña en curso. Los destinatarios restantes se marcan como fallidos. Solo disponible mientras la campaña se envía.",
+    "it": "Interrompi una campagna in corso. I destinatari rimanenti vengono segnati come falliti. Disponibile solo durante l’invio.",
+    "ro": "Oprește o campanie în curs. Destinatarii rămași sunt marcați ca eșuați. Disponibil doar cât timp campania se trimite."
+  },
+  "bot": "Use only when the user explicitly asks to stop a campaign that is currently sending. For a scheduled campaign, call cancel_campaign with scheduled=true instead.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Cancel campaign",
+        "de": "Kampagne abbrechen",
+        "fr": "Annuler la campagne",
+        "es": "Cancelar campaña",
+        "it": "Annulla campagna",
+        "ro": "Anulează campania"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/campaigns/{{campaign_id}}/cancel",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Campaign ID",
+          "as": "campaign_id",
+          "description": {
+            "en": "The hashid of the campaign",
+            "de": "Die Hashid der Kampagne",
+            "fr": "Le hashid de la campagne",
+            "es": "El hashid de la campaña",
+            "it": "L'hashid della campagna",
+            "ro": "Hashid-ul campaniei"
+          },
+          "bot": "The campaign hash ID. If the user refers to a campaign by name, list campaigns first to find the matching ID.",
+          "type": "string",
+          "position": "url:campaign_id",
+          "source": "field",
+          "required": true,
+          "min": 1
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "fr": "Slug de l’équipe. Par défaut l’équipe actuelle.",
+            "es": "Slug del equipo. Por defecto el equipo actual.",
+            "it": "Slug del team. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei. Implicit echipa curentă."
+          },
+          "bot": "The slug of the team the campaign belongs to. Omit to use the current team.",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ],
+      "output": {
+        "id": "out.data.id",
+        "name": "out.data.name",
+        "status": "out.data.status"
+      }
+    }
+  ],
+  "output": {
+    "CAMPAIGN_ID": "out.data.id",
+    "CAMPAIGN_NAME": "out.data.name",
+    "CAMPAIGN_STATUS": "out.data.status"
+  },
+  "messages": {
+    "success": {
+      "en": "Campaign cancelled.",
+      "de": "Kampagne abgebrochen.",
+      "fr": "Campagne annulée.",
+      "es": "Campaña cancelada.",
+      "it": "Campagna annullata.",
+      "ro": "Campanie anulată."
+    },
+    "error": {
+      "en": "Failed to cancel campaign: {{MESSAGE}}",
+      "de": "Kampagne konnte nicht abgebrochen werden: {{MESSAGE}}",
+      "fr": "Échec de l’annulation de la campagne : {{MESSAGE}}",
+      "es": "No se pudo cancelar la campaña: {{MESSAGE}}",
+      "it": "Impossibile annullare la campagna: {{MESSAGE}}",
+      "ro": "Anularea campaniei a eșuat: {{MESSAGE}}"
+    }
+  }
+}

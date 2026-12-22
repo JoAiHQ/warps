@@ -1,0 +1,101 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Change Ad Experiment Budget",
+  "title": {
+    "en": "Change ad experiment budget",
+    "de": "Budget des Werbe-Experiments ändern",
+    "es": "Cambiar presupuesto del experimento",
+    "fr": "Modifier le budget du test publicitaire",
+    "it": "Modifica budget del test pubblicitario",
+    "ro": "Modifică bugetul experimentului"
+  },
+  "description": {
+    "en": "Change a running ad experiment daily budget within caps and the scale-step limit.",
+    "de": "Tägliches Budget eines laufenden Werbe-Experiments innerhalb der Grenzen und der Skalierungsstufe ändern.",
+    "es": "Cambia el presupuesto diario de un experimento activo dentro de los límites y del paso de escala.",
+    "fr": "Modifie le budget quotidien d’un test actif dans les plafonds et la limite d’augmentation.",
+    "it": "Modifica il budget giornaliero di un test attivo entro limiti e passo di scala.",
+    "ro": "Modifică bugetul zilnic al unui experiment activ în limitele și pasul de scalare."
+  },
+  "bot": "Change the daily budget. Enforces 12h interval, scale step, daily and monthly caps, and kill switch.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Change ad experiment budget",
+        "de": "Budget des Werbe-Experiments ändern",
+        "es": "Cambiar presupuesto del experimento",
+        "fr": "Modifier le budget du test publicitaire",
+        "it": "Modifica budget del test pubblicitario",
+        "ro": "Modifică bugetul experimentului"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/ads/experiments/{{experiment_id}}/budget",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Experiment ID",
+          "as": "experiment_id",
+          "description": {
+            "en": "experiment_id",
+            "de": "experiment_id",
+            "es": "experiment_id",
+            "fr": "experiment_id",
+            "it": "experiment_id",
+            "ro": "experiment_id"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:experiment_id"
+        },
+        {
+          "name": "budgetCents",
+          "as": "budgetCents",
+          "description": {
+            "en": "Experiment daily budget in minor units",
+            "de": "Tägliches Experimentbudget in der kleinsten Einheit",
+            "es": "Presupuesto diario del experimento en la unidad mínima",
+            "fr": "Budget quotidien du test dans l’unité minimale",
+            "it": "Budget giornaliero del test nell’unità minima",
+            "ro": "Bugetul zilnic al experimentului în unitatea minimă"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "payload:budgetCents"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "The slug of the team to operate on. Omit to use the current team.",
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "data": "out.data"
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Issue Coupon Codes",
+  "title": {
+    "en": "Issue coupon codes",
+    "de": "Gutschein-Codes ausgeben",
+    "fr": "Émettre des codes de coupon",
+    "es": "Emitir códigos de cupón",
+    "it": "Emetti codici coupon",
+    "ro": "Emite coduri de cupon"
+  },
+  "description": {
+    "en": "Issue one or more unique coupon codes for a discount coupon or gift voucher. Codes are generated server-side; voucher codes can be emailed to the recipient.",
+    "de": "Einen oder mehrere eindeutige Gutschein-Codes für einen Rabattgutschein oder Geschenkgutschein ausgeben. Die Codes werden serverseitig erzeugt; Gutschein-Codes können per E-Mail an den Empfänger gesendet werden.",
+    "fr": "Émet un ou plusieurs codes de coupon uniques pour un coupon de réduction ou un bon cadeau. Les codes sont générés côté serveur ; les codes de bon peuvent être envoyés par e-mail au destinataire.",
+    "es": "Emite uno o varios códigos de cupón únicos para un cupón de descuento o vale regalo. Los códigos se generan en el servidor; los códigos de vale pueden enviarse por correo al destinatario.",
+    "it": "Emetti uno o più codici coupon univoci per un coupon sconto o un buono regalo. I codici vengono generati sul server; i codici del buono possono essere inviati via email al destinatario.",
+    "ro": "Emite unul sau mai multe coduri de cupon unice pentru un cupon de reducere sau voucher cadou. Codurile sunt generate pe server; codurile de voucher pot fi trimise prin e-mail destinatarului."
+  },
+  "bot": "Use when the user wants to issue unique coupon codes for a discount coupon or gift voucher. Requires the coupon ID and quantity. Optionally link contactId/orderId and set code expiry via expiresAt (exact ISO timestamp) or validForMinutes; voucher codes can be emailed to a recipient.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Issue codes",
+        "de": "Codes ausgeben",
+        "fr": "Émettre les codes",
+        "es": "Emitir códigos",
+        "it": "Emetti codici",
+        "ro": "Emite coduri"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/coupons/{{coupon_id}}/codes",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Coupon ID",
+          "as": "coupon_id",
+          "description": {
+            "en": "Coupon hash ID.",
+            "de": "Gutschein-Hash-ID.",
+            "fr": "ID hash du coupon.",
+            "es": "ID hash del cupón.",
+            "it": "ID hash del coupon.",
+            "ro": "ID hash al cuponului."
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:coupon_id"
+        },
+        {
+          "name": "Quantity",
+          "as": "quantity",
+          "description": {
+            "en": "Number of codes to issue (1-100).",
+            "de": "Anzahl der auszugebenden Codes (1-100).",
+            "fr": "Nombre de codes à émettre (1-100).",
+            "es": "Número de códigos a emitir (1-100).",
+            "it": "Numero di codici da emettere (1-100).",
+            "ro": "Numărul de coduri de emis (1-100)."
+          },
+          "type": "uint16",
+          "source": "field",
+          "required": false,
+          "default": 1
+        },
+        {
+          "name": "Contact ID",
+          "as": "contactId",
+          "description": {
+            "en": "Optional contact hash ID to personalise the codes.",
+            "de": "Optionale Kontakt-Hash-ID zur Personalisierung.",
+            "fr": "ID hash du contact facultative pour personnaliser les codes.",
+            "es": "ID hash de contacto opcional para personalizar los códigos.",
+            "it": "ID hash del contatto facoltativo per personalizzare i codici.",
+            "ro": "ID hash de contact opțional pentru personalizarea codurilor."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Order ID",
+          "as": "orderId",
+          "description": {
+            "en": "Optional order hash ID to link the codes to an order.",
+            "de": "Optionale Bestell-Hash-ID, um die Codes mit einer Bestellung zu verknüpfen.",
+            "fr": "ID hash de commande facultative pour lier les codes à une commande.",
+            "es": "ID hash de pedido opcional para vincular los códigos a un pedido.",
+            "it": "ID hash dell’ordine facoltativo per collegare i codici a un ordine.",
+            "ro": "ID hash de comandă opțional pentru a lega codurile de o comandă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Expires at",
+          "as": "expiresAt",
+          "description": {
+            "en": "Optional exact code expiry as an ISO 8601 timestamp with timezone (e.g. 2026-07-01T18:00:00+02:00). Capped at the parent coupon expiry. Do not combine with validForMinutes.",
+            "de": "Optionales exaktes Ablaufdatum des Codes als ISO-8601-Zeitstempel mit Zeitzone (z. B. 2026-07-01T18:00:00+02:00). Auf das Ablaufdatum des übergeordneten Coupons begrenzt. Nicht mit validForMinutes kombinieren.",
+            "fr": "Date d’expiration exacte facultative du code au format horodatage ISO 8601 avec fuseau horaire (par ex. 2026-07-01T18:00:00+02:00). Plafonnée à l’expiration du coupon parent. Ne pas combiner avec validForMinutes.",
+            "es": "Fecha de caducidad exacta opcional del código como marca de tiempo ISO 8601 con zona horaria (p. ej. 2026-07-01T18:00:00+02:00). Limitada a la caducidad del cupón principal. No combinar con validForMinutes.",
+            "it": "Scadenza esatta facoltativa del codice come timestamp ISO 8601 con fuso orario (es. 2026-07-01T18:00:00+02:00). Limitata alla scadenza del coupon principale. Non combinare con validForMinutes.",
+            "ro": "Expirare exactă opțională a codului ca marcaj de timp ISO 8601 cu fus orar (de ex. 2026-07-01T18:00:00+02:00). Limitată la expirarea cuponului principal. Nu combina cu validForMinutes."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Valid for (minutes)",
+          "as": "validForMinutes",
+          "description": {
+            "en": "Optional code validity in minutes from issue (e.g. 240 for 4 hours, 259200 for 180 days). Capped at the parent coupon expiry. Do not combine with expiresAt.",
+            "de": "Optionale Gültigkeit des Codes in Minuten ab Ausgabe (z. B. 240 für 4 Stunden, 259200 für 180 Tage). Auf das Ablaufdatum des übergeordneten Coupons begrenzt. Nicht mit expiresAt kombinieren.",
+            "fr": "Validité facultative du code en minutes à compter de son émission (par ex. 240 pour 4 heures, 259200 pour 180 jours). Plafonnée à l’expiration du coupon parent. Ne pas combiner avec expiresAt.",
+            "es": "Validez opcional del código en minutos desde su emisión (p. ej. 240 para 4 horas, 259200 para 180 días). Limitada a la caducidad del cupón principal. No combinar con expiresAt.",
+            "it": "Validità facoltativa del codice in minuti dall’emissione (es. 240 per 4 ore, 259200 per 180 giorni). Limitata alla scadenza del coupon principale. Non combinare con expiresAt.",
+            "ro": "Valabilitate opțională a codului în minute de la emitere (de ex. 240 pentru 4 ore, 259200 pentru 180 de zile). Limitată la expirarea cuponului principal. Nu combina cu expiresAt."
+          },
+          "type": "integer",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Email",
+          "as": "email",
+          "description": {
+            "en": "Optional email address to send voucher codes to (voucher coupons only).",
+            "de": "Optionale E-Mail-Adresse für den Versand von Gutschein-Codes (nur Geschenkgutscheine).",
+            "fr": "Adresse e-mail facultative pour envoyer les codes de bon (bons cadeaux uniquement).",
+            "es": "Dirección de correo opcional para enviar los códigos de vale (solo vales regalo).",
+            "it": "Indirizzo e-mail facoltativo per inviare i codici del buono (solo buoni regalo).",
+            "ro": "Adresă de e-mail opțională pentru trimiterea codurilor de voucher (doar vouchere cadou)."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Recipient name",
+          "as": "name",
+          "description": {
+            "en": "Optional recipient name for the email.",
+            "de": "Optionaler Empfängername für die E-Mail.",
+            "fr": "Nom du destinataire facultatif pour l’e-mail.",
+            "es": "Nombre del destinatario opcional para el correo.",
+            "it": "Nome del destinatario facoltativo per l’e-mail.",
+            "ro": "Numele destinatarului opțional pentru e-mail."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug for this action. Defaults to the current team.",
+            "de": "Team-Slug für diese Aktion. Standardmäßig das aktuelle Team.",
+            "fr": "Slug d'équipe pour cette action. Par défaut l'équipe actuelle.",
+            "es": "Slug del equipo para esta acción. Por defecto el equipo actual.",
+            "it": "Slug del team per questa azione. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei pentru această acțiune. Implicit echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "bot": "The slug of the team to operate on. Omit to use the current team."
+        }
+      ],
+      "output": {
+        "COUPON_CODE_COUNT": "out.data.length",
+        "COUPON_CODE": "out.data.0.code",
+        "COUPON_CODE_ID": "out.data.0.id"
+      }
+    }
+  ],
+  "output": {
+    "COUPON_CODE_COUNT": "out.data.length",
+    "COUPON_CODE": "out.data.0.code",
+    "COUPON_CODE_ID": "out.data.0.id"
+  },
+  "messages": {
+    "success": {
+      "en": "Issued {{COUPON_CODE_COUNT}} coupon code(s).",
+      "de": "{{COUPON_CODE_COUNT}} Gutschein-Code(s) ausgegeben.",
+      "fr": "{{COUPON_CODE_COUNT}} code(s) de coupon émis.",
+      "es": "{{COUPON_CODE_COUNT}} código(s) de cupón emitidos.",
+      "it": "{{COUPON_CODE_COUNT}} codice/i coupon emessi.",
+      "ro": "{{COUPON_CODE_COUNT}} cod(uri) de cupon emise."
+    },
+    "error": {
+      "en": "Failed to issue coupon codes: {{MESSAGE}}",
+      "de": "Gutschein-Codes konnten nicht ausgegeben werden: {{MESSAGE}}",
+      "fr": "Échec de l’émission des codes : {{MESSAGE}}",
+      "es": "Error al emitir los códigos: {{MESSAGE}}",
+      "it": "Impossibile emettere i codici: {{MESSAGE}}",
+      "ro": "Nu s-au putut emite codurile: {{MESSAGE}}"
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Start Ad Account OAuth",
+  "title": {
+    "en": "Start ad account OAuth",
+    "de": "Werbekonto-OAuth starten",
+    "es": "Iniciar OAuth de cuenta de anuncios",
+    "fr": "Démarrer OAuth du compte publicitaire",
+    "it": "Avvia OAuth account pubblicitario",
+    "ro": "Pornește OAuth pentru contul de reclame"
+  },
+  "description": {
+    "en": "Return the provider authorization URL to connect an ad account with OAuth. The browser callback creates or updates the account and starts automatic sync.",
+    "de": "Gibt die Autorisierungs-URL zurück, um ein Werbekonto per OAuth zu verbinden. Der Browser-Callback legt das Konto an oder aktualisiert es und startet die automatische Synchronisierung.",
+    "es": "Devuelve la URL de autorización del proveedor para conectar una cuenta de anuncios con OAuth. El callback crea o actualiza la cuenta e inicia la sincronización automática.",
+    "fr": "Renvoie l’URL d’autorisation du fournisseur pour connecter un compte publicitaire avec OAuth. Le callback crée ou met à jour le compte et lance la synchronisation automatique.",
+    "it": "Restituisce l’URL di autorizzazione del provider per collegare un account pubblicitario con OAuth. Il callback crea o aggiorna l’account e avvia la sincronizzazione automatica.",
+    "ro": "Returnează URL-ul de autorizare al furnizorului pentru a conecta un cont de reclame cu OAuth. Callback-ul creează sau actualizează contul și pornește sincronizarea automată."
+  },
+  "bot": "Return an OAuth authorization URL the user can open to connect an ad account.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Start ad account OAuth",
+        "de": "Werbekonto-OAuth starten",
+        "es": "Iniciar OAuth de cuenta de anuncios",
+        "fr": "Démarrer OAuth du compte publicitaire",
+        "it": "Avvia OAuth account pubblicitario",
+        "ro": "Pornește OAuth pentru contul de reclame"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/ads/oauth/{{platform}}/start",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Platform",
+          "as": "platform",
+          "description": {
+            "en": "Ad platform: meta, google, tiktok or linkedin",
+            "de": "Werbeplattform: meta, google, tiktok oder linkedin",
+            "es": "Plataforma: meta, google, tiktok o linkedin",
+            "fr": "Plateforme : meta, google, tiktok ou linkedin",
+            "it": "Piattaforma: meta, google, tiktok o linkedin",
+            "ro": "Platformă: meta, google, tiktok sau linkedin"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:platform",
+          "options": {
+            "meta": "Meta",
+            "google": "Google Ads",
+            "tiktok": "TikTok Ads",
+            "linkedin": "LinkedIn Ads"
+          }
+        },
+        {
+          "name": "Return origin",
+          "as": "returnOrigin",
+          "description": {
+            "en": "Frontend origin to return to after authorization",
+            "de": "Frontend-Origin, zu dem nach der Autorisierung zurückgekehrt wird",
+            "es": "Origen del frontend al que volver tras la autorización",
+            "fr": "Origine du frontend vers laquelle revenir après l’autorisation",
+            "it": "Origine del frontend a cui tornare dopo l’autorizzazione",
+            "ro": "Originea frontend-ului la care să se revină după autorizare"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:returnOrigin"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "The slug of the team to operate on. Omit to use the current team.",
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "data": "out.data"
+  }
+}

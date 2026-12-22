@@ -1,0 +1,101 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Pause Ad Experiment",
+  "title": {
+    "en": "Pause ad experiment",
+    "de": "Werbe-Experiment pausieren",
+    "es": "Pausar experimento de anuncios",
+    "fr": "Mettre en pause un test publicitaire",
+    "it": "Metti in pausa il test pubblicitario",
+    "ro": "Pune pe pauză experimentul de reclame"
+  },
+  "description": {
+    "en": "Pause a running ad experiment and its ads on the platform.",
+    "de": "Ein laufendes Werbe-Experiment und seine Anzeigen auf der Plattform pausieren.",
+    "es": "Pausa un experimento activo y sus anuncios en la plataforma.",
+    "fr": "Mets en pause un test actif et ses annonces sur la plateforme.",
+    "it": "Metti in pausa un test attivo e i suoi annunci sulla piattaforma.",
+    "ro": "Pune pe pauză un experiment activ și reclamele sale pe platformă."
+  },
+  "bot": "Pause a running experiment. Allowed even during a kill switch so spend stops.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Pause ad experiment",
+        "de": "Werbe-Experiment pausieren",
+        "es": "Pausar experimento de anuncios",
+        "fr": "Mettre en pause un test publicitaire",
+        "it": "Metti in pausa il test pubblicitario",
+        "ro": "Pune pe pauză experimentul de reclame"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/ads/experiments/{{experiment_id}}/pause",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Experiment ID",
+          "as": "experiment_id",
+          "description": {
+            "en": "experiment_id",
+            "de": "experiment_id",
+            "es": "experiment_id",
+            "fr": "experiment_id",
+            "it": "experiment_id",
+            "ro": "experiment_id"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:experiment_id"
+        },
+        {
+          "name": "reason",
+          "as": "reason",
+          "description": {
+            "en": "Reason for pausing",
+            "de": "Grund für die Pause",
+            "es": "Motivo de la pausa",
+            "fr": "Raison de la pause",
+            "it": "Motivo della pausa",
+            "ro": "Motivul pauzei"
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:reason"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "The slug of the team to operate on. Omit to use the current team.",
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "data": "out.data"
+  }
+}

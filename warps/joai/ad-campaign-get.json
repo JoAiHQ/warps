@@ -1,0 +1,85 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Read Ad Campaign",
+  "title": {
+    "en": "Read one ad campaign",
+    "de": "Werbekampagne lesen",
+    "es": "Leer campaña de anuncios",
+    "fr": "Lire une campagne publicitaire",
+    "it": "Leggi campagna pubblicitaria",
+    "ro": "Citește campania de reclame"
+  },
+  "description": {
+    "en": "Read one ad campaign with market, budget, target, status and platform id.",
+    "de": "Liest eine Werbekampagne mit Markt, Budget, Ziel, Status und Plattform-ID.",
+    "es": "Lee una campaña con mercado, presupuesto, objetivo, estado e ID de plataforma.",
+    "fr": "Lit une campagne avec marché, budget, cible, statut et ID de plateforme.",
+    "it": "Legge una campagna con mercato, budget, obiettivo, stato e ID piattaforma.",
+    "ro": "Citește o campanie cu piață, buget, țintă, stare și ID de platformă."
+  },
+  "bot": "Read one ad campaign.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Read ad campaign",
+        "de": "Werbekampagne lesen",
+        "es": "Leer campaña de anuncios",
+        "fr": "Lire la campagne publicitaire",
+        "it": "Leggi campagna pubblicitaria",
+        "ro": "Citește campania de reclame"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/ads/campaigns/{{campaign_id}}",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Campaign ID",
+          "as": "campaign_id",
+          "description": {
+            "en": "Campaign hashid from list_ad_campaigns",
+            "de": "Kampagnen-Hashid aus list_ad_campaigns",
+            "es": "Hashid de la campaña de list_ad_campaigns",
+            "fr": "Hashid de la campagne depuis list_ad_campaigns",
+            "it": "Hashid della campagna da list_ad_campaigns",
+            "ro": "Hashid-ul campaniei din list_ad_campaigns"
+          },
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:campaign_id"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "bot": "The slug of the team to operate on. Omit to use the current team.",
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "data": "out.data"
+  }
+}
