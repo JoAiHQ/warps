@@ -58,7 +58,11 @@ If you see any of these in `git status` after editing source files, reset or uns
 
 Every warp must meet these requirements before it can be considered complete:
 
-### 1. Warp JSON — Descriptions
+### 1. Warp JSON — Naming
+
+- Name warps from domain to action: `<brand>-<domain>-<action>`, e.g. `cloudflare-dns-record-create`, never verb first like `cloudflare-create-dns-record`.
+
+### 2. Warp JSON — Descriptions
 
 - The `description` field must be 2-3 sentences, optimized for SEO and LLM search discoverability.
 - Include relevant keywords naturally — mention the brand/service name, what the action does, and who benefits.
