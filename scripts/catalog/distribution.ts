@@ -293,8 +293,11 @@ type ResolvedBrandManifests = {
   mcp: NormalizedMcpConfig
 }
 
-function discoverBrandScreenshots(repoRoot: string, brandName: string, branch: string): string[] {
-  const imagesDir = path.join(getBrandDirectory(repoRoot, brandName), 'images')
+function discoverBrandScreenshots(repoRoot: string, brandName: string, brandSlug: string, branch: string): string[] {
+  const brandDir = [brandName, brandSlug]
+    .map((name) => getBrandDirectory(repoRoot, name))
+    .find((dir) => fs.existsSync(dir))
+  const imagesDir = path.join(brandDir ?? getBrandDirectory(repoRoot, brandName), 'images')
   if (!fs.existsSync(imagesDir)) return []
 
   const files = fs
@@ -334,7 +337,7 @@ async function resolveBrandManifests(
 
   const normalized = normalizeManifest(distribution)
   if (normalized.review.screenshots.length === 0) {
-    normalized.review.screenshots = discoverBrandScreenshots(repoRoot, brandName, branch)
+    normalized.review.screenshots = discoverBrandScreenshots(repoRoot, brandName, brandSlug, branch)
   }
 
   return {
