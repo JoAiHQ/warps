@@ -80,7 +80,7 @@ function Main() {
       }
     : view
 
-  return <ProposalCard view={merged} team={team} locale={locale} />
+  return <ProposalCard view={merged} team={team} locale={team?.locale ?? locale} />
 }
 
 const rootElement = document.getElementById('root')

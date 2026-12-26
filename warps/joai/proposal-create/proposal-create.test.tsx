@@ -41,6 +41,7 @@ const team = {
     name: 'Kaufmann Werbetechnik',
     slug: 'kaufmann-werbetechnik',
     logo: 'https://example.test/logo.png',
+    locale: 'de',
     meta: { currency: 'EUR', branding: { accent: '#e41a22', logo: 'https://example.test/logo.png' } },
   },
 }
@@ -58,6 +59,7 @@ describe('proposal-create MCP app', () => {
     expect(branding?.logoUrl).toBe('https://example.test/logo.png')
     expect(branding?.accentColor).toBe('#e41a22')
     expect(branding?.currency).toBe('EUR')
+    expect(branding?.locale).toBe('de')
     expect(normalizeHexColor('#abc')).toBe('#aabbcc')
   })
 

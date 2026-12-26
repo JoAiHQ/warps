@@ -47,6 +47,7 @@ export type TeamBranding = {
   logoUrl: string | null
   accentColor: string | null
   currency: string
+  locale: string | null
 }
 
 const text = (value: unknown): string | null => {
@@ -132,6 +133,7 @@ export function extractTeam(data: unknown): TeamBranding | null {
   const logoUrl = recordText(team, ['logo']) ?? recordText(branding, ['logo'])
   const accentColor = recordText(branding, ['accent']) ?? recordText(team, ['accent'])
   const currency = recordText(meta, ['currency']) ?? 'EUR'
+  const locale = recordText(team, ['locale'])
   if (!name && !slug && !logoUrl && !accentColor) return null
   return {
     name,
@@ -139,6 +141,7 @@ export function extractTeam(data: unknown): TeamBranding | null {
     logoUrl,
     accentColor,
     currency: /^[A-Za-z]{3}$/.test(currency) ? currency.toUpperCase() : 'EUR',
+    locale,
   }
 }
 
