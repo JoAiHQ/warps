@@ -7,6 +7,7 @@ import type {
   AppDistributionFactory,
   AppDistributionFactoryContext,
   AppDistributionManifest,
+  AppDistributionOpenAi,
   AppDistributionProvider,
   AppDistributionProviderAction,
   AppDistributionProviderConfig,
@@ -105,6 +106,7 @@ export type ResolvedAppDistribution = {
   install: AppDistributionManifest['install']
   legal: AppDistributionManifest['legal']
   review: AppDistributionManifest['review']
+  openai?: AppDistributionOpenAi
   mcp: NormalizedMcpConfig
   providers: Record<AppDistributionProvider, ResolvedProviderDistribution>
   actions: DistributionCatalogAction[]
@@ -162,10 +164,20 @@ function normalizeStringList(values: unknown, fallback: string[] = []): string[]
   ]
 }
 
+export function isOpenAiSubmissionReady(openai: AppDistributionOpenAi | undefined): boolean {
+  if (!openai) return false
+  const { listing, review } = openai
+  if (!listing.displayName || !listing.shortDescription || !listing.longDescription) return false
+  if (!listing.category) return false
+  if (review.positiveTestCases.length !== 5 || review.negativeTestCases.length !== 3) return false
+  if (!review.demoRecordingUrl || !review.releaseNotes) return false
+  return true
+}
+
 function normalizeProviderConfig(
   provider: AppDistributionProvider,
   config: AppDistributionProviderConfig | undefined,
-  review: AppDistributionManifest['review'],
+  openai: AppDistributionOpenAi | undefined,
 ): ResolvedProviderDistribution {
   const enabled = config?.enabled !== false
   let status = config?.status
@@ -174,7 +186,7 @@ function normalizeProviderConfig(
     status = 'disabled'
   } else if (!status) {
     status = provider === 'openai'
-      ? (review.screenshots.length > 0 ? 'submission_ready' : 'runtime_ready')
+      ? (isOpenAiSubmissionReady(openai) ? 'submission_ready' : 'runtime_ready')
       : 'ready'
   }
 
@@ -221,6 +233,52 @@ function normalizeMcpConfig(manifest: AppMcpManifest): NormalizedMcpConfig {
   }
 }
 
+function normalizeOpenAi(openai: AppDistributionOpenAi | undefined): AppDistributionOpenAi | undefined {
+  if (!openai) return undefined
+
+  const translations = openai.listing.translations
+    ? Object.fromEntries(
+      Object.entries(openai.listing.translations).map(([locale, value]) => [
+        locale,
+        {
+          subtitle: value.subtitle?.trim() || undefined,
+          description: value.description?.trim() || undefined,
+        },
+      ]),
+    )
+    : undefined
+
+  return {
+    listing: {
+      displayName: openai.listing.displayName.trim(),
+      shortDescription: openai.listing.shortDescription.trim(),
+      longDescription: openai.listing.longDescription.trim(),
+      category: openai.listing.category.trim(),
+      capabilities: normalizeStringList(openai.listing.capabilities),
+      brandColor: openai.listing.brandColor?.trim(),
+      brandColorDark: openai.listing.brandColorDark?.trim(),
+      defaultPrompts: normalizeStringList(openai.listing.defaultPrompts),
+      countries: normalizeStringList(openai.listing.countries),
+      translations,
+    },
+    review: {
+      positiveTestCases: (openai.review.positiveTestCases || []).map((testCase) => ({
+        description: testCase.description.trim(),
+        prompt: testCase.prompt.trim(),
+        toolsTriggered: normalizeStringList(testCase.toolsTriggered),
+        expectedBehavior: testCase.expectedBehavior.trim(),
+      })),
+      negativeTestCases: (openai.review.negativeTestCases || []).map((testCase) => ({
+        description: testCase.description.trim(),
+        prompt: testCase.prompt.trim(),
+        expectedBehavior: testCase.expectedBehavior.trim(),
+      })),
+      demoRecordingUrl: openai.review.demoRecordingUrl?.trim(),
+      releaseNotes: openai.review.releaseNotes?.trim(),
+    },
+  }
+}
+
 function normalizeManifest(manifest: AppDistributionManifest): AppDistributionManifest {
   return {
     install: {
@@ -242,6 +300,7 @@ function normalizeManifest(manifest: AppDistributionManifest): AppDistributionMa
       demoFlow: manifest.review.demoFlow?.trim(),
       credentialsReference: manifest.review.credentialsReference?.trim(),
     },
+    openai: normalizeOpenAi(manifest.openai),
     providers: manifest.providers ?? {},
   }
 }
@@ -412,7 +471,7 @@ export async function buildDistributionCatalog(
       const providers = Object.fromEntries(
         PROVIDERS.map((provider) => [
           provider,
-          normalizeProviderConfig(provider, distribution.providers?.[provider], distribution.review),
+          normalizeProviderConfig(provider, distribution.providers?.[provider], distribution.openai),
         ]),
       ) as Record<AppDistributionProvider, ResolvedProviderDistribution>
 
@@ -432,6 +491,7 @@ export async function buildDistributionCatalog(
         install: distribution.install,
         legal: distribution.legal,
         review: distribution.review,
+        openai: distribution.openai,
         mcp,
         providers,
         actions: warps
@@ -456,6 +516,76 @@ export async function buildDistributionCatalog(
   }
 }
 
+const OPEN_AI_CATEGORIES = new Set([
+  'Productivity',
+  'Creativity',
+  'Developer Tools',
+  'Business & Operations',
+  'Data & Analytics',
+  'Communication',
+  'Education & Research',
+  'Security',
+  'Finance',
+  'Healthcare',
+  'Travel',
+  'Entertainment',
+  'Other',
+])
+
+function isHttpsUrl(value: string): boolean {
+  try {
+    return new URL(value).protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
+export function validateOpenAi(app: ResolvedAppDistribution): string[] {
+  const openai = app.openai
+  if (!openai) return []
+
+  const errors: string[] = []
+  const { listing, review } = openai
+
+  if (!listing.displayName) errors.push(`${app.slug}: openai.listing.displayName is required`)
+  if (listing.displayName.length > 30) errors.push(`${app.slug}: openai.listing.displayName exceeds 30 characters`)
+  if (!listing.shortDescription) errors.push(`${app.slug}: openai.listing.shortDescription is required`)
+  if (listing.shortDescription.length > 30) errors.push(`${app.slug}: openai.listing.shortDescription exceeds 30 characters`)
+  if (!listing.longDescription) errors.push(`${app.slug}: openai.listing.longDescription is required`)
+  if (listing.longDescription.length > 4000) errors.push(`${app.slug}: openai.listing.longDescription exceeds 4000 characters`)
+  if (!OPEN_AI_CATEGORIES.has(listing.category)) errors.push(`${app.slug}: openai.listing.category "${listing.category}" is not supported`)
+  if ((listing.capabilities || []).length > 20) errors.push(`${app.slug}: openai.listing.capabilities exceeds 20 entries`)
+  for (const capability of listing.capabilities || []) {
+    if (!capability || capability.length > 120) errors.push(`${app.slug}: invalid openai.listing.capabilities entry`)
+  }
+  if ((listing.defaultPrompts || []).length > 3) errors.push(`${app.slug}: openai.listing.defaultPrompts exceeds 3 prompts`)
+  for (const prompt of listing.defaultPrompts || []) {
+    if (!prompt || prompt.length > 128) errors.push(`${app.slug}: openai.listing.defaultPrompts entry exceeds 128 characters`)
+  }
+  for (const [field, value] of [['brandColor', listing.brandColor], ['brandColorDark', listing.brandColorDark]] as const) {
+    if (value && !/^#[0-9a-fA-F]{6}$/.test(value)) errors.push(`${app.slug}: openai.listing.${field} must be a six-digit hex color`)
+  }
+  if (review.positiveTestCases.length !== 5) errors.push(`${app.slug}: openai.review.positiveTestCases must contain exactly 5 cases`)
+  if (review.negativeTestCases.length !== 3) errors.push(`${app.slug}: openai.review.negativeTestCases must contain exactly 3 cases`)
+  for (const [index, testCase] of review.positiveTestCases.entries()) {
+    if (!testCase.description || !testCase.prompt || !testCase.expectedBehavior || testCase.toolsTriggered.length === 0) {
+      errors.push(`${app.slug}: openai positive test case ${index + 1} is missing required fields`)
+    }
+  }
+  for (const [index, testCase] of review.negativeTestCases.entries()) {
+    if (!testCase.description || !testCase.prompt || !testCase.expectedBehavior) {
+      errors.push(`${app.slug}: openai negative test case ${index + 1} is missing required fields`)
+    }
+  }
+  if (review.demoRecordingUrl && !isHttpsUrl(review.demoRecordingUrl)) {
+    errors.push(`${app.slug}: openai.review.demoRecordingUrl must be an HTTPS URL`)
+  }
+  if (!review.releaseNotes && app.providers.openai.enabled && app.providers.openai.status === 'submission_ready') {
+    errors.push(`${app.slug}: openai submission_ready requires openai.review.releaseNotes`)
+  }
+  return errors
+}
+
 export function validateDistributionCatalog(catalog: DistributionCatalogManifest): string[] {
   const errors: string[] = []
 
@@ -474,6 +604,10 @@ export function validateDistributionCatalog(catalog: DistributionCatalogManifest
     if (app.providers.openai.enabled && app.providers.openai.status === 'submission_ready' && app.review.screenshots.length === 0) {
       errors.push(`${app.slug}: openai marked submission_ready without screenshots`)
     }
+    if (app.providers.openai.enabled && app.providers.openai.status === 'submission_ready' && !isOpenAiSubmissionReady(app.openai)) {
+      errors.push(`${app.slug}: openai marked submission_ready without complete openai manifest and review cases`)
+    }
+    errors.push(...validateOpenAi(app))
     for (const provider of PROVIDERS) {
       const config = app.providers[provider]
       if (!config.enabled) continue

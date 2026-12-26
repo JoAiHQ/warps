@@ -120,10 +120,54 @@ export type AppDistributionReviewAssets = {
   credentialsReference?: string
 }
 
+export type AppDistributionOpenAiPositiveTestCase = {
+  description: string
+  prompt: string
+  toolsTriggered: string[]
+  expectedBehavior: string
+}
+
+export type AppDistributionOpenAiNegativeTestCase = {
+  description: string
+  prompt: string
+  expectedBehavior: string
+}
+
+export type AppDistributionOpenAiReview = {
+  positiveTestCases: AppDistributionOpenAiPositiveTestCase[]
+  negativeTestCases: AppDistributionOpenAiNegativeTestCase[]
+  demoRecordingUrl?: string
+  releaseNotes?: string
+}
+
+export type AppDistributionOpenAiTranslation = {
+  subtitle?: string
+  description?: string
+}
+
+export type AppDistributionOpenAiListing = {
+  displayName: string
+  shortDescription: string
+  longDescription: string
+  category: string
+  capabilities?: string[]
+  brandColor?: string
+  brandColorDark?: string
+  defaultPrompts?: string[]
+  countries?: string[]
+  translations?: Record<string, AppDistributionOpenAiTranslation>
+}
+
+export type AppDistributionOpenAi = {
+  listing: AppDistributionOpenAiListing
+  review: AppDistributionOpenAiReview
+}
+
 export type AppDistributionManifest = {
   install: AppDistributionInstallCopy
   legal: AppDistributionLegal
   review: AppDistributionReviewAssets
+  openai?: AppDistributionOpenAi
   providers?: Partial<Record<AppDistributionProvider, AppDistributionProviderConfig>>
 }
 

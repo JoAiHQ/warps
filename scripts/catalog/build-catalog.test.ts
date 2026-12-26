@@ -212,7 +212,7 @@ describe('distribution catalog', () => {
         },
         openai: {
           enabled: true,
-          status: 'submission_ready',
+          status: 'runtime_ready',
           warpIdentifier: 'openai-joai-app-connect',
           title: 'ChatGPT',
         },

@@ -121,3 +121,17 @@ export const meta: Record<string, WarpExtras> = {
 - German translations must be natural and fluent — not word-for-word translations. Use informal "du" form.
 - Keywords should include terms in the user's language, not just English terms translated literally. German crypto/tech terms often stay in English (e.g. "staken", "swappen", "DEX").
 - FAQ answers should describe what the user can do, not how the system works internally.
+
+## App Distribution — OpenAI Plugin Metadata
+
+Apps that should be submitted to the OpenAI plugin directory (https://platform.openai.com/plugins)
+declare an `openai` block in their `warps/<brand>/distribution.ts`:
+
+- `listing`: display name (≤30 chars), short description (≤30 chars), long description (≤4000 chars),
+  supported category, capabilities, optional brand colors (six-digit hex, contrast-checked) and default prompts.
+- `review`: exactly 5 positive test cases with `toolsTriggered` and `expectedBehavior`, 3 negative test cases,
+  an HTTPS `demoRecordingUrl`, and `releaseNotes`.
+
+The catalog only marks the OpenAI provider `submission_ready` when that block is complete. The plugins repo
+generates the upload-ready Agent Plugins package and validates it with
+`node scripts/validate-openai-plugin.mjs`.
