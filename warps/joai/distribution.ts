@@ -48,7 +48,7 @@ export const distribution = createDefaultAppDistribution({
       displayName: 'JoAi',
       shortDescription: 'AI that runs your business',
       longDescription:
-        'JoAi is an AI platform that runs everyday business operations. Its agents talk to customers, take bookings, sell, follow up, and handle the contacts, tasks, reminders, orders, invoices, content and business apps a team relies on.\n\nThis plugin connects ChatGPT and Codex to your JoAi workspace through one secure hosted MCP server. After signing in with your JoAi account and choosing a team and agent, you can ask for open tasks, look up a contact and log a follow-up, schedule a reminder, review open orders and quotes, list lifecycle automations, or use any other JoAi action enabled for your team.\n\nSensitive writes are routed through JoAi\'s approval flow, so some actions return a pending approval that completes inside JoAi. The plugin requires a JoAi account and only accesses the team and agent context you select during sign-in.',
+        'JoAi is an AI platform that runs everyday business operations. Its agents talk to customers, take bookings, sell, follow up, and handle the contacts, tasks, reminders, orders, invoices, content and business apps a team relies on.\n\nThis plugin connects ChatGPT to your JoAi workspace through one secure hosted MCP server. After signing in with your JoAi account and choosing a team and agent, you can ask for your customers, look up a contact, review open orders and quotes, list lifecycle automations, schedule a reminder, or use any other JoAi action enabled for your team.\n\nSensitive writes are routed through JoAi\'s approval flow, so some actions return a pending approval that completes inside JoAi. The plugin requires a JoAi account and only accesses the team and agent context you select during sign-in.',
       category: 'Business & Operations',
       capabilities: [
         'Manage contacts and customer follow-ups',
@@ -121,7 +121,7 @@ export const distribution = createDefaultAppDistribution({
       ],
       demoRecordingUrl: 'https://joai-demo-video.vercel.app/joai-demo.mp4',
       releaseNotes:
-        'Initial public release of the official JoAi plugin for ChatGPT and Codex, focused on business automation: contacts, tasks, bookings, orders, quotes, automations and connected JoAi business apps.',
+        'Initial public release of the official JoAi plugin for ChatGPT, focused on business automation: contacts, tasks, bookings, orders, quotes, automations and connected JoAi business apps.',
     },
   },
 })
