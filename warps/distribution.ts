@@ -62,7 +62,7 @@ function getAppPageUrl(brandSlug: string): string {
 }
 
 function getPluginName(brandSlug: string): string {
-  return `joai-${brandSlug}`
+  return brandSlug === 'joai' ? 'joai' : `joai-${brandSlug}`
 }
 
 function getMcpUrl(env: string, brandSlug: string): string {
