@@ -294,7 +294,7 @@ type ResolvedBrandManifests = {
 }
 
 function discoverBrandScreenshots(repoRoot: string, brandName: string, branch: string): string[] {
-  const imagesDir = path.join(repoRoot, 'warps', brandName, 'images')
+  const imagesDir = path.join(getBrandDirectory(repoRoot, brandName), 'images')
   if (!fs.existsSync(imagesDir)) return []
 
   const files = fs

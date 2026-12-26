@@ -44,13 +44,26 @@ function loadCatalog() {
   return data.apps || []
 }
 
+const BRAND_DIR_ALIASES = {
+  calendar: 'ai-calendar',
+  email: 'ai-email',
+  cal: 'cal-com',
+}
+
 function getBrandInfo(catalogApps, brandSlug) {
-  const app = catalogApps.find((a) => a.slug === brandSlug || a.slug === brandSlug + 's' || a.slug === brandSlug.replace(/s$/, ''))
+  const normalized = brandSlug.replace(/^@/, '')
+  const targetSlug = BRAND_DIR_ALIASES[normalized] || normalized
+  const app = catalogApps.find(
+    (a) => a.slug === targetSlug || a.slug === `${targetSlug}s` || a.slug === targetSlug.replace(/s$/, '')
+  )
   if (!app) return null
   return {
     name: app.name,
     tagline: app.description?.en?.slice(0, 60) || '',
-    logo: app.logo?.default || '',
+    description: app.description?.en || '',
+    prompt: app.install?.examplePrompts?.[0] || '',
+    actionCount: app.actions?.length || 0,
+    logo: typeof app.logo === 'string' ? app.logo : app.logo?.default || Object.values(app.logo || {})[0] || '',
     color: app.colors?.primary || '#6366f1',
     footer: app.name,
   }
@@ -195,6 +208,39 @@ body { width: 706px; height: 500px; background: #f7f7f8; font-family: -apple-sys
 </body></html>`
 }
 
+function buildAppReviewHtml(brand) {
+  const accentColor = brand.color === '#22F7DD' ? '#0aa890' : brand.color
+  const prompt = brand.prompt || `Use ${brand.name} with JoAi`
+
+  return `<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 706px; height: 500px; background: #f7f7f8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #111; overflow: hidden; }
+</style></head><body>
+<div style="padding: 32px; height: 100%; display: flex; flex-direction: column; gap: 22px;">
+  <div style="display: flex; align-items: center; gap: 14px;">
+    <div style="width: 48px; height: 48px; background: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; border: 1px solid #e0e0e0; overflow: hidden;">
+      <img src="${brand.logo}" style="width: 30px; height: 30px; object-fit: contain;" />
+    </div>
+    <div>
+      <div style="font-size: 19px; font-weight: 700; color: #111;">${brand.name}</div>
+      <div style="font-size: 12px; color: #888; margin-top: 2px;">Hosted MCP app by JoAi</div>
+    </div>
+    <div style="margin-left: auto; font-size: 11px; font-weight: 600; color: ${accentColor}; background: ${accentColor}18; border: 1px solid ${accentColor}40; border-radius: 6px; padding: 4px 10px; letter-spacing: 0.04em; text-transform: uppercase;">${brand.actionCount} tools</div>
+  </div>
+  <div style="font-size: 14px; color: #444; line-height: 1.55; max-width: 620px;">${brand.description || brand.tagline}</div>
+  <div style="display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; padding: 14px 18px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="width: 8px; height: 8px; background: ${accentColor}; border-radius: 50%; flex-shrink: 0;"></div>
+    <span style="font-size: 14px; color: #333;">${prompt}</span>
+  </div>
+  <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between;">
+    <div style="font-size: 11px; color: #888;">Works with ChatGPT · Claude · Cursor · VS Code · OpenCode</div>
+    <div style="font-size: 11px; color: #aaa;">Powered by JoAi · joai.ai</div>
+  </div>
+</div>
+</body></html>`
+}
+
 // ─── Main ──────────────────────────────────────────────────────────────────
 
 async function main() {
@@ -220,12 +266,11 @@ async function main() {
     }
 
     const warps = discoverExamples(brandSlug)
-    if (warps.length === 0) continue
 
     const outDir = resolve(ROOT, 'warps', brandSlug, 'images')
     mkdirSync(outDir, { recursive: true })
 
-    console.log(`${brand.name} (${warps.length} warps with examples)`)
+    console.log(`${brand.name} (${warps.length > 0 ? `${warps.length} warps with examples` : 'app preview'})`)
 
     async function screenshotStatic(html, filename) {
       await page.setContent(html, { waitUntil: 'domcontentloaded' })
@@ -238,6 +283,11 @@ async function main() {
       await page.screenshot({ path: resolve(outDir, filename), type: 'png' })
       console.log(`  ✓ ${filename}`)
       totalGenerated++
+    }
+
+    if (warps.length === 0) {
+      await screenshotStatic(buildAppReviewHtml(brand), 'review.png')
+      continue
     }
 
     async function screenshotWarpUi(distHtml, mockData, filename, warp, dark = false) {

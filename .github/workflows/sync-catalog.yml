@@ -47,14 +47,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build catalog
-        run: |
-          FULL_FLAG=""
-          if [ "${{ github.event.inputs.full_sync }}" = "true" ]; then
-            FULL_FLAG="--full"
-          fi
-          node --import tsx scripts/catalog/build-catalog.ts $FULL_FLAG --branch "${GITHUB_REF_NAME}" --commit "${GITHUB_SHA}" --repo "${GITHUB_REPOSITORY}"
-
       - name: Generate warp screenshots
         run: |
           if [ "${{ github.event.inputs.regenerate_all_screenshots }}" = "true" ]; then
@@ -66,6 +58,14 @@ jobs:
               node scripts/generate-screenshots.mjs "$brand" 2>&1 || echo "  ⚠ Screenshots skipped for $brand"
             done
           fi
+
+      - name: Build catalog
+        run: |
+          FULL_FLAG=""
+          if [ "${{ github.event.inputs.full_sync }}" = "true" ]; then
+            FULL_FLAG="--full"
+          fi
+          node --import tsx scripts/catalog/build-catalog.ts $FULL_FLAG --branch "${GITHUB_REF_NAME}" --commit "${GITHUB_SHA}" --repo "${GITHUB_REPOSITORY}"
 
       - name: Commit catalog and image changes
         id: commit_catalog
