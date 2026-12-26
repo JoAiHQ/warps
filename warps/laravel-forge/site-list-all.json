@@ -1,0 +1,173 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "Laravel Forge: List sites",
+  "title": {
+    "en": "List sites",
+    "de": "Sites auflisten",
+    "es": "Listar sitios",
+    "fr": "Lister les sites",
+    "it": "Elenca siti",
+    "ro": "Listare site-uri"
+  },
+  "description": {
+    "en": "List sites. Show all sites the current token has access to. Use it to manage Laravel Forge servers, sites, domains, certificates, databases, deployments, and teams from chat.",
+    "de": "Zeigt alle Sites an, auf die das aktuelle API-Token Zugriff hat. Nutze diese Aktion, um Laravel Forge-Server, Sites, Domains, Zertifikate und Deployments im Chat zu verwalten.",
+    "es": "Muestra todos los sitios a los que tiene acceso el token actual. Úsalo para gestionar servidores, sitios, dominios, certificados, bases de datos y despliegues de Laravel Forge desde el chat.",
+    "fr": "Affiche tous les sites accessibles avec le jeton actuel. Utilisez cette action pour gérer vos serveurs, sites, domaines, certificats et déploiements Laravel Forge depuis le chat.",
+    "it": "Mostra tutti i siti a cui ha accesso il token corrente. Usalo per gestire server, siti, domini, certificati, database e distribuzioni Laravel Forge direttamente dalla chat.",
+    "ro": "Afișează toate site-urile accesibile prin tokenul curent. Folosește acțiunea pentru a gestiona servere, site-uri, domenii, certificate, deploymenturi și echipe Laravel Forge prin chat."
+  },
+  "bot": "Laravel Forge API: GET /sites. Show all sites the current token has access to.",
+  "vars": {
+    "API_TOKEN": "env:LARAVEL_FORGE_API_TOKEN|Get your API token from Laravel Forge under Account settings > API tokens."
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "List sites",
+        "de": "Sites auflisten",
+        "es": "Listar sitios",
+        "fr": "Lister les sites",
+        "it": "Elenca siti",
+        "ro": "Listare site-uri"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/sites",
+        "method": "GET",
+        "headers": {
+          "Authorization": "Bearer {{API_TOKEN}}",
+          "Accept": "application/vnd.api+json",
+          "Content-Type": "application/json"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Page size",
+          "as": "page[size]",
+          "label": {
+            "en": "Page size",
+            "de": "Seitengröße",
+            "es": "Tamaño de página",
+            "fr": "Taille de page",
+            "it": "Dimensione pagina",
+            "ro": "Dimensiune pagină"
+          },
+          "description": {
+            "en": "Value for Page size.",
+            "de": "Wert für Seitengröße.",
+            "es": "Valor para Tamaño de página.",
+            "fr": "Valeur pour Taille de page.",
+            "it": "Valore per Dimensione pagina.",
+            "ro": "Valoare pentru Dimensiune pagină."
+          },
+          "bot": "Optional Laravel Forge API query parameter \"page[size]\". The number of results that will be returned per page. Constraints: default=30.",
+          "type": "number",
+          "source": "field",
+          "required": false,
+          "position": "local",
+          "default": 30
+        },
+        {
+          "name": "Page cursor",
+          "as": "page[cursor]",
+          "label": {
+            "en": "Page cursor",
+            "de": "Seiten-Cursor",
+            "es": "Cursor de página",
+            "fr": "Curseur de page",
+            "it": "Cursore pagina",
+            "ro": "Cursor pagină"
+          },
+          "description": {
+            "en": "Value for Page cursor.",
+            "de": "Wert für Seiten-Cursor.",
+            "es": "Valor para Cursor de página.",
+            "fr": "Valeur pour Curseur de page.",
+            "it": "Valore per Cursore pagina.",
+            "ro": "Valoare pentru Cursor pagină."
+          },
+          "bot": "Optional Laravel Forge API query parameter \"page[cursor]\". The cursor to start the pagination from.",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "local"
+        },
+        {
+          "name": "Filter by name",
+          "as": "filter[name]",
+          "label": {
+            "en": "Filter by name",
+            "de": "Nach Name filtern",
+            "es": "Filtrar por nombre",
+            "fr": "Filtrer par nom",
+            "it": "Filtra per nome",
+            "ro": "Filtrează după nume"
+          },
+          "description": {
+            "en": "Value for Filter by name.",
+            "de": "Wert für Nach Name filtern.",
+            "es": "Valor para Filtrar por nombre.",
+            "fr": "Valeur pour Filtrer par nom.",
+            "it": "Valore per Filtra per nome.",
+            "ro": "Valoare pentru Filtrează după nume."
+          },
+          "bot": "Optional Laravel Forge API query parameter \"filter[name]\".",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "local"
+        },
+        {
+          "name": "Include",
+          "as": "include",
+          "label": {
+            "en": "Include",
+            "de": "Einschließen",
+            "es": "Incluir",
+            "fr": "Inclure",
+            "it": "Includi",
+            "ro": "Include"
+          },
+          "description": {
+            "en": "Value for Include.",
+            "de": "Wert für Einschließen.",
+            "es": "Valor para Incluir.",
+            "fr": "Valeur pour Inclure.",
+            "it": "Valore per Includi.",
+            "ro": "Valoare pentru Include."
+          },
+          "bot": "Optional Laravel Forge API query parameter \"include\".",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "local"
+        },
+        {
+          "name": "QUERIES",
+          "as": "QUERIES",
+          "type": "string",
+          "source": "hidden",
+          "required": false,
+          "default": "{}",
+          "modifier": "transform:(value, inputs) => { const keys = [\"page[size]\", \"page[cursor]\", \"filter[name]\", \"include\"]; const q = {}; for (const k of keys) { const v = inputs?.[k]; if (v === undefined || v === null || v === '') continue; q[k] = String(v); } return JSON.stringify(q); }"
+        }
+      ]
+    }
+  ],
+  "messages": {
+    "success": {
+      "en": "Found {{COUNT}} sites.",
+      "de": "{{COUNT}} Sites gefunden.",
+      "es": "Se encontraron {{COUNT}} sitios.",
+      "fr": "{{COUNT}} sites trouvés.",
+      "it": "Trovati {{COUNT}} siti.",
+      "ro": "Au fost găsite {{COUNT}} site-uri."
+    }
+  },
+  "output": {
+    "DATA": "out.data",
+    "COUNT": "transform:() => { return Array.isArray(out?.data) ? out.data.length : 0; }",
+    "NEXT_CURSOR": "out.meta.next_cursor"
+  }
+}
