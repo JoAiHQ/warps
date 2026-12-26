@@ -121,7 +121,24 @@ export type DistributionCatalogManifest = {
   apps: ResolvedAppDistribution[]
 }
 
-const PROVIDERS: AppDistributionProvider[] = ['claude', 'codex', 'cursor', 'openai']
+const PROVIDERS: AppDistributionProvider[] = [
+  'claude',
+  'cursor',
+  'openai',
+  'grok',
+  'vscode',
+  'windsurf',
+  'zed',
+  'opencode',
+  'cline',
+  'jetbrains',
+  'antigravity',
+  'gemini',
+  'perplexity',
+  'mistral',
+  'muse',
+  'raycast',
+]
 
 function toMcpUrl(network: SyncNetwork, slug: string): string {
   if (network === 'devnet') return `https://devnet-cortex.joai.ai/mcp/apps/${slug}`
@@ -276,12 +293,31 @@ type ResolvedBrandManifests = {
   mcp: NormalizedMcpConfig
 }
 
+function discoverBrandScreenshots(repoRoot: string, brandName: string, branch: string): string[] {
+  const imagesDir = path.join(repoRoot, 'warps', brandName, 'images')
+  if (!fs.existsSync(imagesDir)) return []
+
+  const files = fs
+    .readdirSync(imagesDir)
+    .filter((file) => /\.(png|jpe?g|webp)$/i.test(file))
+    .sort((a, b) => {
+      const score = (file: string) => (/(dark|preview)/i.test(file) ? 1 : 0)
+      return score(a) - score(b) || a.localeCompare(b)
+    })
+    .slice(0, 4)
+
+  return files.map(
+    (file) => `https://raw.githubusercontent.com/JoAiHQ/warps/refs/heads/${branch}/warps/${brandName}/images/${file}`,
+  )
+}
+
 async function resolveBrandManifests(
   repoRoot: string,
   brandName: string,
   brandSlug: string,
   displayName: string,
   network: SyncNetwork,
+  branch: string,
   brand: WarpbaseBrand | null,
 ): Promise<ResolvedBrandManifests> {
   const context = { env: network, brand, brandName: displayName, brandSlug }
@@ -296,8 +332,13 @@ async function resolveBrandManifests(
     mcpFactory(context as AppMcpFactoryContext),
   ])
 
+  const normalized = normalizeManifest(distribution)
+  if (normalized.review.screenshots.length === 0) {
+    normalized.review.screenshots = discoverBrandScreenshots(repoRoot, brandName, branch)
+  }
+
   return {
-    distribution: normalizeManifest(distribution),
+    distribution: normalized,
     mcp: normalizeMcpConfig(mcpManifest),
   }
 }
@@ -361,6 +402,7 @@ export async function buildDistributionCatalog(
         brand.slug,
         brand.name,
         manifest.network,
+        manifest.branch,
         brandFactoryCache.get(brandName) ?? null,
       )
 

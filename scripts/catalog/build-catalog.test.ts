@@ -204,23 +204,29 @@ describe('distribution catalog', () => {
             label: 'Open Claude',
           },
         },
-        codex: {
-          enabled: false,
-          status: 'disabled',
-          warpIdentifier: 'openai-joai-plugin-install',
-          title: 'Codex Plugin',
-        },
         cursor: {
           enabled: true,
           status: 'ready',
           warpIdentifier: 'cursor-joai-plugin-install',
-          title: 'Cursor Plugin',
+          title: 'Cursor',
         },
         openai: {
           enabled: true,
-          status: 'runtime_ready',
+          status: 'submission_ready',
           warpIdentifier: 'openai-joai-app-connect',
           title: 'ChatGPT',
+        },
+        grok: {
+          enabled: true,
+          status: 'ready',
+          warpIdentifier: 'grok-joai-plugin-install',
+          title: 'Grok',
+        },
+        vscode: {
+          enabled: true,
+          status: 'ready',
+          warpIdentifier: 'vscode-joai-plugin-install',
+          title: 'VS Code / Copilot',
         },
       },
     })
@@ -235,6 +241,7 @@ describe('distribution catalog', () => {
         actionTypes: ['collect'],
       },
     ])
+    expect(catalog.apps[0].review.screenshots.length).toBeGreaterThan(0)
     expect(validateDistributionCatalog(catalog)).toEqual([])
   })
 
@@ -387,7 +394,7 @@ describe('distribution catalog', () => {
     expect(validateDistributionCatalog(catalog)).toEqual([])
   })
 
-  it('requires screenshots only for submission-ready OpenAI apps', () => {
+  it('requires screenshots for submission-ready OpenAI apps', () => {
     const errors = validateDistributionCatalog({
       schemaVersion: 1,
       source: 'github',
@@ -433,12 +440,38 @@ describe('distribution catalog', () => {
             permissions: {},
             domain: undefined,
           },
-          providers: {
-            claude: { provider: 'claude', enabled: true, status: 'ready', title: 'Claude Plugin', description: 'Test', notes: [] },
-            codex: { provider: 'codex', enabled: true, status: 'ready', title: 'Codex Plugin', description: 'Test', notes: [] },
-            cursor: { provider: 'cursor', enabled: true, status: 'ready', title: 'Cursor Plugin', description: 'Test', notes: [] },
-            openai: { provider: 'openai', enabled: true, status: 'submission_ready', title: 'ChatGPT App', description: 'Test', notes: [] },
-          },
+          providers: Object.fromEntries(
+            [
+              'claude',
+              'cursor',
+              'openai',
+              'grok',
+              'vscode',
+              'windsurf',
+              'zed',
+              'opencode',
+              'cline',
+              'jetbrains',
+              'antigravity',
+              'gemini',
+              'perplexity',
+              'mistral',
+              'muse',
+              'raycast',
+            ].map((provider) => [
+              provider,
+              {
+                provider,
+                enabled: provider === 'openai',
+                status: provider === 'openai' ? 'submission_ready' : 'disabled',
+                warpIdentifier: `${provider}-test`,
+                title: 'Test',
+                description: 'Test',
+                primaryAction: { type: 'copy', label: 'Test', value: 'test' },
+                notes: [],
+              },
+            ]),
+          ) as any,
           actions: [],
         },
       ],

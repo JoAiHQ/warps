@@ -2,7 +2,7 @@ import { createDefaultAppDistribution } from '../distribution'
 
 export const distribution = createDefaultAppDistribution({
   install: {
-    summary: 'Connect MultiversX to Claude, Codex, and ChatGPT. Check balances, view transactions, manage staking, and interact with ESDT tokens through natural language.',
+    summary: 'Connect MultiversX to ChatGPT, Claude, Cursor, and other MCP clients. Check balances, view transactions, manage staking, and interact with ESDT tokens through natural language.',
     examplePrompts: [
       'What is the EGLD balance of erd1...?',
       'Show my staking delegations.',

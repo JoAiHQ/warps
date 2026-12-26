@@ -3,8 +3,8 @@ import { AppMcpFactory, AppMcpManifest } from './types'
 const DEFAULT_MCP_MANIFEST: AppMcpManifest = {
   prefersBorder: true,
   csp: {
-    connectDomains: [],
-    resourceDomains: [],
+    connectDomains: ['https://api.joai.ai', 'https://cortex.joai.ai'],
+    resourceDomains: ['https://joai.ai'],
     frameDomains: [],
     baseUriDomains: [],
   },
@@ -13,5 +13,13 @@ const DEFAULT_MCP_MANIFEST: AppMcpManifest = {
 export function createDefaultAppMcp(
   overrides?: Partial<AppMcpManifest>,
 ): AppMcpFactory {
-  return () => ({ ...DEFAULT_MCP_MANIFEST, ...overrides })
+  const merged: AppMcpManifest = {
+    ...DEFAULT_MCP_MANIFEST,
+    ...overrides,
+    csp: {
+      ...DEFAULT_MCP_MANIFEST.csp,
+      ...overrides?.csp,
+    },
+  }
+  return () => merged
 }

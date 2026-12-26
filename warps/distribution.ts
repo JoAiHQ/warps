@@ -85,59 +85,150 @@ function createDefaultProviderDistribution(
 ): AppDistributionProviderConfig {
   const pluginName = getPluginName(brandSlug)
   const appPageUrl = getAppPageUrl(brandSlug)
+  const base = {
+    enabled: true,
+    warpIdentifier: `${provider}-joai-plugin-install`,
+    sourceUrl: appPageUrl,
+    fallbackUrl: mcpUrl,
+    secondaryAction: null,
+    notes: [] as string[],
+  }
 
   switch (provider) {
     case 'claude':
       return {
-        enabled: true,
-        status: 'ready',
+        ...base,
         warpIdentifier: 'anthropic-joai-plugin-install',
         title: 'Claude',
         description: 'Open Claude connector settings and add the MCP URL.',
-        sourceUrl: appPageUrl,
-        fallbackUrl: mcpUrl,
         primaryAction: createAction('link', 'Open Claude', 'https://claude.ai/settings/connectors'),
-        secondaryAction: null,
-        notes: [],
-      }
-    case 'codex':
-      return {
-        enabled: false,
-        status: 'disabled',
-        warpIdentifier: 'openai-joai-plugin-install',
-        title: 'Codex Plugin',
-        description: 'Deprecated. Use ChatGPT instead.',
-        sourceUrl: 'https://github.com/JoAiHQ/codex-plugins',
-        fallbackUrl: mcpUrl,
-        primaryAction: createAction('copy', 'Copy plugin name', pluginName),
-        secondaryAction: null,
-        notes: ['Codex marketplace installs are deprecated in favor of ChatGPT.'],
       }
     case 'cursor':
       return {
-        enabled: true,
-        status: 'ready',
+        ...base,
         warpIdentifier: 'cursor-joai-plugin-install',
-        title: 'Cursor Plugin',
+        title: 'Cursor',
         description: 'Install this app in Cursor with one click.',
-        sourceUrl: appPageUrl,
-        fallbackUrl: mcpUrl,
         primaryAction: createAction('deeplink', 'Install in Cursor', createCursorMcpInstallLink(mcpUrl, pluginName)),
-        secondaryAction: null,
         notes: ['The one-click install opens Cursor directly with this app prefilled.'],
       }
     case 'openai':
       return {
-        enabled: true,
-        status: 'runtime_ready',
+        ...base,
         warpIdentifier: 'openai-joai-app-connect',
         title: 'ChatGPT',
         description: 'Open ChatGPT Apps settings, enable Developer mode, then create an app with the MCP URL.',
-        sourceUrl: appPageUrl,
-        fallbackUrl: mcpUrl,
         primaryAction: createAction('link', 'Open ChatGPT apps', 'https://chatgpt.com/#settings/Connectors/Advanced'),
-        secondaryAction: null,
         notes: ['Use Developer mode in Apps settings to add the hosted MCP URL.'],
+      }
+    case 'grok':
+      return {
+        ...base,
+        title: 'Grok',
+        description: 'Open Grok connectors and add the MCP URL as a custom connector.',
+        primaryAction: createAction('link', 'Open Grok connectors', 'https://grok.com/connectors'),
+      }
+    case 'vscode': {
+      const installConfig = encodeURIComponent(JSON.stringify({ type: 'http', url: mcpUrl }))
+      return {
+        ...base,
+        title: 'VS Code / Copilot',
+        description: 'One-click install opens VS Code with this MCP server prefilled.',
+        primaryAction: createAction(
+          'link',
+          'Install in VS Code',
+          `https://vscode.dev/redirect/mcp/install?name=${encodeURIComponent(pluginName)}&config=${installConfig}`,
+        ),
+      }
+    }
+    case 'windsurf':
+      return {
+        ...base,
+        title: 'Windsurf / Devin Desktop',
+        description: 'Copy the MCP config into Devin Desktop (Windsurf) mcp_config.json.',
+        primaryAction: createAction(
+          'copy',
+          'Copy MCP config',
+          JSON.stringify({ mcpServers: { [pluginName]: { serverUrl: mcpUrl } } }),
+        ),
+      }
+    case 'zed':
+      return {
+        ...base,
+        title: 'Zed',
+        description: 'Copy the context server into Zed settings.json, then authenticate when prompted.',
+        primaryAction: createAction(
+          'copy',
+          'Copy Zed config',
+          JSON.stringify({ context_servers: { [pluginName]: { url: mcpUrl } } }),
+        ),
+      }
+    case 'opencode':
+      return {
+        ...base,
+        title: 'OpenCode',
+        description: 'Run this command to add the MCP server globally in OpenCode.',
+        primaryAction: createAction('copy', 'Copy OpenCode command', `opencode mcp add ${pluginName} --url ${mcpUrl} --global`),
+      }
+    case 'cline':
+      return {
+        ...base,
+        title: 'Cline',
+        description: 'Run this command to add the remote MCP server in Cline.',
+        primaryAction: createAction('copy', 'Copy Cline command', `cline mcp add ${pluginName} ${mcpUrl} --transport http --yes`),
+      }
+    case 'jetbrains':
+      return {
+        ...base,
+        title: 'JetBrains / Junie',
+        description: 'Add this remote MCP server in Junie or JetBrains AI Assistant settings.',
+        primaryAction: createAction(
+          'copy',
+          'Copy JetBrains config',
+          JSON.stringify({ mcpServers: { [pluginName]: { url: mcpUrl } } }),
+        ),
+      }
+    case 'antigravity':
+      return {
+        ...base,
+        title: 'Google Antigravity',
+        description: 'Run this command to add the remote MCP server to Antigravity.',
+        primaryAction: createAction('copy', 'Copy Antigravity command', `agy mcp add --type http ${pluginName} ${mcpUrl}`),
+      }
+    case 'gemini':
+      return {
+        ...base,
+        title: 'Gemini',
+        description: 'Open Gemini Settings → Connected Apps → Add a custom app and paste the MCP URL.',
+        primaryAction: createAction('link', 'Open Gemini', 'https://gemini.google.com/app'),
+      }
+    case 'perplexity':
+      return {
+        ...base,
+        title: 'Perplexity',
+        description: 'Open Perplexity Plugins → Add custom → Remote connector and paste the MCP URL.',
+        primaryAction: createAction('link', 'Open Perplexity', 'https://www.perplexity.ai/'),
+      }
+    case 'mistral':
+      return {
+        ...base,
+        title: 'Mistral Vibe',
+        description: 'Open Mistral Vibe Connectors → Custom MCP Connector and paste the MCP URL.',
+        primaryAction: createAction('link', 'Open Mistral Vibe', 'https://console.mistral.ai/'),
+      }
+    case 'muse':
+      return {
+        ...base,
+        title: 'Meta Muse',
+        description: 'Open Muse Settings → Connectors, or ask Muse to add this MCP URL as a custom connector.',
+        primaryAction: createAction('link', 'Open Muse', 'https://muse.ai/'),
+      }
+    case 'raycast':
+      return {
+        ...base,
+        title: 'Raycast',
+        description: 'Run Install MCP Server in Raycast, choose HTTP, and paste the MCP URL with OAuth.',
+        primaryAction: createAction('link', 'Open Raycast', 'https://raycast.com/'),
       }
   }
 }
@@ -148,7 +239,7 @@ function createDefaultManifest(brandName: string, brand: WarpbaseBrand | null, b
 
   return {
     install: {
-      summary: `Connect ${appName} to Claude, Cursor, and ChatGPT through JoAi's hosted MCP app server.`,
+      summary: `Connect ${appName} to ChatGPT, Claude, Cursor, and other MCP clients through JoAi's hosted MCP app server.`,
       examplePrompts: [
         `List the ${appName} tools available in this app.`,
         `Explain what setup or authentication ${appName} needs before I run an action.`,
@@ -182,12 +273,28 @@ function createDefaultManifest(brandName: string, brand: WarpbaseBrand | null, b
       demoFlow: 'Connect the hosted MCP URL, authenticate if prompted, then call one of the listed app actions.',
       credentialsReference: 'Use the same provider credentials or OAuth flow that the underlying warp actions already require.',
     },
-    providers: {
-      claude: createDefaultProviderDistribution('claude', brandSlug, mcpUrl),
-      codex: createDefaultProviderDistribution('codex', brandSlug, mcpUrl),
-      cursor: createDefaultProviderDistribution('cursor', brandSlug, mcpUrl),
-      openai: createDefaultProviderDistribution('openai', brandSlug, mcpUrl),
-    },
+    providers: Object.fromEntries(
+      (
+        [
+          'claude',
+          'cursor',
+          'openai',
+          'grok',
+          'vscode',
+          'windsurf',
+          'zed',
+          'opencode',
+          'cline',
+          'jetbrains',
+          'antigravity',
+          'gemini',
+          'perplexity',
+          'mistral',
+          'muse',
+          'raycast',
+        ] as AppDistributionProvider[]
+      ).map((provider) => [provider, createDefaultProviderDistribution(provider, brandSlug, mcpUrl)]),
+    ) as Record<AppDistributionProvider, AppDistributionProviderConfig>,
   }
 }
 

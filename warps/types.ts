@@ -23,7 +23,23 @@ export type WarpbaseBrand = {
   site?: Site
 }
 
-export type AppDistributionProvider = 'claude' | 'codex' | 'cursor' | 'openai'
+export type AppDistributionProvider =
+  | 'claude'
+  | 'cursor'
+  | 'openai'
+  | 'grok'
+  | 'vscode'
+  | 'windsurf'
+  | 'zed'
+  | 'opencode'
+  | 'cline'
+  | 'jetbrains'
+  | 'antigravity'
+  | 'gemini'
+  | 'perplexity'
+  | 'mistral'
+  | 'muse'
+  | 'raycast'
 
 export type AppDistributionProviderStatus =
   | 'disabled'

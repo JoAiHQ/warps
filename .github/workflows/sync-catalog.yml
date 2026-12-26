@@ -67,25 +67,32 @@ jobs:
           fi
 
       - name: Commit catalog and image changes
+        id: commit_catalog
         run: |
+          set -euo pipefail
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
           git add catalog warps/*/images/
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update warp catalog and images [skip ci]" && git pull --rebase && git push)
+          if ! git diff --quiet || ! git diff --staged --quiet; then
+            git commit -m "chore: update warp catalog and images [skip ci]"
+            git pull --rebase
+            git push
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Sync delta to API
         env:
           WARP_GITHUB_SYNC_TOKEN: ${{ secrets.WARP_GITHUB_SYNC_TOKEN }}
         run: node --import tsx scripts/catalog/sync-to-api.ts --branch "${GITHUB_REF_NAME}" --commit "${GITHUB_SHA}" --repo "${GITHUB_REPOSITORY}"
 
-      - name: Dispatch plugin sync
+      - name: Dispatch production plugin sync
         env:
           JOAI_PLUGIN_SYNC_TOKEN: ${{ secrets.JOAI_PLUGIN_SYNC_TOKEN }}
-        if: ${{ env.JOAI_PLUGIN_SYNC_TOKEN != '' }}
+        if: ${{ env.JOAI_PLUGIN_SYNC_TOKEN != '' && github.ref_name == 'main' }}
         uses: peter-evans/repository-dispatch@v3
         with:
           token: ${{ env.JOAI_PLUGIN_SYNC_TOKEN }}
           repository: JoAiHQ/plugins
           event-type: warps_catalog_updated
           client-payload: >-
-            {"warps_ref":"${{ github.ref_name }}","warps_sha":"${{ github.sha }}"}
+            {"warps_ref":"main","warps_sha":"${{ steps.commit_catalog.outputs.sha }}","network":"mainnet"}
