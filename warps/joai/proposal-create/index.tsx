@@ -35,7 +35,7 @@ function Main() {
   }, [previewTeam])
 
   useEffect(() => {
-    if (isDev) return
+    if (isDev || previewTeam) return
     let active = true
     const args = teamSlug ? { slug: teamSlug, team: teamSlug } : {}
     executeWarp('joai-team-get', args)
@@ -48,7 +48,7 @@ function Main() {
     return () => {
       active = false
     }
-  }, [executeWarp, isDev, teamSlug])
+  }, [executeWarp, isDev, previewTeam, teamSlug])
 
   useEffect(() => {
     if (isDev || !view.id || (view.items.length > 0 && view.contact)) return
