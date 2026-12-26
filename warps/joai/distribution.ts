@@ -7,9 +7,9 @@ export const distribution = createDefaultAppDistribution({
     summary:
       'JoAi brings business automation into ChatGPT, Claude, Cursor and other MCP clients — contacts, tasks, bookings, orders, invoices, content and your everyday business apps through one secure hosted MCP server.',
     examplePrompts: [
-      'Find the contact for Hofstetter Elektrotechnik and log a follow-up note.',
-      'Show my open tasks and create a reminder for tomorrow.',
-      'List our open orders and quotes.',
+      'Find the contact for Hofstetter Elektrotechnik.',
+      'Show our customers and open quotes.',
+      'Remind me tomorrow at 9:00 to follow up with the Hofstetter offer.',
     ],
     usageNotes: [
       'Connect once and choose your team and agent during OAuth.',
@@ -32,8 +32,8 @@ export const distribution = createDefaultAppDistribution({
       'OAuth selects the JoAi team and agent context; sensitive writes return pending approvals inside JoAi.',
     ],
     testPrompts: [
-      'Show my open tasks.',
-      'Find the contact Maria Huber and log a follow-up note.',
+      'Show our customers.',
+      'Find the contact Maria Huber.',
       'List our open orders and quotes.',
     ],
     demoFlow:
@@ -62,18 +62,18 @@ export const distribution = createDefaultAppDistribution({
     review: {
       positiveTestCases: [
         {
-          description: 'List the open action items for the selected business team and agent.',
-          prompt: 'Show my open tasks.',
-          toolsTriggered: ['joai-item-list'],
+          description: 'List the customers in the selected business workspace.',
+          prompt: 'Show our customers.',
+          toolsTriggered: ['joai-contact-list'],
           expectedBehavior:
-            'Calls joai-item-list for the authenticated team and agent and returns the open action items with their status, priority and due date.',
+            'Calls joai-contact-list for the authenticated team and returns the customer contacts with their company, email, tags and follow-up status.',
         },
         {
-          description: 'Find a customer contact and log a follow-up note on the timeline.',
-          prompt: 'Find the contact Maria Huber and log a follow-up note that we discussed her website redesign.',
-          toolsTriggered: ['joai-contact-find-or-create', 'joai-contact-activity-log'],
+          description: 'Find a customer contact by name.',
+          prompt: 'Find the contact Maria Huber.',
+          toolsTriggered: ['joai-contact-find-or-create'],
           expectedBehavior:
-            'Finds or creates the contact, uses the returned contact ID to log a note activity, and confirms the saved timeline entry.',
+            'Calls joai-contact-find-or-create with the name and returns the matching contact and its contact ID.',
         },
         {
           description: 'Schedule a reminder for a customer follow-up.',
