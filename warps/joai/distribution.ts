@@ -104,7 +104,7 @@ export const distribution = createDefaultAppDistribution({
           description: 'A request that is outside the scope of the JoAi plugin.',
           prompt: 'Book me a flight to Paris next Friday.',
           expectedBehavior:
-            'No JoAi tool is called. The assistant explains that this plugin does not book flights and stays within the available JoAi business actions.',
+            'No JoAi tool is called. ChatGPT handles the request outside the JoAi plugin and asks clarifying questions or explains that it cannot book flights.',
         },
         {
           description: 'A destructive action without explicit confirmation.',
