@@ -99,6 +99,7 @@ export function extractProposal(data: unknown, inputs?: Record<string, unknown>)
     asRecord(asRecord(top._DATA)?.data) ??
     asRecord(top.data) ??
     asRecord(top.proposal) ??
+    asRecord(top.PROPOSAL) ??
     top
 
   const items = normalizeItems(raw.items ?? top.items)
