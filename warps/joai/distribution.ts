@@ -41,7 +41,7 @@ export const distribution = createDefaultAppDistribution({
     demoFlow:
       'Connect https://cortex.joai.ai/mcp/apps/joai, sign in with JoAi OAuth and select a team and agent. Then ask for our customers (list_contacts), find a contact (list_contacts with search), list open orders and quotes (list_orders), show lifecycle automations (list_automations) and create a follow-up reminder (create_reminder). Sensitive writes return a pending approval that is reviewed and approved inside JoAi.',
     credentialsReference:
-      'Sign in with JoAi OAuth using the reviewer email mcp-review@theaicompany.org (magic link). Choose the team and agent to connect; sample contacts, a quote, a reminder and a lifecycle automation are available in the JoAi Business Demo workspace on Devnet (see the demo recording), and the prompts also work on any JoAi team.',
+      'Sign in with JoAi OAuth using the reviewer email mcp-review@theaicompany.org (magic link at https://joai.ai/login). A personal JoAi workspace and agent are created on first sign-in; choose that team and agent on the OAuth consent screen. Sample contacts, a quote, a reminder and a lifecycle automation are shown in the demo recording using the JoAi Business Demo workspace on Devnet; the prompts also work on an empty workspace and sensitive writes can be approved in JoAi.',
   },
   openai: {
     listing: {
@@ -68,7 +68,7 @@ export const distribution = createDefaultAppDistribution({
           prompt: 'Show our customers.',
           toolsTriggered: ['list_contacts'],
           expectedBehavior:
-            'Calls list_contacts for the authenticated team and returns the contacts with their company, email, phone, tags and follow-up status.',
+            'Calls list_contacts for the authenticated team and returns the contacts with their company, email, phone, tags and follow-up status (or an empty list when the workspace has no contacts).',
         },
         {
           description: 'Find a customer contact by name.',
@@ -89,14 +89,14 @@ export const distribution = createDefaultAppDistribution({
           prompt: 'List our open orders and quotes.',
           toolsTriggered: ['list_orders'],
           expectedBehavior:
-            'Calls list_orders for the authenticated team and returns the open orders and quotes with customer, type, status and total.',
+            'Calls list_orders for the authenticated team and returns the open orders and quotes with customer, type, status and total (or an empty list when none exist).',
         },
         {
           description: 'List the lifecycle automations configured for the business.',
           prompt: 'Show our lifecycle automations.',
           toolsTriggered: ['list_automations'],
           expectedBehavior:
-            'Calls list_automations for the authenticated team and returns the configured automations with their enabled state and trigger.',
+            'Calls list_automations for the authenticated team and returns the configured automations with their enabled state and trigger (or an empty list when none are configured).',
         },
       ],
       negativeTestCases: [
