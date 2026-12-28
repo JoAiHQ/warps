@@ -505,6 +505,111 @@ export const meta: Record<string, WarpExtras> = {
       ],
     },
   },
+  'room-create': {
+    keywords: {
+      en: ['create room', 'new chat room', 'channel room', 'activity log room', 'team room'],
+      de: ['Raum erstellen', 'neuer Chat-Raum', 'Kanalraum', 'Aktivitätsprotokoll-Raum', 'Team-Raum'],
+      es: ['crear sala', 'nueva sala de chat', 'sala de canal', 'sala de registro de actividad'],
+      fr: ['créer un salon', 'nouveau salon de discussion', 'salon de canal', 'salon de journal d’activité'],
+      it: ['crea stanza', 'nuova stanza di chat', 'stanza canale', 'stanza registro attività'],
+      ro: ['creează cameră', 'cameră nouă de chat', 'cameră de canal', 'cameră jurnal de activitate'],
+    },
+    useCases: {
+      en: [
+        'Create an activity-log chat for an agent',
+        'Add a dedicated channel room for a team',
+        'Set up a private group conversation with a clear name',
+      ],
+      de: [
+        'Einen Aktivitätsprotokoll-Chat für einen Agenten erstellen',
+        'Einen eigenen Kanalraum für ein Team anlegen',
+        'Eine private Gruppenunterhaltung mit klarem Namen einrichten',
+      ],
+      es: [
+        'Crear un chat de registro de actividad para un agente',
+        'Añadir una sala de canal dedicada para un equipo',
+        'Configurar una conversación grupal privada con un nombre claro',
+      ],
+      fr: [
+        'Créer un chat de journal d’activité pour un agent',
+        'Ajouter un salon de canal dédié pour une équipe',
+        'Configurer une conversation de groupe privée avec un nom clair',
+      ],
+      it: [
+        'Creare una chat di registro attività per un agente',
+        'Aggiungere una stanza di canale dedicata per un team',
+        'Impostare una conversazione di gruppo privata con un nome chiaro',
+      ],
+      ro: [
+        'Creează un chat de jurnal de activitate pentru un agent',
+        'Adaugă o cameră dedicată de canal pentru o echipă',
+        'Configurează o conversație privată de grup cu un nume clar',
+      ],
+    },
+    category: 'communication',
+    faq: {
+      en: [
+        {
+          question: 'How do I create a new chat room for my team?',
+          answer: 'Run the create room action with a name; the room is created for the current agent and team.',
+        },
+        {
+          question: 'Can I create a room for another agent or team?',
+          answer: 'Yes. Pass the agent UUID and a team slug the agent can access.',
+        },
+      ],
+      de: [
+        {
+          question: 'Wie erstelle ich einen neuen Chat-Raum für mein Team?',
+          answer: 'Führe die Aktion „Raum erstellen“ mit einem Namen aus; der Raum wird für den aktuellen Agenten und das aktuelle Team angelegt.',
+        },
+        {
+          question: 'Kann ich einen Raum für einen anderen Agenten oder ein anderes Team erstellen?',
+          answer: 'Ja. Gib die Agent-UUID und einen Team-Slug an, auf den der Agent Zugriff hat.',
+        },
+      ],
+      es: [
+        {
+          question: '¿Cómo creo una nueva sala de chat para mi equipo?',
+          answer: 'Ejecuta la acción crear sala con un nombre; la sala se crea para el agente y el equipo actuales.',
+        },
+        {
+          question: '¿Puedo crear una sala para otro agente o equipo?',
+          answer: 'Sí. Indica el UUID del agente y un slug de equipo al que el agente tenga acceso.',
+        },
+      ],
+      fr: [
+        {
+          question: 'Comment créer un nouveau salon de discussion pour mon équipe ?',
+          answer: 'Lance l’action créer un salon avec un nom ; le salon est créé pour l’agent et l’équipe actuels.',
+        },
+        {
+          question: 'Puis-je créer un salon pour un autre agent ou une autre équipe ?',
+          answer: 'Oui. Indique l’UUID de l’agent et un slug d’équipe auquel l’agent a accès.',
+        },
+      ],
+      it: [
+        {
+          question: 'Come creo una nuova stanza di chat per il mio team?',
+          answer: 'Esegui l’azione crea stanza con un nome; la stanza viene creata per l’agente e il team attuali.',
+        },
+        {
+          question: 'Posso creare una stanza per un altro agente o team?',
+          answer: 'Sì. Indica l’UUID dell’agente e uno slug di team a cui l’agente ha accesso.',
+        },
+      ],
+      ro: [
+        {
+          question: 'Cum creez o cameră nouă de chat pentru echipa mea?',
+          answer: 'Rulează acțiunea creează cameră cu un nume; camera este creată pentru agentul și echipa curentă.',
+        },
+        {
+          question: 'Pot crea o cameră pentru alt agent sau altă echipă?',
+          answer: 'Da. Indică UUID-ul agentului și un slug de echipă la care agentul are acces.',
+        },
+      ],
+    },
+  },
   'message-send': {
     keywords: {
       en: ['send message', 'deliver message', 'room message', 'post message', 'channel message'],

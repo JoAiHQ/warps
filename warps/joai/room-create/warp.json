@@ -1,0 +1,154 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Create Room",
+  "title": {
+    "en": "Create room",
+    "de": "Raum erstellen",
+    "es": "Crear sala",
+    "fr": "Créer un salon",
+    "it": "Crea stanza",
+    "ro": "Creează cameră"
+  },
+  "description": {
+    "en": "Create a chat room in a team for an agent, for an activity log, a dedicated channel or a group conversation. Set the room name and optionally a description and public visibility; the room belongs to the current agent unless another agent is named. The action returns the new room's hash ID, name, agent and visibility.",
+    "de": "Erstelle einen Chat-Raum in einem Team für einen Agenten — für ein Aktivitätsprotokoll, einen eigenen Kanal oder eine Gruppenunterhaltung. Lege den Raumnamen und optional eine Beschreibung sowie öffentliche Sichtbarkeit fest; der Raum gehört standardmäßig dem aktuellen Agenten. Die Aktion liefert Hash-ID, Name, Agent und Sichtbarkeit des neuen Raums.",
+    "es": "Crea una sala de chat en un equipo para un agente, para un registro de actividad, un canal dedicado o una conversación grupal. Indica el nombre de la sala y, opcionalmente, una descripción y visibilidad pública; la sala pertenece al agente actual salvo que se indique otro. La acción devuelve el hash ID, el nombre, el agente y la visibilidad de la nueva sala.",
+    "fr": "Crée un salon de discussion dans une équipe pour un agent : journal d'activité, canal dédié ou conversation de groupe. Définis le nom du salon et éventuellement une description et sa visibilité publique ; le salon appartient à l'agent actuel sauf si un autre agent est indiqué. L'action renvoie l'identifiant hash, le nom, l'agent et la visibilité du nouveau salon.",
+    "it": "Crea una stanza di chat in un team per un agente, per un registro attività, un canale dedicato o una conversazione di gruppo. Indica il nome della stanza e, facoltativamente, una descrizione e la visibilità pubblica; la stanza appartiene all'agente attuale salvo diversa indicazione. L'azione restituisce l'hash ID, il nome, l'agente e la visibilità della nuova stanza.",
+    "ro": "Creează o cameră de chat într-o echipă pentru un agent — pentru un jurnal de activitate, un canal dedicat sau o conversație de grup. Setează numele camerei și, opțional, o descriere și vizibilitatea publică; camera aparține agentului curent dacă nu este indicat alt agent. Acțiunea returnează hash ID-ul, numele, agentul și vizibilitatea camerei noi."
+  },
+  "bot": "Use when a team needs a new chat room, e.g. an activity-log chat or a dedicated channel room. Defaults to the current agent and current team; pass agent to create it under another agent of the team, or team to target another team the agent can access. Use list_rooms first to avoid creating a duplicate.",
+  "vars": {
+    "JOAI_AGENT_UUID": "env:JOAI_AGENT_UUID",
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Create room",
+        "de": "Raum erstellen",
+        "es": "Crear sala",
+        "fr": "Créer un salon",
+        "it": "Crea stanza",
+        "ro": "Creează cameră"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/rooms",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Name",
+          "as": "name",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "min": 1,
+          "position": "payload:name",
+          "description": {
+            "en": "Room name",
+            "de": "Raumname",
+            "es": "Nombre de la sala",
+            "fr": "Nom du salon",
+            "it": "Nome della stanza",
+            "ro": "Numele camerei"
+          },
+          "bot": "The room's name, e.g. Activity log or Support."
+        },
+        {
+          "name": "Description",
+          "as": "description",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "payload:description",
+          "description": {
+            "en": "Room description",
+            "de": "Raumbeschreibung",
+            "es": "Descripción de la sala",
+            "fr": "Description du salon",
+            "it": "Descrizione della stanza",
+            "ro": "Descrierea camerei"
+          },
+          "bot": "Optional purpose of the room."
+        },
+        {
+          "name": "Public",
+          "as": "public",
+          "type": "boolean",
+          "source": "field",
+          "required": false,
+          "default": false,
+          "position": "payload:public",
+          "description": {
+            "en": "Whether the room is public (default false)",
+            "de": "Ob der Raum öffentlich ist (Standard false)",
+            "es": "Si la sala es pública (por defecto false)",
+            "fr": "Si le salon est public (par défaut false)",
+            "it": "Se la stanza è pubblica (predefinito false)",
+            "ro": "Dacă camera este publică (implicit false)"
+          },
+          "bot": "Set true only when the room should be publicly readable; default is private."
+        },
+        {
+          "name": "Agent",
+          "as": "agent",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_AGENT_UUID}}",
+          "position": "payload:agent",
+          "description": {
+            "en": "Agent UUID that owns the room (defaults to the current agent)",
+            "de": "Agent-UUID, dem der Raum gehört (Standard: aktueller Agent)",
+            "es": "UUID del agente propietario de la sala (por defecto, el agente actual)",
+            "fr": "UUID de l'agent propriétaire du salon (par défaut, l'agent actuel)",
+            "it": "UUID dell'agente proprietario della stanza (predefinito, l'agente attuale)",
+            "ro": "UUID-ul agentului proprietar al camerei (implicit, agentul curent)"
+          },
+          "bot": "Agent UUID for the room owner. Omit to use the current agent."
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}",
+          "description": {
+            "en": "Team slug for this action. Defaults to the current team.",
+            "de": "Team-Slug für diese Aktion. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo para esta acción. Por defecto, el equipo actual.",
+            "fr": "Slug de l'équipe pour cette action. Par défaut, l'équipe actuelle.",
+            "it": "Slug del team per questa azione. Predefinito il team attuale.",
+            "ro": "Slug-ul echipei pentru această acțiune. Implicit, echipa curentă."
+          },
+          "bot": "The slug of the team to create the room in. Omit to use the current team."
+        }
+      ]
+    }
+  ],
+  "output": {
+    "id": "out.data.id",
+    "name": "out.data.name",
+    "agentId": "out.data.agentId",
+    "public": "out.data.public",
+    "createdAt": "out.data.createdAt"
+  },
+  "messages": {
+    "success": {
+      "en": "Room created: {{name}}",
+      "de": "Raum erstellt: {{name}}",
+      "es": "Sala creada: {{name}}",
+      "fr": "Salon créé : {{name}}",
+      "it": "Stanza creata: {{name}}",
+      "ro": "Cameră creată: {{name}}"
+    }
+  }
+}
