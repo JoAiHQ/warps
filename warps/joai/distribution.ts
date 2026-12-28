@@ -41,7 +41,7 @@ export const distribution = createDefaultAppDistribution({
     demoFlow:
       'Connect https://cortex.joai.ai/mcp/apps/joai, sign in with JoAi OAuth and select a team and agent. Then ask for our customers (joai-contact-list), find a contact (joai-contact-list with search), list open orders and quotes (joai-order-list), show lifecycle automations (joai-automation-list) and create a follow-up reminder (joai-reminder-create). Sensitive writes return a pending approval that is reviewed and approved inside JoAi.',
     credentialsReference:
-      'Sign in with JoAi OAuth using the reviewer email mcp-review@theaicompany.org (magic link). Choose the team and agent to connect; sample contacts, a quote, a reminder and a lifecycle automation are available in the JoAi Business Demo workspace on Devnet (see the demo recording), and the prompts also work on any JoAi team.',
+      'Sign in with JoAi OAuth using the reviewer email mcp-review@theaicompany.org (magic link at https://joai.ai/login). A personal JoAi workspace and agent are created on first sign-in; choose that team and agent on the OAuth consent screen. Sample contacts, a quote, a reminder and a lifecycle automation are shown in the demo recording using the JoAi Business Demo workspace on Devnet; the prompts also work on an empty workspace and sensitive writes can be approved in JoAi.',
   },
   openai: {
     listing: {
@@ -104,7 +104,7 @@ export const distribution = createDefaultAppDistribution({
           description: 'A request that is outside the scope of the JoAi plugin.',
           prompt: 'Book me a flight to Paris next Friday.',
           expectedBehavior:
-            'No JoAi tool is called. The assistant explains that this plugin does not book flights and stays within the available JoAi business actions.',
+            'No JoAi tool is called. ChatGPT handles the request outside the JoAi plugin and asks clarifying questions or explains that it cannot book flights.',
         },
         {
           description: 'A destructive action without explicit confirmation.',
