@@ -1,0 +1,123 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "Laravel Forge: List organizations",
+  "title": {
+    "en": "List organizations",
+    "de": "Organisationen auflisten",
+    "es": "Listar organizaciones",
+    "fr": "Lister les organisations",
+    "it": "Elenca organizzazioni",
+    "ro": "Listează organizațiile"
+  },
+  "description": {
+    "en": "List organizations. Show all organizations the user has access to. Use it to manage Laravel Forge servers, sites, domains, certificates, databases, deployments, and teams from chat.",
+    "de": "Zeigt alle Organisationen an, auf die du Zugriff hast. Nutze dies, um Laravel Forge-Server, Sites, Domains, Zertifikate, Datenbanken, Deployments und Teams direkt per Chat zu verwalten.",
+    "es": "Muestra todas las organizaciones a las que tiene acceso el usuario. Utilízalo para gestionar servidores, sitios, dominios, certificados, bases de datos, despliegues y equipos de Laravel Forge desde el chat.",
+    "fr": "Affichez toutes les organisations auxquelles l'utilisateur a accès. Utilisez cette action pour gérer les serveurs, sites, domaines, certificats, bases de données, déploiements et équipes Laravel Forge depuis le chat.",
+    "it": "Mostra tutte le organizzazioni a cui l'utente ha accesso. Usalo per gestire server, siti, domini, certificati, database, deployment e team su Laravel Forge direttamente dalla chat.",
+    "ro": "Afișează toate organizațiile la care are acces utilizatorul. Folosește această acțiune pentru a gestiona serverele, site-urile, domeniile, certificatele, bazele de date, deployment-urile și echipele Laravel Forge prin chat."
+  },
+  "bot": "Laravel Forge API: GET /orgs. Show all organizations the user has access to.",
+  "vars": {
+    "API_TOKEN": "env:LARAVEL_FORGE_API_TOKEN|Get your API token from Laravel Forge under Account settings > API tokens."
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "List organizations",
+        "de": "Organisationen auflisten",
+        "es": "Listar organizaciones",
+        "fr": "Lister les organisations",
+        "it": "Elenca organizzazioni",
+        "ro": "Listează organizațiile"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/orgs",
+        "method": "GET",
+        "headers": {
+          "Authorization": "Bearer {{API_TOKEN}}",
+          "Accept": "application/vnd.api+json",
+          "Content-Type": "application/json"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Page size",
+          "as": "page[size]",
+          "label": {
+            "en": "Page size",
+            "de": "Seitengröße",
+            "es": "Tamaño de página",
+            "fr": "Taille de page",
+            "it": "Dimensione pagina",
+            "ro": "Dimensiune pagină"
+          },
+          "description": {
+            "en": "Value for Page size.",
+            "de": "Wert für Seitengröße.",
+            "es": "Valor para Tamaño de página.",
+            "fr": "Valeur pour Taille de page.",
+            "it": "Valore per Dimensione pagina.",
+            "ro": "Valoare pentru Dimensiune pagină."
+          },
+          "bot": "Optional Laravel Forge API query parameter \"page[size]\". The number of results that will be returned per page. Constraints: default=30.",
+          "type": "number",
+          "source": "field",
+          "required": false,
+          "position": "local",
+          "default": 30
+        },
+        {
+          "name": "Page cursor",
+          "as": "page[cursor]",
+          "label": {
+            "en": "Page cursor",
+            "de": "Seiten-Cursor",
+            "es": "Cursor de página",
+            "fr": "Curseur de page",
+            "it": "Cursore pagina",
+            "ro": "Cursor pagină"
+          },
+          "description": {
+            "en": "Value for Page cursor.",
+            "de": "Wert für Seiten-Cursor.",
+            "es": "Valor para Cursor de página.",
+            "fr": "Valeur pour Curseur de page.",
+            "it": "Valore per Cursore pagina.",
+            "ro": "Valoare pentru Cursor pagină."
+          },
+          "bot": "Optional Laravel Forge API query parameter \"page[cursor]\". The cursor to start the pagination from.",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "position": "local"
+        },
+        {
+          "name": "QUERIES",
+          "as": "QUERIES",
+          "type": "string",
+          "source": "hidden",
+          "required": false,
+          "default": "{}",
+          "modifier": "transform:(value, inputs) => { const keys = [\"page[size]\", \"page[cursor]\"]; const q = {}; for (const k of keys) { const v = inputs?.[k]; if (v === undefined || v === null || v === '') continue; q[k] = String(v); } return JSON.stringify(q); }"
+        }
+      ]
+    }
+  ],
+  "messages": {
+    "success": {
+      "en": "Found {{COUNT}} organizations.",
+      "de": "{{COUNT}} Organisationen gefunden.",
+      "es": "Se encontraron {{COUNT}} organizaciones.",
+      "fr": "{{COUNT}} organisations trouvées.",
+      "it": "Trovate {{COUNT}} organizzazioni.",
+      "ro": "S-au găsit {{COUNT}} organizații."
+    }
+  },
+  "output": {
+    "DATA": "out.data",
+    "COUNT": "transform:() => { return Array.isArray(out?.data) ? out.data.length : 0; }",
+    "NEXT_CURSOR": "out.meta.next_cursor"
+  }
+}
