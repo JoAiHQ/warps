@@ -75,7 +75,9 @@ describe('proposal-create MCP app', () => {
     expect(screen.getByRole('img', { name: 'Kaufmann Werbetechnik' })).toHaveAttribute('src', 'https://example.test/logo.png')
     expect(screen.getByText('Angebot für Hofstetter Elektrotechnik')).toBeInTheDocument()
     expect(screen.getByText(/Fahrzeugbeschriftung/)).toBeInTheDocument()
-    expect(screen.getByText('Optional')).toBeInTheDocument()
+    expect(screen.getByText('Optional')).toHaveClass('text-warp-fg')
+    expect(screen.getByText('Optional')).not.toHaveAttribute('style')
+    expect(screen.getByText('Bereit zum Teilen')).toHaveClass('text-warp-fg')
     expect(screen.getByText(/1\.700,00/)).toBeInTheDocument()
     expect(screen.getByText(/280,00/)).toBeInTheDocument()
 

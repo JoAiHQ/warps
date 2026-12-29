@@ -35,13 +35,11 @@ function ItemRow({
   item,
   currency,
   locale,
-  accent,
   isDe,
 }: {
   item: ProposalItem
   currency: string
   locale: string
-  accent: string
   isDe: boolean
 }) {
   const quantity = item.quantity && item.quantity > 1 ? item.quantity : null
@@ -60,15 +58,10 @@ function ItemRow({
             {name}
           </span>
           <span
-            className="inline-flex shrink-0 items-center rounded-full border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide"
-            style={
+            className={
               item.required
-                ? undefined
-                : {
-                    borderColor: accent,
-                    color: accent,
-                    backgroundColor: alphaColor(accent, 0.08),
-                  }
+                ? 'inline-flex shrink-0 items-center rounded-full border border-warp-border-strong bg-warp-surface px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-warp-fg'
+                : 'inline-flex shrink-0 items-center rounded-full border border-warp-border bg-warp-surface-secondary px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-warp-fg'
             }
           >
             {item.required ? (isDe ? 'Inklusive' : 'Included') : isDe ? 'Optional' : 'Optional'}
@@ -191,14 +184,14 @@ export function ProposalCard({ view, team, locale }: Props) {
           <span
             className={
               status.tone === 'accent'
-                ? 'shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold'
+                ? 'shrink-0 rounded-full border border-warp-border px-2.5 py-1 text-[11px] font-semibold text-warp-fg'
                 : status.tone === 'danger'
                   ? 'shrink-0 rounded-full bg-red-500/10 px-2.5 py-1 text-[11px] font-semibold text-red-600 dark:text-red-300'
                   : 'shrink-0 rounded-full bg-warp-surface-secondary px-2.5 py-1 text-[11px] font-semibold text-warp-fg-secondary'
             }
             style={
               status.tone === 'accent'
-                ? { backgroundColor: alphaColor(accent, 0.12), color: accent }
+                ? { backgroundColor: alphaColor(accent, 0.12) }
                 : undefined
             }
           >
@@ -233,7 +226,6 @@ export function ProposalCard({ view, team, locale }: Props) {
                 item={item}
                 currency={currency}
                 locale={locale}
-                accent={accent}
                 isDe={isDe}
               />
             ))
@@ -268,7 +260,7 @@ export function ProposalCard({ view, team, locale }: Props) {
                 href={view.shareUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="shrink-0 rounded-lg px-3 py-2 text-xs font-semibold transition-opacity hover:opacity-90"
+                className="shrink-0 rounded-lg border border-warp-border px-3 py-2 text-xs font-semibold transition-opacity hover:opacity-90"
                 style={{ backgroundColor: accent, color: accentText }}
               >
                 {copy.open}
