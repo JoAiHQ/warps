@@ -18,5 +18,10 @@ describe('proposal payment milestone warp inputs', () => {
     expect(Object.keys(input.description).sort()).toEqual(['de', 'en', 'es', 'fr', 'it', 'ro'])
     expect(input.description.en).toContain('percentageBasisPoints')
     expect(input.description.en).toContain('on_acceptance')
+
+    const localeInput = readWarp(path).actions[0].inputs.find((entry: any) => entry.as === 'locale')
+    expect(localeInput).toMatchObject({ type: 'string', source: 'field', required: false })
+    expect(localeInput.options).toEqual(['en', 'de', 'fr', 'es', 'ro', 'it'])
+    expect(Object.keys(localeInput.description).sort()).toEqual(['de', 'en', 'es', 'fr', 'it', 'ro'])
   })
 })
