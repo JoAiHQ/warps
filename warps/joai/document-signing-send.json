@@ -1,0 +1,184 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Send Document for Signing",
+  "title": {
+    "en": "Send document for signing",
+    "de": "Dokument zum Signieren senden",
+    "es": "Enviar documento para firma",
+    "fr": "Envoyer le document pour signature",
+    "it": "Invia documento per la firma",
+    "ro": "Trimite documentul pentru semnare"
+  },
+  "description": {
+    "en": "Lock the source PDF hash, send the signing request and email external signers their public links. Optionally attach a source PDF mediaId and add signers in the same approval, and sign an internal signer slot with a typed name or signature image.",
+    "de": "Sichere den Hash des Quell-PDFs, sende die Signaturanforderung und maile externen Unterzeichnenden ihre öffentlichen Links. Optional hängst du im selben Freigabeschritt eine PDF-Medien-ID an, fügst Unterzeichnende hinzu und signierst einen internen Platz per getipptem Namen oder Unterschriftsbild.",
+    "es": "Fija el hash del PDF original, envía la solicitud de firma y manda a los firmantes externos sus enlaces públicos. Opcionalmente adjunta un ID de medios PDF y añade firmantes en la misma aprobación, además de firmar un espacio interno con nombre escrito o imagen de firma.",
+    "fr": "Fixe le hash du PDF source, envoie la demande de signature et transmet aux signataires externes leurs liens publics. Vous pouvez aussi joindre un ID média PDF et ajouter des signataires dans la même validation, et signer un emplacement interne avec un nom saisi ou une image de signature.",
+    "it": "Fissa l’hash del PDF originale, invia la richiesta di firma e manda ai firmatari esterni i loro link pubblici. Facoltativamente allega un ID media PDF e aggiungi firmatari nella stessa approvazione, e firma uno spazio interno con nome digitato o immagine della firma.",
+    "ro": "Blochează hash-ul PDF-ului original, trimite cererea de semnare și trimite semnatarilor externi linkurile publice. Opțional atașează un ID media PDF și adaugă semnatari în aceeași aprobare, și semnează un loc intern cu nume tastat sau imaginea semnăturii."
+  },
+  "bot": "Use to send a document for signing. Optionally attach a source PDF mediaId and add signers as a JSON array in the same approval; when approved it locks sourceSha256, sends links to external signers and signs the internal signer slot when internalSignerId plus typedSignature or signatureImage are provided. Also works after preparing source and signers with attach_document_signing_source and add_document_signer.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Review & send for signing",
+        "de": "Freigeben & zum Signieren senden",
+        "es": "Revisar y enviar a firma",
+        "fr": "Valider et envoyer pour signature",
+        "it": "Verifica e invia per la firma",
+        "ro": "Verifică și trimite pentru semnare"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/documents/{{documentId}}/signing/send",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Document",
+          "as": "documentId",
+          "description": {
+            "en": "Hash ID of the document.",
+            "de": "Hash-ID des Dokuments.",
+            "es": "Hash ID del documento.",
+            "fr": "Hash ID du document.",
+            "it": "Hash ID del documento.",
+            "ro": "Hash ID-ul documentului."
+          },
+          "bot": "Document hash ID. If the user refers to a document by name, list documents first.",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:documentId"
+        },
+        {
+          "name": "Source PDF media ID",
+          "as": "sourceMediaId",
+          "description": {
+            "en": "Optional PDF media hash ID to attach as the signing source before sending.",
+            "de": "Optionale Hash-ID einer PDF-Datei, die vor dem Senden als Signaturquelle angehängt wird.",
+            "es": "Hash ID opcional de medios PDF para adjuntar como origen de firma antes de enviar.",
+            "fr": "Hash ID média PDF facultatif à joindre comme source de signature avant l’envoi.",
+            "it": "Hash ID media PDF facoltativo da allegare come origine della firma prima dell’invio.",
+            "ro": "Hash ID media PDF opțional de atașat ca sursă de semnare înainte de trimitere."
+          },
+          "bot": "Optional team media hash ID of an uploaded PDF to attach as the signing source before sending. Replaces the draft source only while the document is a draft.",
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Signers",
+          "as": "signers",
+          "description": {
+            "en": "Optional JSON array of signers to add before sending, for example [{\"name\":\"Anna Huber\",\"email\":\"anna@example.test\",\"role\":\"external\",\"title\":\"Obfrau\",\"signingOrder\":1}]. Each signer is linked to a team contact by email.",
+            "de": "Optionales JSON-Array mit unterzeichnenden Personen, die vor dem Senden hinzugefügt werden, zum Beispiel [{\"name\":\"Anna Huber\",\"email\":\"anna@example.test\",\"role\":\"external\",\"title\":\"Obfrau\",\"signingOrder\":1}]. Jede Person wird per E-Mail mit einem Team-Kontakt verknüpft.",
+            "es": "Array JSON opcional de firmantes para añadir antes de enviar, por ejemplo [{\"name\":\"Anna Huber\",\"email\":\"anna@example.test\",\"role\":\"external\",\"title\":\"Obfrau\",\"signingOrder\":1}]. Cada firmante se vincula a un contacto del equipo por correo.",
+            "fr": "Tableau JSON facultatif de signataires à ajouter avant l’envoi, par exemple [{\"name\":\"Anna Huber\",\"email\":\"anna@example.test\",\"role\":\"external\",\"title\":\"Obfrau\",\"signingOrder\":1}]. Chaque signataire est associé à un contact de l’équipe par e-mail.",
+            "it": "Array JSON facoltativo di firmatari da aggiungere prima dell’invio, ad esempio [{\"name\":\"Anna Huber\",\"email\":\"anna@example.test\",\"role\":\"external\",\"title\":\"Obfrau\",\"signingOrder\":1}]. Ogni firmatario viene collegato a un contatto del team tramite e-mail.",
+            "ro": "Array JSON opțional de semnatari de adăugat înainte de trimitere, de exemplu [{\"name\":\"Anna Huber\",\"email\":\"anna@example.test\",\"role\":\"external\",\"title\":\"Obfrau\",\"signingOrder\":1}]. Fiecare semnatar este asociat unui contact al echipei prin e-mail."
+          },
+          "bot": "Optional JSON array of signers [{name,email,role?,title?,signingOrder?}] to add within this send workflow. role is internal or external (default external). Use add_document_signer beforehand for stepwise adds.",
+          "type": "json",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Internal signer ID",
+          "as": "internalSignerId",
+          "description": {
+            "en": "Hash ID of the internal signer slot to sign now.",
+            "de": "Hash-ID des internen Unterzeichnerplatzes für die sofortige Unterschrift.",
+            "es": "Hash ID del firmante interno que firmar ahora.",
+            "fr": "Hash ID de l’emplacement signataire interne à signer maintenant.",
+            "it": "Hash ID del firmatario interno da firmare ora.",
+            "ro": "Hash ID-ul semnatarului intern de semnat acum."
+          },
+          "bot": "Optional signer hash ID from get_document_signing with role internal. Pass together with typedSignature or signatureImage to sign the internal slot on send.",
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Typed signature",
+          "as": "typedSignature",
+          "description": {
+            "en": "Typed name used as the internal signature.",
+            "de": "Getippter Name als interne Unterschrift.",
+            "es": "Nombre escrito como firma interna.",
+            "fr": "Nom saisi comme signature interne.",
+            "it": "Nome digitato come firma interna.",
+            "ro": "Nume tastat ca semnătură internă."
+          },
+          "bot": "Optional typed signature for the internal signer. Use only with internalSignerId.",
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Signature image",
+          "as": "signatureImage",
+          "description": {
+            "en": "Optional base64 PNG/SVG signature image for the internal signer.",
+            "de": "Optionale Base64-PNG/SVG-Signaturdatei für interne Unterzeichnende.",
+            "es": "Imagen de firma PNG/SVG en base64 opcional.",
+            "fr": "Image de signature PNG/SVG base64 facultative.",
+            "it": "Immagine firma PNG/SVG base64 facoltativa.",
+            "ro": "Imagine de semnătură PNG/SVG base64 opțională."
+          },
+          "bot": "Optional data URI or base64 PNG/SVG for the internal signer signature.",
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "bot": "Team slug. Defaults to the current team.",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "SIGNING_STATUS": "out.data.signingStatus",
+    "SOURCE_SHA256": "out.data.sourceSha256"
+  },
+  "messages": {
+    "success": {
+      "en": "Signing request sent — status {{SIGNING_STATUS}}.",
+      "de": "Signaturanforderung gesendet — Status {{SIGNING_STATUS}}.",
+      "es": "Solicitud de firma enviada — estado {{SIGNING_STATUS}}.",
+      "fr": "Demande de signature envoyée — statut {{SIGNING_STATUS}}.",
+      "it": "Richiesta di firma inviata — stato {{SIGNING_STATUS}}.",
+      "ro": "Cerere de semnare trimisă — stare {{SIGNING_STATUS}}."
+    },
+    "error": {
+      "en": "Document signing request failed: {{MESSAGE}}",
+      "de": "Signaturanforderung fehlgeschlagen: {{MESSAGE}}",
+      "es": "La solicitud de firma ha fallado: {{MESSAGE}}",
+      "fr": "La demande de signature a échoué : {{MESSAGE}}",
+      "it": "La richiesta di firma non è riuscita: {{MESSAGE}}",
+      "ro": "Cererea de semnare a eșuat: {{MESSAGE}}"
+    }
+  }
+}

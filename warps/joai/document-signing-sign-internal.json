@@ -1,0 +1,161 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Sign Document Internally",
+  "title": {
+    "en": "Sign document internally",
+    "de": "Dokument intern signieren",
+    "es": "Firmar documento internamente",
+    "fr": "Signer le document en interne",
+    "it": "Firma documento internamente",
+    "ro": "Semnează documentul intern"
+  },
+  "description": {
+    "en": "Sign the pending internal signer slot of a sent document with consent and a typed or drawn signature. Once all signers are signed the document is sealed and emailed to all parties.",
+    "de": "Signiere den offenen internen Unterzeichnerplatz eines gesendeten Dokuments mit Zustimmung und getippter oder gezeichneter Unterschrift. Sobald alle unterschrieben haben, wird das Dokument versiegelt und an alle Beteiligten gemailt.",
+    "es": "Firma el espacio interno pendiente de un documento enviado con consentimiento y firma escrita o dibujada. Cuando todos firman, el documento se sella y se envía por correo a todas las partes.",
+    "fr": "Signez l’emplacement interne en attente d’un document envoyé avec consentement et signature saisie ou dessinée. Une fois tous les signataires signés, le document est scellé et envoyé par e-mail à toutes les parties.",
+    "it": "Firma lo spazio interno in attesa di un documento inviato con consenso e firma digitata o disegnata. Quando tutti hanno firmato, il documento viene sigillato e inviato via e-mail a tutte le parti.",
+    "ro": "Semnează locul intern în așteptare al unui document trimis, cu consimțământ și semnătură tastată sau desenată. Când toți semnează, documentul este sigilat și trimis prin e-mail tuturor părților."
+  },
+  "bot": "Use to sign an internal signer slot after the document was sent without signing it at send time. Pass documentId and signerId from get_document_signing plus typedSignature or signatureImage.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Sign internally",
+        "de": "Intern signieren",
+        "es": "Firmar internamente",
+        "fr": "Signer en interne",
+        "it": "Firma internamente",
+        "ro": "Semnează intern"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/documents/{{documentId}}/signing/signers/{{signerId}}/sign",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Document",
+          "as": "documentId",
+          "description": {
+            "en": "Hash ID of the document.",
+            "de": "Hash-ID des Dokuments.",
+            "es": "Hash ID del documento.",
+            "fr": "Hash ID du document.",
+            "it": "Hash ID del documento.",
+            "ro": "Hash ID-ul documentului."
+          },
+          "bot": "Document hash ID. If the user refers to a document by name, list documents first.",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:documentId"
+        },
+        {
+          "name": "Signer ID",
+          "as": "signerId",
+          "description": {
+            "en": "Hash ID of the internal signer.",
+            "de": "Hash-ID der internen unterzeichnenden Person.",
+            "es": "Hash ID del firmante interno.",
+            "fr": "Hash ID du signataire interne.",
+            "it": "Hash ID del firmatario interno.",
+            "ro": "Hash ID-ul semnatarului intern."
+          },
+          "bot": "Internal signer hash ID from get_document_signing.",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:signerId"
+        },
+        {
+          "name": "Typed signature",
+          "as": "typedSignature",
+          "description": {
+            "en": "Typed name used as the signature.",
+            "de": "Getippter Name als Unterschrift.",
+            "es": "Nombre escrito como firma.",
+            "fr": "Nom saisi comme signature.",
+            "it": "Nome digitato come firma.",
+            "ro": "Nume tastat ca semnătură."
+          },
+          "bot": "Typed name signature. Provide this or signatureImage.",
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Signature image",
+          "as": "signatureImage",
+          "description": {
+            "en": "Optional base64 PNG/SVG signature image.",
+            "de": "Optionales Base64-PNG/SVG-Unterschriftsbild.",
+            "es": "Imagen de firma PNG/SVG base64 opcional.",
+            "fr": "Image de signature PNG/SVG base64 facultative.",
+            "it": "Immagine firma PNG/SVG base64 facoltativa.",
+            "ro": "Imagine de semnătură PNG/SVG base64 opțională."
+          },
+          "bot": "Data URI or base64 PNG/SVG signature image. Provide this or typedSignature.",
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Consent",
+          "as": "consent",
+          "type": "bool",
+          "source": "hidden",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "bot": "Team slug. Defaults to the current team.",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "SIGNING_STATUS": "out.data.signingStatus",
+    "SIGNER_STATUS": "out.data.signers.0.status"
+  },
+  "messages": {
+    "success": {
+      "en": "Internal signature recorded — status {{SIGNING_STATUS}}.",
+      "de": "Interne Unterschrift gespeichert — Status {{SIGNING_STATUS}}.",
+      "es": "Firma interna registrada — estado {{SIGNING_STATUS}}.",
+      "fr": "Signature interne enregistrée — statut {{SIGNING_STATUS}}.",
+      "it": "Firma interna registrata — stato {{SIGNING_STATUS}}.",
+      "ro": "Semnătură internă înregistrată — stare {{SIGNING_STATUS}}."
+    },
+    "error": {
+      "en": "Document signing request failed: {{MESSAGE}}",
+      "de": "Signaturanforderung fehlgeschlagen: {{MESSAGE}}",
+      "es": "La solicitud de firma ha fallado: {{MESSAGE}}",
+      "fr": "La demande de signature a échoué : {{MESSAGE}}",
+      "it": "La richiesta di firma non è riuscita: {{MESSAGE}}",
+      "ro": "Cererea de semnare a eșuat: {{MESSAGE}}"
+    }
+  }
+}

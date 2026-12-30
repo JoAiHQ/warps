@@ -1,0 +1,120 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Rotate Document Signer Link",
+  "title": {
+    "en": "Get a fresh signing link",
+    "de": "Neuen Signaturlink erzeugen",
+    "es": "Obtener un enlace de firma nuevo",
+    "fr": "Obtenir un nouveau lien de signature",
+    "it": "Ottieni un nuovo link di firma",
+    "ro": "Obține un link de semnare nou"
+  },
+  "description": {
+    "en": "Issue a fresh public signing link for a pending external signer and invalidate the previous link. Use it to resend or copy a signer link without exposing other signers.",
+    "de": "Erzeuge einen neuen öffentlichen Signaturlink für eine offene externe unterzeichnende Person und mache den bisherigen Link ungültig. Nutze ihn zum erneuten Senden oder Kopieren eines Signaturlinks.",
+    "es": "Emite un nuevo enlace público de firma para un firmante externo pendiente e invalida el anterior. Úsalo para reenviar o copiar un enlace de firma.",
+    "fr": "Émet un nouveau lien public de signature pour un signataire externe en attente et invalide le précédent. Utilisez-le pour renvoyer ou copier un lien de signature.",
+    "it": "Genera un nuovo link pubblico di firma per un firmatario esterno in attesa e invalida il precedente. Usalo per inviare di nuovo o copiare un link di firma.",
+    "ro": "Emite un link public nou de semnare pentru un semnatar extern în așteptare și invalidează linkul anterior. Folosește-l pentru a retrimite sau copia un link de semnare."
+  },
+  "bot": "Use when an external signer needs their signing link again. Provide documentId and signerId; the old link stops working immediately.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "New signing link",
+        "de": "Neuer Signaturlink",
+        "es": "Nuevo enlace de firma",
+        "fr": "Nouveau lien de signature",
+        "it": "Nuovo link di firma",
+        "ro": "Link nou de semnare"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/documents/{{documentId}}/signing/signers/{{signerId}}/link",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Document",
+          "as": "documentId",
+          "description": {
+            "en": "Hash ID of the document.",
+            "de": "Hash-ID des Dokuments.",
+            "es": "Hash ID del documento.",
+            "fr": "Hash ID du document.",
+            "it": "Hash ID del documento.",
+            "ro": "Hash ID-ul documentului."
+          },
+          "bot": "Document hash ID. If the user refers to a document by name, list documents first.",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:documentId"
+        },
+        {
+          "name": "Signer ID",
+          "as": "signerId",
+          "description": {
+            "en": "Hash ID of the external signer.",
+            "de": "Hash-ID der externen unterzeichnenden Person.",
+            "es": "Hash ID del firmante externo.",
+            "fr": "Hash ID du signataire externe.",
+            "it": "Hash ID del firmatario esterno.",
+            "ro": "Hash ID-ul semnatarului extern."
+          },
+          "bot": "External signer hash ID from get_document_signing.",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:signerId"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "bot": "Team slug. Defaults to the current team.",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "SIGNING_LINK": "out.data.url"
+  },
+  "messages": {
+    "success": {
+      "en": "New signing link: {{SIGNING_LINK}}",
+      "de": "Neuer Signaturlink: {{SIGNING_LINK}}",
+      "es": "Nuevo enlace de firma: {{SIGNING_LINK}}",
+      "fr": "Nouveau lien de signature : {{SIGNING_LINK}}",
+      "it": "Nuovo link di firma: {{SIGNING_LINK}}",
+      "ro": "Link nou de semnare: {{SIGNING_LINK}}"
+    },
+    "error": {
+      "en": "Document signing request failed: {{MESSAGE}}",
+      "de": "Signaturanforderung fehlgeschlagen: {{MESSAGE}}",
+      "es": "La solicitud de firma ha fallado: {{MESSAGE}}",
+      "fr": "La demande de signature a échoué : {{MESSAGE}}",
+      "it": "La richiesta di firma non è riuscita: {{MESSAGE}}",
+      "ro": "Cererea de semnare a eșuat: {{MESSAGE}}"
+    }
+  }
+}

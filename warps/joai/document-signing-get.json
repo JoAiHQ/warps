@@ -1,0 +1,106 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Document Signing Status",
+  "title": {
+    "en": "Document signing status",
+    "de": "Signaturstatus des Dokuments",
+    "es": "Estado de firma del documento",
+    "fr": "Statut de signature du document",
+    "it": "Stato di firma del documento",
+    "ro": "Stare semnătură document"
+  },
+  "description": {
+    "en": "Read the signing state of a document, including source PDF hash, signing status and signers. Use it to check whether signatures are still pending before sending reminders.",
+    "de": "Lies den Signaturstatus eines Dokuments inklusive Quell-PDF-Hash, Signaturstatus und Unterzeichnenden. Nutze ihn, um vor Erinnerungen zu prüfen, ob noch Unterschriften ausstehen.",
+    "es": "Consulta el estado de firma de un documento, incluido el hash del PDF original, el estado y los firmantes. Úsalo para comprobar si faltan firmas antes de enviar recordatorios.",
+    "fr": "Consulte l’état de signature d’un document, y compris le hash du PDF source, le statut et les signataires. Utilisez-le pour vérifier les signatures en attente avant d’envoyer des rappels.",
+    "it": "Leggi lo stato di firma di un documento, inclusi hash del PDF originale, stato e firmatari. Usalo per controllare se mancano firme prima di inviare promemoria.",
+    "ro": "Citește starea de semnare a unui document, inclusiv hash-ul PDF-ului original, starea și semnatarii. Folosește-l pentru a verifica semnăturile în așteptare înainte de memento-uri."
+  },
+  "bot": "Use to inspect a document signing request: signing status, source PDF SHA-256, source/sealed media IDs and each signer status.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Check signing",
+        "de": "Signatur prüfen",
+        "es": "Comprobar firma",
+        "fr": "Vérifier la signature",
+        "it": "Controlla firma",
+        "ro": "Verifică semnarea"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/documents/{{documentId}}/signing",
+        "method": "GET",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Document",
+          "as": "documentId",
+          "description": {
+            "en": "Hash ID of the document.",
+            "de": "Hash-ID des Dokuments.",
+            "es": "Hash ID del documento.",
+            "fr": "Hash ID du document.",
+            "it": "Hash ID del documento.",
+            "ro": "Hash ID-ul documentului."
+          },
+          "bot": "Document hash ID. If the user refers to a document by name, list documents first.",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:documentId"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "bot": "Team slug. Defaults to the current team.",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "TITLE": "out.data.name",
+    "SIGNING_STATUS": "out.data.signingStatus",
+    "SOURCE_SHA256": "out.data.sourceSha256",
+    "SEALED_MEDIA_ID": "out.data.sealedMediaId"
+  },
+  "messages": {
+    "success": {
+      "en": "Signing status for {{TITLE}}: {{SIGNING_STATUS}}.",
+      "de": "Signaturstatus für {{TITLE}}: {{SIGNING_STATUS}}.",
+      "es": "Estado de firma de {{TITLE}}: {{SIGNING_STATUS}}.",
+      "fr": "Statut de signature de {{TITLE}} : {{SIGNING_STATUS}}.",
+      "it": "Stato di firma di {{TITLE}}: {{SIGNING_STATUS}}.",
+      "ro": "Stare semnătură pentru {{TITLE}}: {{SIGNING_STATUS}}."
+    },
+    "error": {
+      "en": "Document signing request failed: {{MESSAGE}}",
+      "de": "Signaturanforderung fehlgeschlagen: {{MESSAGE}}",
+      "es": "La solicitud de firma ha fallado: {{MESSAGE}}",
+      "fr": "La demande de signature a échoué : {{MESSAGE}}",
+      "it": "La richiesta di firma non è riuscita: {{MESSAGE}}",
+      "ro": "Cererea de semnare a eșuat: {{MESSAGE}}"
+    }
+  }
+}

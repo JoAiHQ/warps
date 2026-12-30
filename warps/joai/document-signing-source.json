@@ -1,0 +1,120 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Attach Signing PDF",
+  "title": {
+    "en": "Attach source PDF for signing",
+    "de": "Quell-PDF zum Signieren anhängen",
+    "es": "Adjuntar PDF original para firma",
+    "fr": "Joindre le PDF source pour signature",
+    "it": "Allega PDF originale per la firma",
+    "ro": "Atașează PDF-ul original pentru semnare"
+  },
+  "description": {
+    "en": "Attach an uploaded PDF media file to a document as its signing source and lock its SHA-256 hash for the draft. The document stays editable until it is sent for signing.",
+    "de": "Hänge eine hochgeladene PDF-Medienummer als Signaturquelle an ein Dokument und sichere den SHA-256-Hash für den Entwurf. Das Dokument bleibt bearbeitbar, bis es zum Signieren gesendet wird.",
+    "es": "Adjunta un archivo PDF de medios a un documento como origen de firma y fija su hash SHA-256 para el borrador. El documento sigue editable hasta que se envía para firma.",
+    "fr": "Joignez un fichier PDF média à un document comme source de signature et fixez son hash SHA-256 pour le brouillon. Le document reste modifiable jusqu’à l’envoi pour signature.",
+    "it": "Allega un file PDF multimediale a un documento come origine della firma e fissa l’hash SHA-256 per la bozza. Il documento resta modificabile fino all’invio per la firma.",
+    "ro": "Atașează un fișier PDF media la un document ca sursă de semnare și blochează hash-ul SHA-256 pentru ciornă. Documentul rămâne editabil până la trimitere. Documentul rămâne editabil până când este trimis pentru semnare."
+  },
+  "bot": "Use to attach a team media PDF (mediaId from media_upload or media_list) to a document before sending it for signing. Replaces the source only while the document is a draft.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Attach PDF",
+        "de": "PDF anhängen",
+        "es": "Adjuntar PDF",
+        "fr": "Joindre le PDF",
+        "it": "Allega PDF",
+        "ro": "Atașează PDF"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/documents/{{documentId}}/signing/source",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Document",
+          "as": "documentId",
+          "description": {
+            "en": "Hash ID of the document.",
+            "de": "Hash-ID des Dokuments.",
+            "es": "Hash ID del documento.",
+            "fr": "Hash ID du document.",
+            "it": "Hash ID del documento.",
+            "ro": "Hash ID-ul documentului."
+          },
+          "bot": "Document hash ID. If the user refers to a document by name, list documents first.",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:documentId"
+        },
+        {
+          "name": "Media ID",
+          "as": "mediaId",
+          "description": {
+            "en": "Team media hash ID of the uploaded PDF.",
+            "de": "Hash-ID der hochgeladenen PDF-Datei aus dem Team-Medienarchiv.",
+            "es": "Hash ID de medios del PDF subido.",
+            "fr": "Hash ID média du PDF téléversé.",
+            "it": "Hash ID del media PDF caricato.",
+            "ro": "Hash ID-ul media al PDF-ului încărcat."
+          },
+          "bot": "Hash ID of a team media item with mime application/pdf.",
+          "type": "string",
+          "source": "field",
+          "required": true
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "bot": "Team slug. Defaults to the current team.",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "SIGNING_STATUS": "out.data.signingStatus",
+    "SOURCE_SHA256": "out.data.sourceSha256"
+  },
+  "messages": {
+    "success": {
+      "en": "PDF attached for signing — status {{SIGNING_STATUS}}.",
+      "de": "PDF zum Signieren angehängt — Status {{SIGNING_STATUS}}.",
+      "es": "PDF adjuntado para firma — estado {{SIGNING_STATUS}}.",
+      "fr": "PDF joint pour signature — statut {{SIGNING_STATUS}}.",
+      "it": "PDF allegato per la firma — stato {{SIGNING_STATUS}}.",
+      "ro": "PDF atașat pentru semnare — stare {{SIGNING_STATUS}}."
+    },
+    "error": {
+      "en": "Document signing request failed: {{MESSAGE}}",
+      "de": "Signaturanforderung fehlgeschlagen: {{MESSAGE}}",
+      "es": "La solicitud de firma ha fallado: {{MESSAGE}}",
+      "fr": "La demande de signature a échoué : {{MESSAGE}}",
+      "it": "La richiesta di firma non è riuscita: {{MESSAGE}}",
+      "ro": "Cererea de semnare a eșuat: {{MESSAGE}}"
+    }
+  }
+}

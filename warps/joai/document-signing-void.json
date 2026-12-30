@@ -1,0 +1,103 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Void Document Signing",
+  "title": {
+    "en": "Void a signing request",
+    "de": "Signaturanforderung stornieren",
+    "es": "Anular una solicitud de firma",
+    "fr": "Annuler une demande de signature",
+    "it": "Annulla una richiesta di firma",
+    "ro": "Anulează o cerere de semnare"
+  },
+  "description": {
+    "en": "Void a sent or partially signed document signing request and invalidate all pending signer links. Signed documents cannot be voided.",
+    "de": "Storniere eine gesendete oder teilweise unterschriebene Signaturanforderung und mache alle offenen Signaturlinks ungültig. Bereits signierte Dokumente können nicht storniert werden.",
+    "es": "Anula una solicitud de firma enviada o firmada parcialmente e invalida los enlaces pendientes. Los documentos firmados no se pueden anular.",
+    "fr": "Annulez une demande de signature envoyée ou partiellement signée et invalidez les liens en attente. Les documents signés ne peuvent pas être annulés.",
+    "it": "Annulla una richiesta di firma inviata o parzialmente firmata e invalida i link in attesa. I documenti firmati non possono essere annullati.",
+    "ro": "Anulează o cerere de semnare trimisă sau semnată parțial și invalidează linkurile în așteptare. Documentele semnate nu pot fi anulate."
+  },
+  "bot": "Use to cancel an active signing request so signers can no longer sign. Provide the document hash ID; signed documents cannot be voided.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Void signing request",
+        "de": "Signaturanforderung stornieren",
+        "es": "Anular solicitud de firma",
+        "fr": "Annuler la demande de signature",
+        "it": "Annulla richiesta di firma",
+        "ro": "Anulează cererea de semnare"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/documents/{{documentId}}/signing/void",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Document",
+          "as": "documentId",
+          "description": {
+            "en": "Hash ID of the document.",
+            "de": "Hash-ID des Dokuments.",
+            "es": "Hash ID del documento.",
+            "fr": "Hash ID du document.",
+            "it": "Hash ID del documento.",
+            "ro": "Hash ID-ul documentului."
+          },
+          "bot": "Document hash ID. If the user refers to a document by name, list documents first.",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:documentId"
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "bot": "Team slug. Defaults to the current team.",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "SIGNING_STATUS": "out.data.signingStatus"
+  },
+  "messages": {
+    "success": {
+      "en": "Signing request voided — status {{SIGNING_STATUS}}.",
+      "de": "Signaturanforderung storniert — Status {{SIGNING_STATUS}}.",
+      "es": "Solicitud de firma anulada — estado {{SIGNING_STATUS}}.",
+      "fr": "Demande de signature annulée — statut {{SIGNING_STATUS}}.",
+      "it": "Richiesta di firma annullata — stato {{SIGNING_STATUS}}.",
+      "ro": "Cerere de semnare anulată — stare {{SIGNING_STATUS}}."
+    },
+    "error": {
+      "en": "Document signing request failed: {{MESSAGE}}",
+      "de": "Signaturanforderung fehlgeschlagen: {{MESSAGE}}",
+      "es": "La solicitud de firma ha fallado: {{MESSAGE}}",
+      "fr": "La demande de signature a échoué : {{MESSAGE}}",
+      "it": "La richiesta di firma non è riuscita: {{MESSAGE}}",
+      "ro": "Cererea de semnare a eșuat: {{MESSAGE}}"
+    }
+  }
+}

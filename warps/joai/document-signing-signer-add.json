@@ -1,0 +1,184 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Add Document Signer",
+  "title": {
+    "en": "Add document signer",
+    "de": "Unterzeichnende Person hinzufügen",
+    "es": "Añadir firmante al documento",
+    "fr": "Ajouter un signataire au document",
+    "it": "Aggiungi firmatario al documento",
+    "ro": "Adaugă semnatar la document"
+  },
+  "description": {
+    "en": "Add an internal or external signer to a document signing draft with name, email, role and optional title. Internal signers can sign via approval; external signers receive a signing link by email when the document is sent.",
+    "de": "Füge einem Signatur-Entwurf eine interne oder externe unterzeichnende Person mit Name, E-Mail, Rolle und optionalem Titel hinzu. Interne unterschreiben per Freigabe; externe erhalten beim Versand einen Signaturlink per E-Mail.",
+    "es": "Añade un firmante interno o externo a un borrador de firma con nombre, correo, rol y título opcional. Los internos firman con aprobación; los externos reciben un enlace de firma por correo al enviar.",
+    "fr": "Ajoutez un signataire interne ou externe à un brouillon de signature avec nom, e-mail, rôle et titre facultatif. Les internes signent par validation ; les externes reçoivent un lien de signature par e-mail à l’envoi.",
+    "it": "Aggiungi un firmatario interno o esterno a una bozza di firma con nome, e-mail, ruolo e titolo facoltativo. Gli interni firmano con approvazione; gli esterni ricevono un link di firma via e-mail all’invio.",
+    "ro": "Adaugă un semnatar intern sau extern la o ciornă de semnare cu nume, e-mail, rol și titlu opțional. Cei interni semnează prin aprobare; cei externi primesc un link de semnare prin e-mail la trimitere."
+  },
+  "bot": "Use to add each required signer before sending for signing. Use role internal for team members and external for customers or partners. Each signer is linked to a team CRM contact by email.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Add signer",
+        "de": "Person hinzufügen",
+        "es": "Añadir firmante",
+        "fr": "Ajouter un signataire",
+        "it": "Aggiungi firmatario",
+        "ro": "Adaugă semnatar"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/documents/{{documentId}}/signing/signers",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Document",
+          "as": "documentId",
+          "description": {
+            "en": "Hash ID of the document.",
+            "de": "Hash-ID des Dokuments.",
+            "es": "Hash ID del documento.",
+            "fr": "Hash ID du document.",
+            "it": "Hash ID del documento.",
+            "ro": "Hash ID-ul documentului."
+          },
+          "bot": "Document hash ID. If the user refers to a document by name, list documents first.",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:documentId"
+        },
+        {
+          "name": "Name",
+          "as": "name",
+          "description": {
+            "en": "Full name of the signer.",
+            "de": "Vollständiger Name der unterzeichnenden Person.",
+            "es": "Nombre completo del firmante.",
+            "fr": "Nom complet du signataire.",
+            "it": "Nome completo del firmatario.",
+            "ro": "Numele complet al semnatarului."
+          },
+          "bot": "Signer full name as it should appear in the signature certificate.",
+          "type": "string",
+          "source": "field",
+          "required": true
+        },
+        {
+          "name": "Email",
+          "as": "email",
+          "description": {
+            "en": "Email address used for the signing link and one-time codes.",
+            "de": "E-Mail-Adresse für Signaturlink und Einmalcodes.",
+            "es": "Correo para el enlace de firma y los códigos de un solo uso.",
+            "fr": "Adresse e-mail pour le lien de signature et les codes à usage unique.",
+            "it": "Indirizzo e-mail per il link di firma e i codici monouso.",
+            "ro": "Adresa de e-mail pentru linkul de semnare și codurile unice."
+          },
+          "bot": "Signer email address. External signers verify this address with an OTP code.",
+          "type": "string",
+          "source": "field",
+          "required": true
+        },
+        {
+          "name": "Role",
+          "as": "role",
+          "description": {
+            "en": "Signer role: internal or external.",
+            "de": "Rolle: intern oder extern.",
+            "es": "Rol: interno o externo.",
+            "fr": "Rôle : interne ou externe.",
+            "it": "Ruolo: interno o esterno.",
+            "ro": "Rol: intern sau extern."
+          },
+          "bot": "Use internal for team members who sign via approval, external for signers who receive a public link. Defaults to external.",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "external"
+        },
+        {
+          "name": "Title",
+          "as": "title",
+          "description": {
+            "en": "Optional function or role, e.g. Obfrau or Schriftführerin.",
+            "de": "Optionale Funktion, z. B. Obfrau oder Schriftführerin.",
+            "es": "Cargo o función opcional.",
+            "fr": "Fonction ou rôle facultatif.",
+            "it": "Funzione o ruolo facoltativo.",
+            "ro": "Funcție sau rol opțional."
+          },
+          "bot": "Optional signer function shown on the signature certificate, e.g. Obfrau or Geschäftsführer.",
+          "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Signing order",
+          "as": "signingOrder",
+          "description": {
+            "en": "Order index for the signer (default 1).",
+            "de": "Reihenfolge der unterzeichnenden Person (Standard 1).",
+            "es": "Orden del firmante (por defecto 1).",
+            "fr": "Ordre du signataire (par défaut 1).",
+            "it": "Ordine del firmatario (predefinito 1).",
+            "ro": "Ordinea semnatarului (implicit 1)."
+          },
+          "bot": "Signing order number, default 1.",
+          "type": "uint16",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "bot": "Team slug. Defaults to the current team.",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "SIGNING_STATUS": "out.data.signingStatus"
+  },
+  "messages": {
+    "success": {
+      "en": "Signer {{name}} added — status {{SIGNING_STATUS}}.",
+      "de": "{{name}} als unterzeichnende Person hinzugefügt — Status {{SIGNING_STATUS}}.",
+      "es": "Firmante {{name}} añadido — estado {{SIGNING_STATUS}}.",
+      "fr": "Signataire {{name}} ajouté — statut {{SIGNING_STATUS}}.",
+      "it": "Firmatario {{name}} aggiunto — stato {{SIGNING_STATUS}}.",
+      "ro": "Semnatarul {{name}} a fost adăugat — stare {{SIGNING_STATUS}}."
+    },
+    "error": {
+      "en": "Document signing request failed: {{MESSAGE}}",
+      "de": "Signaturanforderung fehlgeschlagen: {{MESSAGE}}",
+      "es": "La solicitud de firma ha fallado: {{MESSAGE}}",
+      "fr": "La demande de signature a échoué : {{MESSAGE}}",
+      "it": "La richiesta di firma non è riuscita: {{MESSAGE}}",
+      "ro": "Cererea de semnare a eșuat: {{MESSAGE}}"
+    }
+  }
+}
