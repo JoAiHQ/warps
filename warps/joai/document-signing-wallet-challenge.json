@@ -1,0 +1,156 @@
+{
+  "protocol": "warp:3.0.0",
+  "name": "JoAi: Document Signing Wallet Challenge",
+  "title": {
+    "en": "Create document wallet challenge",
+    "de": "Wallet-Challenge für Dokument erstellen",
+    "es": "Crear desafío de cartera del documento",
+    "fr": "Créer un défi de portefeuille pour le document",
+    "it": "Crea challenge del portafoglio per il documento",
+    "ro": "Creează provocarea portofelului pentru document"
+  },
+  "description": {
+    "en": "Create a single-use signing challenge for an internal signer wallet. Sign the returned message with the bound wallet and pass the proof to sign_document_internal.",
+    "de": "Erstelle eine einmalige Signatur-Challenge für die Wallet einer internen unterzeichnenden Person. Signiere die zurückgegebene Nachricht mit der gebundenen Wallet und übergib den Nachweis an sign_document_internal.",
+    "es": "Crea un desafío de firma de un solo uso para la cartera de un firmante interno. Firma el mensaje devuelto con la cartera vinculada y pasa la prueba a sign_document_internal.",
+    "fr": "Créez un défi de signature à usage unique pour le portefeuille d’un signataire interne. Signez le message renvoyé avec le portefeuille lié et transmettez la preuve à sign_document_internal.",
+    "it": "Crea uno challenge di firma monouso per il portafoglio di un firmatario interno. Firma il messaggio restituito con il portafoglio collegato e passa la prova a sign_document_internal.",
+    "ro": "Creează o provocare de semnare unică pentru portofelul unui semnatar intern. Semnează mesajul returnat cu portofelul asociat și trimite dovada la sign_document_internal."
+  },
+  "bot": "Use to request a single-use signing message for an internal signer wallet. Returns challengeId, message, expiresAt, chain and address; sign message with the wallet and pass {chain,address,signature,challengeId} to sign_document_internal. Requires the Wallets app installed on the team.",
+  "vars": {
+    "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
+    "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
+  },
+  "actions": [
+    {
+      "type": "collect",
+      "label": {
+        "en": "Create wallet challenge",
+        "de": "Wallet-Challenge erstellen",
+        "es": "Crear desafío de cartera",
+        "fr": "Créer un défi de portefeuille",
+        "it": "Crea challenge del portafoglio",
+        "ro": "Creează provocarea portofelului"
+      },
+      "destination": {
+        "url": "INJECT:API_BASE/v1/documents/{{documentId}}/signing/signers/{{signerId}}/wallet/challenge",
+        "method": "POST",
+        "headers": {
+          "X-Agent-Auth-Key": "{{JOAI_AGENT_AUTH_KEY}}",
+          "X-Team": "{{team}}"
+        }
+      },
+      "inputs": [
+        {
+          "name": "Document",
+          "as": "documentId",
+          "description": {
+            "en": "Hash ID of the document.",
+            "de": "Hash-ID des Dokuments.",
+            "es": "Hash ID del documento.",
+            "fr": "Hash ID du document.",
+            "it": "Hash ID del documento.",
+            "ro": "Hash ID-ul documentului."
+          },
+          "bot": "Document hash ID from get_document_signing.",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:documentId"
+        },
+        {
+          "name": "Signer ID",
+          "as": "signerId",
+          "description": {
+            "en": "Hash ID of the signer.",
+            "de": "Hash-ID der unterzeichnenden Person.",
+            "es": "Hash ID del firmante.",
+            "fr": "Hash ID du signataire.",
+            "it": "Hash ID del firmatario.",
+            "ro": "Hash ID-ul semnatarului."
+          },
+          "bot": "Signer hash ID from get_document_signing.",
+          "type": "string",
+          "source": "field",
+          "required": true,
+          "position": "url:signerId"
+        },
+        {
+          "name": "Wallet chain",
+          "as": "chain",
+          "description": {
+            "en": "Wallet chain: multiversx, ethereum, base, arbitrum or solana.",
+            "de": "Wallet-Chain: multiversx, ethereum, base, arbitrum oder solana.",
+            "es": "Cadena de cartera: multiversx, ethereum, base, arbitrum o solana.",
+            "fr": "Chaîne du portefeuille : multiversx, ethereum, base, arbitrum ou solana.",
+            "it": "Chain del portafoglio: multiversx, ethereum, base, arbitrum o solana.",
+            "ro": "Lanțul portofelului: multiversx, ethereum, base, arbitrum sau solana."
+          },
+          "bot": "Wallet chain of the signing wallet.",
+          "type": "string",
+          "source": "field",
+          "required": true
+        },
+        {
+          "name": "Wallet address",
+          "as": "address",
+          "description": {
+            "en": "Address of the wallet that will sign.",
+            "de": "Adresse der Wallet, die signieren wird.",
+            "es": "Dirección de la cartera que firmará.",
+            "fr": "Adresse du portefeuille qui signera.",
+            "it": "Indirizzo del portafoglio che firmerà.",
+            "ro": "Adresa portofelului care va semna."
+          },
+          "bot": "Wallet address that will sign the challenge. Must match the signer-bound wallet when one is set.",
+          "type": "string",
+          "source": "field",
+          "required": true
+        },
+        {
+          "name": "Team",
+          "as": "team",
+          "description": {
+            "en": "Team slug. Defaults to the current team.",
+            "de": "Team-Slug. Standardmäßig das aktuelle Team.",
+            "es": "Slug del equipo. Por defecto, el equipo actual.",
+            "fr": "Slug de l’équipe. Par défaut, l’équipe actuelle.",
+            "it": "Slug del team. Predefinito: team attuale.",
+            "ro": "Slug-ul echipei. Implicit, echipa curentă."
+          },
+          "bot": "Team slug. Defaults to the current team.",
+          "type": "string",
+          "source": "field",
+          "required": false,
+          "default": "{{JOAI_TEAM_SLUG}}"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "CHALLENGE_ID": "out.data.challengeId",
+    "MESSAGE": "out.data.message",
+    "EXPIRES_AT": "out.data.expiresAt",
+    "CHAIN": "out.data.chain",
+    "ADDRESS": "out.data.address"
+  },
+  "messages": {
+    "success": {
+      "en": "Wallet challenge created for {{CHAIN}} {{ADDRESS}} — expires {{EXPIRES_AT}}.",
+      "de": "Wallet-Challenge für {{CHAIN}} {{ADDRESS}} erstellt — gültig bis {{EXPIRES_AT}}.",
+      "es": "Desafío de cartera creado para {{CHAIN}} {{ADDRESS}} — caduca el {{EXPIRES_AT}}.",
+      "fr": "Défi de portefeuille créé pour {{CHAIN}} {{ADDRESS}} — expire le {{EXPIRES_AT}}.",
+      "it": "Challenge del portafoglio creato per {{CHAIN}} {{ADDRESS}} — scade il {{EXPIRES_AT}}.",
+      "ro": "Provocarea portofelului a fost creată pentru {{CHAIN}} {{ADDRESS}} — expiră la {{EXPIRES_AT}}."
+    },
+    "error": {
+      "en": "Document signing request failed: {{MESSAGE}}",
+      "de": "Signaturanforderung fehlgeschlagen: {{MESSAGE}}",
+      "es": "La solicitud de firma ha fallado: {{MESSAGE}}",
+      "fr": "La demande de signature a échoué : {{MESSAGE}}",
+      "it": "La richiesta di firma non è riuscita: {{MESSAGE}}",
+      "ro": "Cererea de semnare a eșuat: {{MESSAGE}}"
+    }
+  }
+}

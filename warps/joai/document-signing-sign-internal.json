@@ -10,14 +10,14 @@
     "ro": "Semnează documentul intern"
   },
   "description": {
-    "en": "Sign the pending internal signer slot of a sent document with consent and a typed or drawn signature. Once all signers are signed the document is sealed and emailed to all parties.",
-    "de": "Signiere den offenen internen Unterzeichnerplatz eines gesendeten Dokuments mit Zustimmung und getippter oder gezeichneter Unterschrift. Sobald alle unterschrieben haben, wird das Dokument versiegelt und an alle Beteiligten gemailt.",
-    "es": "Firma el espacio interno pendiente de un documento enviado con consentimiento y firma escrita o dibujada. Cuando todos firman, el documento se sella y se envía por correo a todas las partes.",
-    "fr": "Signez l’emplacement interne en attente d’un document envoyé avec consentement et signature saisie ou dessinée. Une fois tous les signataires signés, le document est scellé et envoyé par e-mail à toutes les parties.",
-    "it": "Firma lo spazio interno in attesa di un documento inviato con consenso e firma digitata o disegnata. Quando tutti hanno firmato, il documento viene sigillato e inviato via e-mail a tutte le parti.",
-    "ro": "Semnează locul intern în așteptare al unui document trimis, cu consimțământ și semnătură tastată sau desenată. Când toți semnează, documentul este sigilat și trimis prin e-mail tuturor părților."
+    "en": "Sign the pending internal signer slot of a sent document with consent and a typed or drawn signature, or with a verified crypto wallet proof. Once all signers are signed the document is sealed and emailed to all parties.",
+    "de": "Signiere den offenen internen Unterzeichnerplatz eines gesendeten Dokuments mit Zustimmung und getippter oder gezeichneter Unterschrift oder mit einem verifizierten Krypto-Wallet-Nachweis. Sobald alle unterschrieben haben, wird das Dokument versiegelt und an alle Beteiligten gemailt.",
+    "es": "Firma el espacio interno pendiente de un documento enviado con consentimiento y firma escrita o dibujada, o con una prueba verificada de cartera cripto. Cuando todos firman, el documento se sella y se envía por correo a todas las partes.",
+    "fr": "Signez l’emplacement interne en attente d’un document envoyé avec consentement et signature saisie ou dessinée, ou avec une preuve vérifiée de portefeuille crypto. Une fois tous les signataires signés, le document est scellé et envoyé par e-mail à toutes les parties.",
+    "it": "Firma lo spazio interno in attesa di un documento inviato con consenso e firma digitata o disegnata, oppure con una prova verificata del portafoglio crypto. Quando tutti hanno firmato, il documento viene sigillato e inviato via e-mail a tutte le parti.",
+    "ro": "Semnează locul intern în așteptare al unui document trimis, cu consimțământ și semnătură tastată sau desenată, sau cu o dovadă verificată de portofel crypto. Când toți semnează, documentul este sigilat și trimis prin e-mail tuturor părților."
   },
-  "bot": "Use to sign an internal signer slot after the document was sent without signing it at send time. Pass documentId and signerId from get_document_signing plus typedSignature or signatureImage.",
+  "bot": "Use to sign an internal signer slot after the document was sent without signing it at send time. Pass documentId and signerId from get_document_signing plus typedSignature, signatureImage or a wallet proof object {chain,address,signature,challengeId} from create_document_signing_wallet_challenge. Wallet proof signing requires the Wallets app installed on the team.",
   "vars": {
     "JOAI_AGENT_AUTH_KEY": "env:JOAI_AGENT_AUTH_KEY",
     "JOAI_TEAM_SLUG": "env:JOAI_TEAM_SLUG"
@@ -87,7 +87,7 @@
             "it": "Nome digitato come firma.",
             "ro": "Nume tastat ca semnătură."
           },
-          "bot": "Typed name signature. Provide this or signatureImage.",
+          "bot": "Typed name signature. Provide this, signatureImage or wallet.",
           "type": "string",
           "source": "field",
           "required": false
@@ -96,15 +96,31 @@
           "name": "Signature image",
           "as": "signatureImage",
           "description": {
-            "en": "Optional base64 PNG/SVG signature image.",
-            "de": "Optionales Base64-PNG/SVG-Unterschriftsbild.",
-            "es": "Imagen de firma PNG/SVG base64 opcional.",
-            "fr": "Image de signature PNG/SVG base64 facultative.",
-            "it": "Immagine firma PNG/SVG base64 facoltativa.",
-            "ro": "Imagine de semnătură PNG/SVG base64 opțională."
+            "en": "Optional base64 PNG/JPEG signature image.",
+            "de": "Optionales Base64-PNG/JPEG-Unterschriftsbild.",
+            "es": "Imagen de firma PNG/JPEG base64 opcional.",
+            "fr": "Image de signature PNG/JPEG base64 facultative.",
+            "it": "Immagine firma PNG/JPEG base64 facoltativa.",
+            "ro": "Imagine de semnătură PNG/JPEG base64 opțională."
           },
-          "bot": "Data URI or base64 PNG/SVG signature image. Provide this or typedSignature.",
+          "bot": "Data URI or base64 PNG/JPEG signature image. Provide this, typedSignature or wallet.",
           "type": "string",
+          "source": "field",
+          "required": false
+        },
+        {
+          "name": "Wallet proof",
+          "as": "wallet",
+          "description": {
+            "en": "Optional JSON wallet proof from create_document_signing_wallet_challenge: {chain, address, signature, challengeId}.",
+            "de": "Optionaler JSON-Wallet-Nachweis aus create_document_signing_wallet_challenge: {chain, address, signature, challengeId}.",
+            "es": "Prueba JSON opcional de cartera de create_document_signing_wallet_challenge: {chain, address, signature, challengeId}.",
+            "fr": "Preuve JSON facultative du portefeuille issue de create_document_signing_wallet_challenge : {chain, address, signature, challengeId}.",
+            "it": "Prova JSON facoltativa del portafoglio da create_document_signing_wallet_challenge: {chain, address, signature, challengeId}.",
+            "ro": "Dovadă JSON opțională a portofelului din create_document_signing_wallet_challenge: {chain, address, signature, challengeId}."
+          },
+          "bot": "Optional JSON object {chain,address,signature,challengeId}. When a valid wallet proof is supplied, typedSignature and signatureImage are optional.",
+          "type": "json",
           "source": "field",
           "required": false
         },
